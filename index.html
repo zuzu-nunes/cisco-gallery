@@ -530,7 +530,14 @@ const CP1_CARDS=[
  q:[{t:"Which two statements are correct with respect to SVI inter-VLAN routing? Second one: there is no need for a connection to a ____."},
     {t:"Inter-VLAN routing with SVIs on a layer 3 switch works without which separate device that router-on-a-stick needs?"}],
  h:["Router-on-a-stick needs this device. A layer 3 switch does its job internally.","It's the layer 3 device at the top of most network diagrams."],
- alts:["default gateway","EtherChannel"]}
+ alts:["default gateway","EtherChannel"]},
+{id:"cp1-09",a:"switchport mode trunk",topic:"Inter-VLAN routing",ok:["switchport mode trunk","sw mode trunk","switchport mode tr","sw mo tr","switchport mo trunk","sw mode tr"],
+ does:"Makes a switch port a trunk, so it carries tagged traffic for every VLAN. The port facing a router-on-a-stick needs it.",
+ why:"PC1 (VLAN 5) and Server1 (VLAN 10) can only talk through R1. R1 has one subinterface per VLAN, so it expects tagged frames for both. Until SW1's port toward R1 is a trunk, it carries one VLAN untagged and inter-VLAN routing fails.",
+ q:[{t:"Packet Tracer: PC1 is on VLAN 5 (SW1 Fa0/5), Server1 is on VLAN 10 (SW1 Fa0/10), and R1 G0/0/0 connects to SW1 G0/1. Which interface command on SW1 G0/1 lets PC1 reach Server1?",pt:"SW1(config-if)#"},
+    {t:"A switch port connects to a router doing router-on-a-stick for several VLANs. Which command must go on that switch port?",pt:"SW1(config-if)#"}],
+ h:["The port toward the router has to carry more than one VLAN at once.","Three words: switchport, mode, and the name for a link that carries every VLAN, like an elephant's nose."],
+ alts:["switchport mode access","switchport access vlan 10"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
