@@ -643,7 +643,14 @@ const CP1_CARDS=[
  q:[{t:"PCs on SW1 and SW2 are all correctly in VLAN 20, but they can't reach each other across the G0/1 trunk. show interfaces g0/1 switchport says Trunking VLANs Enabled: 2-10, 30-50. What command remedies the problem?",pt:"SW1(config-if)#"},
     {t:"A trunk allows VLANs 2-10 and 30-50. Which command adds VLAN 20 without removing any of the others?",pt:"SW1(config-if)#"}],
  h:["Find the VLAN that falls in the gap of the allowed list. The fix is to allow it.","switchport trunk allowed vlan, then a keyword that keeps the existing list, then 20."],
- alts:["switchport trunk allowed vlan 20","switchport mode dynamic desirable"]}
+ alts:["switchport trunk allowed vlan 20","switchport mode dynamic desirable"]},
+{id:"cp1-25",a:"common identifier",topic:"VLANs",ok:["common identifier","a common identifier","identifier","common id","common vlan","same identifier"],
+ does:"The native VLAN gives both ends of a trunk a common identifier for untagged traffic. Both ends must use the same native VLAN.",
+ why:"This is a choose-two question. The other correct answer is that native VLAN traffic is untagged across the trunk (card 10). Untagged frames carry no VLAN number, so both switches agree to put them in the native VLAN. Voice traffic belongs on a voice VLAN, user traffic on a data VLAN, and remote management on the management VLAN.",
+ q:[{t:"Which two characteristics describe the native VLAN? One: its traffic is untagged across the trunk. Two: it provides a ____ to both ends of a trunk. Two words."},
+    {t:"Untagged frames carry no VLAN number, so both ends of the trunk must agree which VLAN they belong to. What does the native VLAN give both ends? Two words."}],
+ h:["Both switches have to agree on something they share.","Two words: a word meaning shared, then the word for a name tag or ID."],
+ alts:["voice priority","management access"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
