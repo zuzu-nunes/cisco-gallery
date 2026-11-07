@@ -706,7 +706,14 @@ const CP1_CARDS=[
  q:[{t:"Which four steps are needed to configure a voice VLAN? One is ensuring that voice traffic is trusted and tagged with a CoS priority value. Which interface command trusts the CoS value?",pt:"S1(config-if)#"},
     {t:"An IP phone marks its frames with a CoS priority. What interface command makes the switch honor that mark?",pt:"S1(config-if)#"}],
  h:["It starts with mls qos, the switch's quality-of-service commands.","Four words: mls, qos, a word meaning believe, then the three-letter priority value."],
- alts:["spanning-tree portfast","switchport mode trunk"]}
+ alts:["spanning-tree portfast","switchport mode trunk"]},
+{id:"cp1-34",a:"stop communicating",topic:"VLANs",ok:["stop communicating","they stop communicating","stops communicating","the ports stop communicating","the ports stop communicating with the attached devices","inactive","they become inactive","stop working","they stop working"],
+ does:"When a VLAN is deleted, its ports stay assigned to it and become inactive. They stop communicating with the attached devices.",
+ why:"The trap answer is that ports go back to VLAN 1. They don't, and you have to move them yourself. They aren't disabled or shut down either, and their mode doesn't change to trunk. Move the ports to another VLAN before deleting the old one.",
+ q:[{t:"What happens to switch ports after the VLAN to which they are assigned is deleted? The ports ____ with the attached devices. Two words."},
+    {t:"You type no vlan 30 while Fa0/5 and Fa0/6 are still in VLAN 30. What happens to the PCs on those ports? Two words."}],
+ h:["They don't move to VLAN 1 on their own. They're stuck in a VLAN that's gone.","Two words: the opposite of start, then a word for talking or exchanging data."],
+ alts:["move to VLAN 1","become trunks"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
