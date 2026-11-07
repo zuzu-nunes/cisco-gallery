@@ -727,7 +727,14 @@ const CP1_CARDS=[
  q:[{t:"When routing a large number of VLANs, what are two disadvantages of router-on-a-stick compared to a multilayer switch? Second: a ____ is required. Two words."},
     {t:"Router-on-a-stick needs an extra piece of hardware that a multilayer switch doesn't. What is it? Two words."}],
  h:["A layer 3 switch does its own routing. Router-on-a-stick can't.","Two words: a word meaning set aside for one job, then the device."],
- alts:["multiple SVIs","multiple physical interfaces"]}
+ alts:["multiple SVIs","multiple physical interfaces"]},
+{id:"cp1-37",a:"trunk",topic:"Inter-VLAN routing",ok:["trunk","a trunk","trunk port","a trunk port","switchport mode trunk","configured as a trunk"],
+ does:"Router-on-a-stick needs the switch port facing the router to be a trunk, so every VLAN can share the one router link.",
+ why:"The router uses one interface split into subinterfaces, one per VLAN. Traps: two LAN interfaces on the router is the legacy method, a multilayer switch is the SVI method, and you don't need separate switches per VLAN, because that's what VLANs avoid.",
+ q:[{t:"A high school uses VLAN15 for the lab network and VLAN30 for the faculty network. What is required to route between these two VLANs while using the router-on-a-stick approach? A switch with a port configured as a ____, connecting to the router."},
+    {t:"For router-on-a-stick, what must the switch port connected to the router be configured as? One word."}],
+ h:["Two VLANs have to share one cable to the router.","Same answer as question 20. It's an elephant's nose."],
+ alts:["access","multilayer"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
