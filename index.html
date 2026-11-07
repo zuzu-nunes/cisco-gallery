@@ -607,7 +607,14 @@ const CP1_CARDS=[
  q:[{t:"One router sits in the middle, connected to 4 other routers. Each of those 4 routers has its own LAN, with 15, 20, 8 and 12 hosts. How many broadcast domains are displayed?"},
     {t:"A hub-and-spoke diagram: a center router links to 4 edge routers, and each edge router has one LAN of PCs. How many broadcast domains are there?"}],
  h:["Every router interface is a separate broadcast domain. Don't forget the red links between the routers.","4 LANs plus 4 router-to-router links."],
- alts:["4","55"]}
+ alts:["4","55"]},
+{id:"cp1-20",a:"source MAC",topic:"MAC table",ok:["source mac","source mac address","source mac and incoming port","source mac address and incoming port number","source mac and port","source","src mac"],
+ does:"A switch fills its MAC table with the source MAC address of each incoming frame, plus the port it arrived on.",
+ why:"Learning comes from the source, the sender's return address. The destination MAC is only used to forward the frame. IP addresses are layer 3, and a layer 2 switch ignores them, so both IP answer choices are out.",
+ q:[{t:"What information is added to the switch table from incoming frames? The ____ and incoming port number. Two words."},
+    {t:"A frame from PC1 arrives on Fa0/3. Which address from that frame does the switch record next to Fa0/3?"}],
+ h:["Layer 2 switches deal in MAC addresses, not IP. And learning is about who sent the frame.","Two words: where the frame came from, then the layer 2 address type."],
+ alts:["destination MAC","source IP"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
