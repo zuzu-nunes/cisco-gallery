@@ -488,7 +488,14 @@ const CP1_CARDS=[
  q:[{t:"Which device separates broadcast domains?"},
     {t:"A switch passes a broadcast out every port. Which device would keep that broadcast from reaching another network?"}],
  h:["It works at layer 3, not layer 2.","It's the box that moves packets between networks. You have one at home."],
- alts:["switch","hub"]}
+ alts:["switch","hub"]},
+{id:"cp1-03",a:"segment",topic:"VLANs",ok:["segment","segments","segmentation","segmenting","logically segment","logical segmentation","segment the network","logically segment the network","logically segment a network","to segment the network","to logically segment the network","divide","divides","split","splits","separate","separates","separate broadcast domains","create separate broadcast domains","to create separate broadcast domains","separates broadcast domains"],
+ does:"A VLAN logically segments one physical switch network into separate networks, each its own broadcast domain.",
+ why:"Devices get grouped by job, like sales or IT, no matter which switch or floor they're on. Broadcasts stay inside the VLAN, which cuts traffic, and VLANs can't reach each other without a router or layer 3 switch, which adds security.",
+ q:[{t:"What is the purpose of a VLAN? One word: a VLAN logically ____ a network into separate broadcast domains."},
+    {t:"Sales and IT share the same switches, but you want each group in its own broadcast domain. What does a VLAN do to the network? One word."}],
+ h:["The answer is about broadcast domains: a VLAN cuts one big one into smaller ones.","It's the word for one slice of an orange, used here as a verb."],
+ alts:["encrypt","route"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
