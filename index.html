@@ -635,7 +635,14 @@ const CP1_CARDS=[
  q:[{t:"R1 connects to the switch's G0/1. H1 is on Fa0/1 (VLAN 10), H2 is on Fa0/2 (VLAN 20), and the management VLAN is 17. In what switch mode should port G0/1 be assigned if Cisco best practices are being used?"},
     {t:"A switch uplink to a router has to carry VLANs 10, 20 and 17. Which port mode should it use?"}],
  h:["It has to carry more than one VLAN at once.","It's also what an elephant's nose and a car's storage space are called."],
- alts:["access","native"]}
+ alts:["access","native"]},
+{id:"cp1-24",a:"switchport trunk allowed vlan add 20",topic:"VLANs",ok:["switchport trunk allowed vlan add 20","sw trunk allowed vlan add 20","switchport trunk allowed vlan add 20 ","allow vlan 20 on the trunk","allow vlan 20 on the trunk link","switchport trunk allowed vlan 2-10,20,30-50","switchport trunk allowed vlan 2-50"],
+ does:"Adds VLAN 20 to a trunk's allowed list without removing the VLANs already allowed.",
+ why:"The exhibit shows Trunking VLANs Enabled: 2-10, 30-50. VLAN 20 falls in the gap, so the trunk drops its traffic. Use the add keyword, because without it the command replaces the whole list. Trunking already works (operational mode: trunk), so DTP isn't the issue, and moving PCs to the default or native VLAN would break their correct config.",
+ q:[{t:"PCs on SW1 and SW2 are all correctly in VLAN 20, but they can't reach each other across the G0/1 trunk. show interfaces g0/1 switchport says Trunking VLANs Enabled: 2-10, 30-50. What command remedies the problem?",pt:"SW1(config-if)#"},
+    {t:"A trunk allows VLANs 2-10 and 30-50. Which command adds VLAN 20 without removing any of the others?",pt:"SW1(config-if)#"}],
+ h:["Find the VLAN that falls in the gap of the allowed list. The fix is to allow it.","switchport trunk allowed vlan, then a keyword that keeps the existing list, then 20."],
+ alts:["switchport trunk allowed vlan 20","switchport mode dynamic desirable"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
