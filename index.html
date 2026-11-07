@@ -628,7 +628,14 @@ const CP1_CARDS=[
  q:[{t:"On a switch that is configured with multiple VLANs, which command will remove only VLAN 100 from the switch?",pt:"Switch(config)#"},
     {t:"You created VLAN 100 by typing vlan 100 in global config mode. How do you delete it, and only it?",pt:"Switch(config)#"}],
  h:["Most IOS commands are undone by putting a word in front of them.","Three words: no, then the command that created it."],
- alts:["delete flash:vlan.dat","no switchport access vlan 100"]}
+ alts:["delete flash:vlan.dat","no switchport access vlan 100"]},
+{id:"cp1-23",a:"trunk",topic:"Inter-VLAN routing",ok:["trunk","trunk mode","switchport mode trunk","trunking"],
+ does:"A switch port facing a router-on-a-stick must be a trunk so it can carry every VLAN over one link.",
+ why:"G0/1 goes to R1 and has to carry VLAN 10 (H1), VLAN 20 (H2) and management VLAN 17. Access mode carries one VLAN only. Native isn't a mode, it's the untagged VLAN on a trunk. Auto is a DTP negotiation setting, and best practice is to set trunks manually instead of negotiating them.",
+ q:[{t:"R1 connects to the switch's G0/1. H1 is on Fa0/1 (VLAN 10), H2 is on Fa0/2 (VLAN 20), and the management VLAN is 17. In what switch mode should port G0/1 be assigned if Cisco best practices are being used?"},
+    {t:"A switch uplink to a router has to carry VLANs 10, 20 and 17. Which port mode should it use?"}],
+ h:["It has to carry more than one VLAN at once.","It's also what an elephant's nose and a car's storage space are called."],
+ alts:["access","native"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
