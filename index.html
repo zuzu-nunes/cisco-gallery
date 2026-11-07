@@ -572,7 +572,14 @@ const CP1_CARDS=[
  q:[{t:"Which protocol adds security to remote connections?"},
     {t:"You don't want your switch password crossing the network as readable text when you log in remotely. Which protocol should you use instead of Telnet?"}],
  h:["It's the protocol that replaced Telnet for managing devices.","Three letters. The S stands for secure."],
- alts:["FTP","HTTP"]}
+ alts:["FTP","HTTP"]},
+{id:"cp1-15",a:"high port density",topic:"Domains",ok:["high port density","port density","high-port density","high-port-density","high port-density","density"],
+ does:"High port density, meaning lots of ports on one switch, keeps traffic local and reduces congestion.",
+ why:"With more devices on the same switch, their traffic stays inside it instead of crossing uplinks to other switches. Fast internal switching, fast port speed and large frame buffers all help a switch perform, but none of them keep traffic local.",
+ q:[{t:"Which switch characteristic helps keep traffic local and alleviates network congestion?"},
+    {t:"A school wants more devices to talk without their traffic leaving one switch over the uplinks. Which switch feature, about how many ports it has, helps?"}],
+ h:["It's about how many devices can connect to one switch, not how fast.","Three words. Card 1's answer was a switch with this feature."],
+ alts:["large frame buffers","fast port speed"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
