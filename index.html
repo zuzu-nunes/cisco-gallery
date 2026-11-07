@@ -621,7 +621,14 @@ const CP1_CARDS=[
  q:[{t:"How do switch buffers affect network performance? They store frames received, preventing premature frame discarding when network ____ occurs."},
     {t:"Frames arrive faster than an outgoing port can send them, and buffers keep them from being dropped. What's that condition called? One word."}],
  h:["Not collisions. Think of too much traffic trying to get through at once.","It's the word for a traffic jam, or a stuffy nose."],
- alts:["collision","autonegotiation"]}
+ alts:["collision","autonegotiation"]},
+{id:"cp1-22",a:"no vlan 100",topic:"VLANs",ok:["no vlan 100","no vla 100","no vl 100"],
+ does:"In global config mode, no vlan 100 deletes only VLAN 100 from the switch.",
+ why:"The interface commands only change one port: no switchport access vlan 100 sends that port back to VLAN 1, and no switchport trunk allowed vlan 100 affects one trunk. delete flash:vlan.dat wipes every VLAN. Move the VLAN's ports somewhere else first, or they'll be stuck in a VLAN that no longer exists.",
+ q:[{t:"On a switch that is configured with multiple VLANs, which command will remove only VLAN 100 from the switch?",pt:"Switch(config)#"},
+    {t:"You created VLAN 100 by typing vlan 100 in global config mode. How do you delete it, and only it?",pt:"Switch(config)#"}],
+ h:["Most IOS commands are undone by putting a word in front of them.","Three words: no, then the command that created it."],
+ alts:["delete flash:vlan.dat","no switchport access vlan 100"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
