@@ -614,7 +614,14 @@ const CP1_CARDS=[
  q:[{t:"What information is added to the switch table from incoming frames? The ____ and incoming port number. Two words."},
     {t:"A frame from PC1 arrives on Fa0/3. Which address from that frame does the switch record next to Fa0/3?"}],
  h:["Layer 2 switches deal in MAC addresses, not IP. And learning is about who sent the frame.","Two words: where the frame came from, then the layer 2 address type."],
- alts:["destination MAC","source IP"]}
+ alts:["destination MAC","source IP"]},
+{id:"cp1-21",a:"congestion",topic:"Switching methods",ok:["congestion","network congestion","when congestion occurs","congested","busy port","a busy port"],
+ does:"Switch buffers store received frames so they aren't dropped too early when the network is congested.",
+ why:"If the outgoing port is busy, frames wait in buffer memory instead of being discarded. Traps: buffers have nothing to do with collisions, since switch ports don't have them in full duplex. They have nothing to do with failed autonegotiation either. And error checking is the FCS's job.",
+ q:[{t:"How do switch buffers affect network performance? They store frames received, preventing premature frame discarding when network ____ occurs."},
+    {t:"Frames arrive faster than an outgoing port can send them, and buffers keep them from being dropped. What's that condition called? One word."}],
+ h:["Not collisions. Think of too much traffic trying to get through at once.","It's the word for a traffic jam, or a stuffy nose."],
+ alts:["collision","autonegotiation"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
