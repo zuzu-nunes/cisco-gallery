@@ -495,7 +495,14 @@ const CP1_CARDS=[
  q:[{t:"What is the purpose of a VLAN? One word: a VLAN logically ____ a network into separate broadcast domains."},
     {t:"Sales and IT share the same switches, but you want each group in its own broadcast domain. What does a VLAN do to the network? One word."}],
  h:["The answer is about broadcast domains: a VLAN cuts one big one into smaller ones.","It's the word for one slice of an orange, used here as a verb."],
- alts:["encrypt","route"]}
+ alts:["encrypt","route"]},
+{id:"cp1-04",a:"no shutdown",topic:"Interfaces",ok:["no shutdown","no shut","no shutdow","no shu"],
+ does:"Turns on a router interface. Router interfaces start out administratively down until you enter it.",
+ why:"\\"Administratively down\\" means nobody turned the port on. In this setup R2 is the DCE end of the serial cable, so the clock rate belongs on R2, not R1. A missing clock rate wouldn't show as administratively down anyway. end only leaves config mode, and IPv6 enable has nothing to do with it.",
+ q:[{t:"R1's serial 0/0/0 got a description and the IP address 209.165.200.225 255.255.255.252, then the admin typed exit. R2 is the DCE end of the link. The interface shows as administratively down. What additional command must be entered on R1's serial interface to bring it up?",pt:"R1(config-if)#"},
+    {t:"show ip interface brief says a router port is \\"administratively down\\" even though it has an IP address. Which interface command fixes it?",pt:"R1(config-if)#"}],
+ h:["Administratively down means the port is still switched off. Router ports start that way.","Two words: the command that turns a port off, with \\"no\\" in front of it."],
+ alts:["clockrate 128000","end"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
