@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cisco Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: the hub is a 24-port switch faceplate. Each port is one card, and its light shows how well you know it. Rounds happen on a console screen. */
+:root{
+  color-scheme:dark;
+  --rack:#10212c; --chassis:#1b3442; --chassis-hi:#26465a; --screen:#08151c; --line:rgba(190,225,240,.16);
+  --ink:#e8f3f7; --muted:#9db8c4; --cable:#74c7ec; --cable-ink:#06202c;
+  --good:#5be08f; --amber:#f5b83d; --bad:#ff8a78;
+  --bronze:#cf9464; --silver:#c9d4dc; --gold:#f0c84f; --hero:#b79bff;
+  --display:"Saira Condensed","Arial Narrow",ui-sans-serif,sans-serif;
+  --body:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--rack);color:var(--ink);font:400 16px/1.5 var(--body);padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.wrap>*{min-width:0}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:clamp(44px,9vw,68px);line-height:.92;font-weight:800;text-transform:uppercase}
+h2{font-size:26px;font-weight:700;text-transform:uppercase;line-height:1.1}
+p{margin:0}
+.eyebrow{font:600 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cable)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--cable);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--chassis);border-radius:6px;padding:11px 16px;font-weight:600}
+.btn:hover{border-color:var(--cable)}
+.btn.primary{background:var(--cable);border-color:var(--cable);color:var(--cable-ink)}
+.btn.ghost{background:transparent}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+
+/* stats */
+.stats{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:10px}
+.stat{border-top:2px solid var(--line);padding-top:10px;display:grid;gap:3px;align-content:start;min-width:0}
+.stat .k{font:600 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font:800 42px/1 var(--display);font-variant-numeric:tabular-nums}
+.stat .s{font-size:13px;line-height:1.35;color:var(--muted)}
+
+/* faceplate */
+.face{background:linear-gradient(180deg,var(--chassis-hi),var(--chassis) 30%);border:1px solid var(--line);border-radius:6px;padding:14px 16px 16px;display:grid;gap:12px}
+.face-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:500 12px/1.3 var(--mono);color:var(--muted)}
+.ports{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px 6px}
+.port{border:0;background:none;padding:0;display:grid;gap:4px;justify-items:center;color:var(--muted);--lit:transparent}
+.port .led{width:9px;height:9px;border-radius:50%;background:#0a171e;border:1px solid rgba(255,255,255,.14)}
+.port .jack{width:100%;max-width:46px;aspect-ratio:1/.86;background:var(--screen);clip-path:polygon(0 0,100% 0,100% 74%,78% 74%,78% 100%,22% 100%,22% 74%,0 74%);display:grid;place-items:center;font:700 13px/1 var(--display);color:var(--lit)}
+.port .num{font:500 10px/1 var(--mono);font-variant-numeric:tabular-nums}
+.port:hover .jack{background:#16323f}
+.port.sel .num{color:var(--ink);font-weight:600}
+.port[data-s="tried"]{--lit:var(--amber)}
+.port[data-s="solved"]{--lit:var(--good)}
+.port[data-s="1"]{--lit:var(--bronze)}
+.port[data-s="2"]{--lit:var(--silver)}
+.port[data-s="3"]{--lit:var(--gold)}
+.port[data-s="4"]{--lit:var(--hero)}
+.port:not([data-s="off"]) .led{background:var(--lit);border-color:var(--lit);box-shadow:0 0 7px var(--lit)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block}
+.detail{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.detail .term{font:600 19px/1.3 var(--mono);color:var(--cable);overflow-wrap:anywhere}
+
+/* lessons */
+.lessons{display:grid;gap:10px}
+.lesson-list{display:grid;gap:6px}
+.lesson{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:transparent;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.lesson:hover{border-color:var(--cable)}
+.lesson.next{background:var(--cable);border-color:var(--cable);color:var(--cable-ink)}
+.lesson-n{font:600 14px var(--mono);font-variant-numeric:tabular-nums}
+.lesson-t{font-weight:600}
+.lesson-s{font:500 12px/1.3 var(--mono);color:var(--muted)}
+.lesson.next .lesson-s{color:#0f3a4c}
+.lesson-step{display:grid;gap:14px}
+.lesson-step>*{min-width:0}
+.diagram{margin:0;background:var(--screen);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font:500 14px/1.5 var(--mono);color:var(--good);overflow-x:auto;white-space:pre}
+.term-box{border-left:3px solid var(--cable);padding:2px 0 2px 12px;display:grid;gap:4px}
+.term-box .term{font:600 19px/1.3 var(--mono);color:var(--cable);overflow-wrap:anywhere}
+.choice.plain{font:500 16px/1.4 var(--body)}
+.choice[disabled]{opacity:.45;cursor:not-allowed}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* module picker */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tab{text-align:left;background:transparent;border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:2px;align-content:start;min-width:0}
+.tab:hover{border-color:var(--cable)}
+.tab.on{background:var(--chassis-hi);border-color:var(--cable)}
+.tab-name{font-weight:600;font-size:15px;line-height:1.3}
+.tab-sub{font:500 12px/1.3 var(--mono);color:var(--muted)}
+
+/* modes */
+.mode.wide{grid-column:1/-1}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode{text-align:left;background:var(--chassis);border:1px solid var(--line);border-radius:6px;padding:15px 16px;display:grid;gap:5px;align-content:start}
+.mode:hover{border-color:var(--cable)}
+.mode[disabled]{opacity:.45;cursor:not-allowed}
+.mode[disabled]:hover{border-color:var(--line)}
+.mode .t{font:800 25px/1 var(--display);text-transform:uppercase}
+.mode .d{font-size:14px;line-height:1.4;color:var(--muted)}
+.mode.featured{background:var(--cable);border-color:var(--cable);color:var(--cable-ink)}
+.mode.featured .d{color:#0f3a4c}
+
+/* round */
+.console{background:var(--screen);border:1px solid var(--line);border-radius:6px;padding:20px;display:grid;gap:16px}
+.ask{font-size:20px;line-height:1.4;font-weight:500;max-width:62ch}
+.term-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:500 17px/1.4 var(--mono);color:var(--good)}
+.term-line span{overflow-wrap:anywhere;min-width:0}
+.term-line input{flex:1 1 180px;min-width:0;max-width:100%;background:transparent;border:0;border-bottom:2px solid var(--good);color:var(--ink);font:500 17px/1.4 var(--mono);padding:4px 2px;border-radius:0}
+.term-line input:focus{outline:none;border-bottom-color:var(--cable)}
+.term-line input:disabled{opacity:.8}
+.msg{border-left:3px solid var(--c,var(--line));padding:2px 0 2px 12px;font-size:15px;max-width:66ch}
+.msg b{font-weight:600}
+.msg code,.why code{font:500 14.5px var(--mono);color:var(--cable);overflow-wrap:anywhere}
+.msg.bad{--c:var(--bad)}.msg.hint{--c:var(--amber)}.msg.ok{--c:var(--good)}
+.choices{display:grid;gap:8px}
+.choice{text-align:left;font:500 16px/1.3 var(--mono);background:var(--chassis);border:1px solid var(--line);border-radius:6px;padding:11px 14px;overflow-wrap:anywhere}
+.choice:hover{border-color:var(--cable)}
+.reveal{display:grid;gap:10px}
+.reveal .answer{font:600 24px/1.25 var(--mono);color:var(--good);overflow-wrap:anywhere}
+.why{max-width:66ch}
+.chip{display:inline-block;font:600 12px/1.3 var(--mono);padding:4px 8px;border-radius:3px;background:var(--chassis);color:var(--muted);width:fit-content;max-width:100%}
+.chip.up{background:var(--good);color:#06240f}
+.track{height:4px;background:var(--chassis);border-radius:2px;overflow:hidden}
+.track>i{display:block;height:100%;background:var(--cable);transition:width .3s}
+
+/* worksheet */
+.ws{display:grid;gap:4px}
+.ws-row{display:grid;grid-template-columns:30px minmax(0,1fr) 62px;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ws-n{font:500 14px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.ws-text{line-height:2}
+.ws-text select{font:500 14px var(--mono);background:var(--screen);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:3px 4px;max-width:100%;width:190px}
+.ws-mark{font:600 12px var(--mono);text-align:right}
+.ws-mark.yes{color:var(--good)}.ws-mark.no{color:var(--amber)}
+.sticky{position:sticky;bottom:0;background:var(--rack);padding-block:12px;border-top:1px solid var(--line)}
+.score{font:800 56px/1 var(--display);font-variant-numeric:tabular-nums}
+footer{font-size:13px;color:var(--muted)}
+
+@media (max-width:640px){
+  .tabs{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ports{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .modes{grid-template-columns:minmax(0,1fr)}
+  .console{padding:16px}
+  .ask{font-size:18px}
+  .ws-row{grid-template-columns:26px minmax(0,1fr) 54px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ok = every spelling that counts, including IOS abbreviations. Prompts never contain the answer. */
+const M1_CARDS=[
+{id:"c01",a:"enable",topic:"Modes",lab:true,ok:["enable","en"],
+ does:"Moves you from user EXEC mode (the > prompt) up to privileged EXEC mode (the # prompt).",
+ why:"IOS opens in a limited mode where you can look around but not change or save much. This is the first command you type on almost every device.",
+ q:[{t:"You just plugged into a switch and the prompt ends in >. You want it to end in #. What do you type?",pt:"Switch>"},
+    {t:"Which command takes you from the limited mode you land in at login up to the mode where you can read the full configuration and save it?",pt:"Switch>"}],
+ h:["You're moving from user EXEC to privileged EXEC. Think of a verb that means \"give permission to do more.\"","It's one word, and it's usually the very first thing you type after connecting."],
+ alts:["configure terminal","login"]},
+{id:"c02",a:"configure terminal",topic:"Modes",lab:true,ok:["configure terminal","conf t","config t","conf term","config terminal","configure t"],
+ does:"Enters global configuration mode, where you change settings for the whole device.",
+ why:"You can look from the # prompt, but changing device-wide settings takes one more step. Everyone shortens this one when typing it.",
+ q:[{t:"You're at the # prompt and need to change a setting for the whole switch. Which command gets you to the (config)# prompt?",pt:"Switch#"},
+    {t:"Going down the IOS mode ladder: user EXEC, privileged EXEC, then global configuration. Which command makes that last step?",pt:"Switch#"}],
+ h:["Two words. The first says you're about to set something up. The second says where the commands come from.","The second word is the thing you're typing into right now, like the Terminal app."],
+ alts:["enable","service password-encryption"]},
+{id:"c03",a:"hostname",topic:"Basics",lab:true,ok:["hostname","hostname s1"],
+ does:"Sets the device's name, which shows up in the prompt.",
+ why:"With ten switches all called Switch, it's easy to change the wrong one. A name in the prompt tells you where you are before you hit Enter.",
+ q:[{t:"The prompt says Switch(config)#. You want it to say S1(config)# instead. Which command does that? (You can include the name or leave it off.)",pt:"Switch(config)#"},
+    {t:"Which command changes the name a device shows in its own prompt?",pt:"Switch(config)#"}],
+ h:["The word for a device's name on a network. Windows calls it the computer name.","It's two small words stuck together: the machine that hosts things, plus what you call it."],
+ alts:["description","banner motd"]},
+{id:"c04",a:"secret",topic:"Passwords",lab:true,ok:["secret","enable secret","secret class","enable secret class"],
+ does:"Sets the privileged EXEC password and stores it encrypted.",
+ why:"The other option, enable password, sits in the configuration as readable text. If both are set, this encrypted one wins.",
+ q:[{t:"Finish the command. It protects privileged EXEC mode and stores the password encrypted.",pt:"Switch(config)# enable"},
+    {t:"You can protect privileged mode with enable password or with a stronger keyword that stores it encrypted. What's the stronger keyword?",pt:"Switch(config)# enable"}],
+ h:["Plain text would be readable by anyone looking at the configuration. The keyword means something kept hidden.","Think of something you'd whisper and tell no one."],
+ alts:["password","motd"]},
+{id:"c05",a:"service password-encryption",topic:"Passwords",ok:["service password-encryption","service password encryption"],
+ does:"Scrambles every plaintext password in the configuration file.",
+ why:"It covers the console and VTY passwords that would otherwise show up readable. The scrambling is weak and easy to crack, so it stops someone reading over your shoulder and not much more.",
+ q:[{t:"You run show running-config and your console password is sitting there in readable text. Which one global command scrambles all of those at once?",pt:"Switch(config)#"},
+    {t:"After this command, line passwords appear in the configuration as a scrambled string marked with a 7. Which command is it?",pt:"Switch(config)#"}],
+ h:["It's a three-part name that literally describes what it does to passwords.","It starts by turning on a background feature, the word for that being \"service.\""],
+ alts:["enable secret","crypto key generate rsa"]},
+{id:"c06",a:"motd",topic:"Basics",lab:true,ok:["motd","banner motd"],
+ does:"The keyword for a banner shown to everyone who connects, before login.",
+ why:"It's where the legal warning goes: authorized access only. You used it in lab 2.7.6, wrapped in a delimiter character like #.",
+ q:[{t:"You want a legal warning shown to anyone who connects, before they log in. What keyword finishes this command?",pt:"Switch(config)# banner"},
+    {t:"In lab 2.7.6 you put \"Authorized Access Only\" on the switch's login screen. Which keyword goes right after the word banner?",pt:"Switch(config)# banner"}],
+ h:["It's a four-letter abbreviation for a daily announcement.","Spell it out: message of the ... what?"],
+ alts:["login","hostname"]},
+{id:"c07",a:"NVRAM",topic:"Memory",ok:["nvram","non-volatile ram","non volatile ram","nonvolatile ram","non-volatile random access memory"],
+ does:"Memory that keeps its contents with the power off. The startup configuration lives here.",
+ why:"When a device boots, it reads its saved settings from here. No saved copy means it comes up blank.",
+ q:[{t:"You pull the power on a switch, plug it back in, and your saved settings are still there. What type of memory held them?"},
+    {t:"Where does the startup configuration live?"}],
+ h:["The name starts with letters that mean \"doesn't forget without power.\"","\"Volatile\" memory forgets at power-off. This is the opposite, so the name begins with \"non.\""],
+ alts:["RAM","flash"]},
+{id:"c08",a:"RAM",topic:"Memory",ok:["ram","random access memory"],
+ does:"Fast working memory that's wiped at power-off. The running configuration lives here.",
+ why:"Every command you type takes effect here right away. That's why a config can work perfectly and still disappear after a power cut if you never saved it.",
+ q:[{t:"You spend an hour configuring a switch, someone trips over the power cord, and your changes are gone. What type of memory were they in?"},
+    {t:"Where does the running configuration live?"}],
+ h:["The same kind of memory in your laptop that loses your unsaved document when the battery dies.","Three letters. When you buy a PC, this is the number listed in GB right next to the CPU."],
+ alts:["NVRAM","flash"]},
+{id:"c09",a:"console",topic:"Access",lab:true,ok:["console","con","line console","line con","console 0","con 0","line console 0","line con 0"],
+ does:"The local line, used with a cable plugged straight into the device.",
+ why:"It works even with no IP address configured, which makes it how you set up a brand-new device or rescue a broken one.",
+ q:[{t:"A brand-new switch has no IP address, so you connect with a cable straight into its management port. Which line do you configure for that access?",pt:"Switch(config)# line",post:"0"},
+    {t:"Which line type is for someone standing at the device with a cable plugged in, not coming in over the network?",pt:"Switch(config)# line",post:"0"}],
+ h:["Think about what's printed on the blue rollover cable you use in the labs.","Game machines share the name: an Xbox is one."],
+ alts:["vty","ssh"]},
+{id:"c10",a:"remote",topic:"Access",ok:["remote","remote access"],
+ does:"The kind of access that happens over the network, without being physically at the device.",
+ why:"VTY lines are virtual, with no physical port behind them. They're how you manage gear that's in a closet three buildings away.",
+ q:[{t:"A cable plugged into the device is local access. Coming in over the network through VTY lines is what kind of access? One word."},
+    {t:"You manage a switch from your desk while the switch sits in another building. What's this kind of access called?"}],
+ h:["It's the opposite of local.","It's the same word as in \"working from home\" jobs, and the thing you use to change the TV channel."],
+ alts:["console","local"]},
+{id:"c11",a:"Telnet",topic:"Access",ok:["telnet"],
+ does:"An old remote login protocol that sends everything, passwords included, in clear text.",
+ why:"Anyone capturing packets on the path can read your password as you type it. That's why it's been replaced almost everywhere.",
+ q:[{t:"Someone runs a packet capture while you log in to a switch remotely and reads your password straight off the screen. Which protocol were you using?"},
+    {t:"Which old protocol for logging in over the network, on TCP port 23, is considered insecure because nothing it sends is encrypted?"}],
+ h:["It's the old one, from the days before anyone worried about packet captures.","Six letters. The name comes from \"teletype network.\""],
+ alts:["ssh","HTTPS"]},
+{id:"c12",a:"rsa",topic:"SSH",ok:["rsa","crypto key generate rsa"],
+ does:"The algorithm keyword for generating the key pair SSH needs.",
+ why:"Encrypted logins need keys, and the device doesn't have any until you create them. IOS asks for a key size next. Pick 1024 or more, since SSH version 2 won't work below 768.",
+ q:[{t:"Before SSH can run, the device needs a key pair. Which algorithm name finishes this command?",pt:"Switch(config)# crypto key generate"},
+    {t:"You're building the keys that encrypted logins depend on. What three-letter algorithm keyword completes the command?",pt:"Switch(config)# crypto key generate"}],
+ h:["It's a public-key encryption algorithm you've probably seen on GitHub SSH keys.","Three letters, the initials of the three people who invented it."],
+ alts:["aes","ssh"]},
+{id:"c13",a:"ssh",topic:"SSH",ok:["ssh","transport input ssh","secure shell"],
+ does:"The encrypted remote login protocol. Using it after transport input blocks anything else.",
+ why:"Setting up encrypted login isn't enough by itself. Unless you restrict the VTY lines, the insecure way in can stay open.",
+ q:[{t:"You want your VTY lines to refuse unencrypted connections. What word finishes this command?",pt:"Switch(config-line)# transport input"},
+    {t:"Which protocol encrypts your session when you log in over the network, so it's the only one you should allow on VTY lines?",pt:"Switch(config-line)# transport input"}],
+ h:["It's the same tool you'd use to log in to a cloud server from the terminal.","Three letters. The S stands for secure."],
+ alts:["telnet","all"]},
+{id:"c14",a:"full",topic:"Ports",ok:["full","full duplex","full-duplex","duplex full"],
+ does:"The duplex setting where a port sends and receives at the same time.",
+ why:"Picture a phone call compared to a walkie-talkie. Both sides can talk at once, so there are no collisions and the link gets its full speed in both directions.",
+ q:[{t:"A phone call lets both people talk at once, and a walkie-talkie doesn't. What duplex setting is like the phone call?",pt:"Switch(config-if)# duplex"},
+    {t:"A port can send and receive at the same moment and never sees collisions. What duplex setting is it using?",pt:"Switch(config-if)# duplex"}],
+ h:["There are only a few duplex settings. You want the one that gives you the whole link in both directions.","Think of a glass with no room left in it."],
+ alts:["half","auto"]},
+{id:"c15",a:"auto-MDIX",topic:"Ports",ok:["auto-mdix","auto mdix","automdix","mdix auto","mdix"],
+ does:"Lets a port detect the cable type and adjust itself, so the link comes up with either straight-through or crossover.",
+ why:"Years ago, plugging a switch into a switch with the wrong cable meant no link. This feature is why that rarely happens now.",
+ q:[{t:"You connect two switches with what should be the wrong cable type, and the link comes up anyway. Which port feature made that work?"},
+    {t:"Which feature means you don't have to care whether a cable is straight-through or crossover?"}],
+ h:["It has a hyphen. The first part says it happens by itself.","The second part is four letters: Medium-Dependent Interface Crossover."],
+ alts:["full duplex","description"]},
+{id:"c16",a:"SVI",topic:"Management",lab:true,ok:["svi","switch virtual interface"],
+ does:"A virtual interface on a switch that can hold an IP address for management.",
+ why:"Layer 2 switch ports don't hold IP addresses, so the switch needs a software interface to be reachable. It usually sits on VLAN 1 until you move it.",
+ q:[{t:"Physical ports on a layer 2 switch can't hold an IP address, but you still need to reach the switch over the network. What three-letter virtual thing holds the IP?"},
+    {t:"In lab 2.7.6 you gave a switch an IP address so you could ping it. What's the correct name for the interface that held that address? Use the three-letter abbreviation."}],
+ h:["The three letters stand for what it is: a software-only interface living on a switch.","Starts with S for switch. The V tells you it isn't physical."],
+ alts:["VTY","MAC"]},
+{id:"c17",a:"default gateway",topic:"Management",ok:["default gateway","default-gateway","ip default-gateway","gateway"],
+ does:"The router address a device sends traffic to when the destination is outside its own network.",
+ why:"Without it, the switch can answer devices on its own subnet but has no idea how to reply to anyone else. Help desk tip: this is the first thing to check on a PC that reaches local stuff but not the internet.",
+ q:[{t:"You can reach a switch from your own subnet, but a tech on another subnet can't. The switch has an IP address. What's it missing?"},
+    {t:"What do you call the router address a device sends traffic to when the destination is on a different network?"}],
+ h:["You've seen it on the help desk, in ipconfig output, right under the subnet mask.","Two words. It's the door out of the local network that's used unless told otherwise."],
+ alts:["SVI","hostname"]},
+{id:"c18",a:"ip",topic:"Verify",lab:true,ok:["ip","show ip interface brief","sh ip int br","sh ip int brief","show ip int brief","show ip int br","sho ip int br"],
+ does:"Finishes show ip interface brief, the fast overview of every interface's address and status.",
+ why:"This is the first command to run when something's not connecting. One screen shows each interface with its address and whether it's up.",
+ q:[{t:"You need a one-screen list of every interface with its address and up/down status. What word goes in the gap?",pt:"Switch# show",post:"interface brief"},
+    {t:"Which protocol name goes in this verification command? It's the same two letters in front of every address you've configured.",pt:"Switch# show",post:"interface brief"}],
+ h:["The command lists addresses, so the word is the kind of address.","It's two letters. You see them in ipconfig."],
+ alts:["mac","running-config"]},
+{id:"c19",a:"no shutdown",topic:"Ports",lab:true,ok:["no shutdown","no shut"],
+ does:"Turns an interface on by undoing its shut-off state.",
+ why:"Router interfaces start out off. Many IOS commands are undone by putting \"no\" in front, so this one means \"don't be off.\"",
+ q:[{t:"show ip interface brief says a router interface is administratively down. You're in interface mode. What brings it up?",pt:"Router(config-if)#"},
+    {t:"You put an IP address on a router interface and it still doesn't pass traffic, because router interfaces start out off. Which command fixes that?",pt:"Router(config-if)#"}],
+ h:["IOS undoes a command by putting one small word in front of it. What command would turn the port off?","It's a double negative: \"don't be off.\""],
+ alts:["enable","transport input ssh"]},
+{id:"c20",a:"description",topic:"Ports",ok:["description","desc","descr","description link to room 204 printer"],
+ does:"Adds a text note to an interface that explains what it's for.",
+ why:"It changes nothing about how the port works. It tells the next tech, who may be future you, what's plugged in there.",
+ q:[{t:"You want a note on this port saying \"Link to Room 204 printer\" so the next tech knows what's plugged in. Which command adds it?",pt:"Switch(config-if)#"},
+    {t:"Which interface command documents what a port is used for, without changing how the port works?",pt:"Switch(config-if)#"}],
+ h:["It's the plain English word for writing out what something is.","A store listing has a title, a price, and this."],
+ alts:["hostname","banner motd"]},
+{id:"c21",a:"copy running-config startup-config",topic:"Lab",lab:true,ok:["copy running-config startup-config","copy run start","copy running startup","copy run startup","copy running start","write","wr","write memory","wr mem"],
+ does:"Saves what's running now into the saved configuration.",
+ why:"Everything you type only takes effect in live memory. This is the step that makes it survive a reboot, and forgetting it is a classic mistake.",
+ q:[{t:"Your config works and you want it to survive a reboot. Which command saves it? (The short version you used in lab 2.7.6 counts.)",pt:"S1#"},
+    {t:"Which command copies the live configuration over the saved one?",pt:"S1#"}],
+ h:["It's a file copy. Source first, then destination.","The source is the config that's running. The destination is the one used at startup."],
+ alts:["show running-config","reload"]},
+{id:"c22",a:"interface vlan 1",topic:"Lab",lab:true,ok:["interface vlan 1","interface vlan1","int vlan 1","int vlan1"],
+ does:"Enters the configuration mode for the switch's VLAN 1 management interface.",
+ why:"In the lab you typed this, then ip address, then turned the interface on. Those three steps are what make a switch reachable.",
+ q:[{t:"You want to give the switch a management IP on the default VLAN. Which command gets you into the right interface first?",pt:"S1(config)#"},
+    {t:"In lab 2.7.6, which command came right before you typed ip address on the switch?",pt:"S1(config)#"}],
+ h:["You're configuring an interface, and it's named after the default VLAN.","Three words, or the short version: int, then the VLAN, then its number."],
+ alts:["line vty 0 15","interface fa0/1"]},
+{id:"c23",a:"login",topic:"Lab",lab:true,ok:["login"],
+ does:"Tells a line to actually check for a password.",
+ why:"Setting a password on a line does nothing until you turn on checking. In lab 2.7.6 you typed this one right after the password.",
+ q:[{t:"You set a password on the console line, but nobody gets asked for it when they connect. Which one-word command turns the check on?",pt:"S1(config-line)#"},
+    {t:"Under line console 0 you need two commands: password, and which other one, to make the line ask for it?",pt:"S1(config-line)#"}],
+ h:["It's the thing you do to any website before you see your account.","It's a word you see above a password box. Five letters."],
+ alts:["enable","transport input ssh"]},
+{id:"c24",a:"ip domain-name",topic:"Lab",lab:"1.3.6",ok:["ip domain-name","ip domain name","ip domain-name cisco.com","ip domain name cisco.com"],
+ does:"Sets the device's domain, which key generation needs along with a hostname.",
+ why:"Key names are built from the hostname plus the domain. That's why SSH setup in lab 1.3.6 needs both before you can generate keys.",
+ q:[{t:"You try to generate SSH keys and IOS tells you to define a domain name first. Which command sets the domain to cisco.com? (You can leave off the domain itself.)",pt:"S1(config)#"},
+    {t:"An SSH key's name is built from two things: the hostname, and what else? Give the command that sets the other one.",pt:"S1(config)#"}],
+ h:["The command starts with ip, and describes what comes after the dot in a web address.","Two words after the start, or one hyphenated word: domain and name."],
+ alts:["hostname","ip default-gateway"]}
+];
+
+const M2_CARDS=[
+{id:"m2-01",a:"ingress",topic:"Frames",ok:["ingress","ingress port"],
+ does:"The port where a frame enters a switch.",
+ why:"A port's role depends on the direction of the frame. The switch does its address learning on this side, as the frame comes in.",
+ q:[{t:"A frame from PC1 arrives at Fa0/3 on a switch. For this frame, what do you call Fa0/3?"},
+    {t:"What's the term for the port a frame comes in through?"}],
+ h:["It's the formal word for going in. It's the opposite of the word for going out.","It starts with the letters that spell the word \"in.\""],
+ alts:["egress","trunk"]},
+{id:"m2-02",a:"egress",topic:"Frames",ok:["egress","egress port"],
+ does:"The port a switch sends a frame out of.",
+ why:"The switch looks up the frame's target, picks this port, and sends the frame on its way. The same physical port can play either role depending on the frame.",
+ q:[{t:"The switch decides a frame belongs on Fa0/7 and sends it out that way. For this frame, what do you call Fa0/7?"},
+    {t:"What's the term for the port a frame leaves through?"}],
+ h:["It's the formal word for going out, or for an exit.","You'll also see this word in cloud networking, on AWS security groups: the rules for outbound traffic."],
+ alts:["ingress","access"]},
+{id:"m2-03",a:"source",topic:"MAC table",ok:["source","source mac","source mac address","source address","src"],
+ does:"The address of the device that sent the frame. Switches learn from this one.",
+ why:"If a frame from PC1 came in on Fa0/3, then PC1 must be reachable through Fa0/3. That's the whole learning trick, and it's why the table fills itself in.",
+ q:[{t:"Nobody typed in the switch's MAC table, but it knows PC1 is on Fa0/3. Which of the two MAC addresses in PC1's frame did it read to learn that?"},
+    {t:"Every frame carries two MAC addresses. Which one tells the switch \"this device lives on the port this frame came in on\"?"}],
+ h:["Think about what a frame tells you about who sent it, like a return address on an envelope.","It's the word for where something comes from, like the start of a river."],
+ alts:["destination","broadcast"]},
+{id:"m2-04",a:"destination",topic:"MAC table",ok:["destination","destination mac","destination mac address","destination address","dest","dst"],
+ does:"The address of the device the frame is going to. Switches forward based on this one.",
+ why:"Learning uses one address and forwarding uses the other. Remember both halves: learn from who sent it, forward based on where it's going.",
+ q:[{t:"A frame comes in and the switch has to choose which port to send it out of. Which MAC address in the frame does it look up in its table?"},
+    {t:"Every frame carries two MAC addresses. Which one works like the address on the front of an envelope?"}],
+ h:["The switch needs to know where the frame is headed.","It's the word you type into a GPS."],
+ alts:["source","gateway"]},
+{id:"m2-05",a:"CAM",topic:"MAC table",ok:["cam","cam table"],
+ does:"The other name for the MAC address table, after the fast memory it's stored in.",
+ why:"This memory is searched by what's stored in it, not by location, so the switch finds a match almost instantly. You'll hear engineers say it out loud as one word.",
+ q:[{t:"The MAC address table has another three-letter name, taken from the type of memory that holds it. What is it?"},
+    {t:"A senior engineer asks whether a MAC is in the switch's \"___ table.\" What three letters did they say?"}],
+ h:["It's short for a kind of memory that's searched by its content, not by an address.","Three letters, and also the short word for what's on top of your laptop screen."],
+ alts:["ARP","FIB"]},
+{id:"m2-06",a:"mac",topic:"MAC table",ok:["mac","show mac address-table","sh mac address-table","show mac-address-table"],
+ does:"Finishes show mac address-table, which lists the addresses a switch has learned and their ports.",
+ why:"When you need to know which port a device is plugged into, this is the command that tells you. Help desk tip: find the device's address with ipconfig /all, then look for it here.",
+ q:[{t:"You need to find which switch port a PC is plugged into. What word finishes this command?",pt:"Switch# show",post:"address-table"},
+    {t:"The table you want lists layer 2 addresses and their ports. What word finishes the command?",pt:"Switch# show",post:"address-table"}],
+ h:["What kind of address does a switch work with? It's the physical address burned into a network card.","Three letters, and it's also what people call an Apple computer."],
+ alts:["ip","arp"]},
+{id:"m2-07",a:"300",topic:"MAC table",ok:["300","300 seconds","300 sec","300s"],
+ does:"The default number of seconds before an unused dynamic MAC entry is removed.",
+ why:"The table has limited space and devices move. Any new frame from a device restarts its timer, so only quiet entries get removed.",
+ q:[{t:"You unplug a printer and it goes quiet. By default, how many seconds until a Cisco switch forgets its MAC entry?"},
+    {t:"What's the default aging time for a dynamic MAC address entry on a Cisco switch, in seconds?"}],
+ h:["It's a few minutes, but the question wants seconds.","It's exactly 5 minutes. Do the multiplication."],
+ alts:["60","3600"]},
+{id:"m2-08",a:"flooding",topic:"Forwarding",ok:["flooding","flood","floods"],
+ does:"Sending a frame out every port except the one it came in on, because the destination isn't in the table.",
+ why:"The switch doesn't know where the device is, so it asks everyone. When that device replies, its reply teaches the switch where it lives, and the next frames go straight there.",
+ q:[{t:"A switch gets a frame for a MAC address that isn't in its table, so it sends a copy out every port except the one it arrived on. What's that called?"},
+    {t:"You start a capture on a PC and see a frame meant for another device, because the switch didn't know that device's port yet. What was the switch doing?"}],
+ h:["Picture water spilling into every room of a house.","It's what a burst pipe does to your basement, with -ing on the end."],
+ alts:["filtering","learning"]},
+{id:"m2-09",a:"hub",topic:"Domains",ok:["hub","a hub","ethernet hub"],
+ does:"An old layer 1 device that repeats every signal out every other port, with no idea about addresses.",
+ why:"Every device attached has to share the wire and take turns, and anyone can see everyone's traffic. That's the problem switches were built to fix.",
+ q:[{t:"This old device has no MAC table. Whatever comes in one port goes out all the others, and everything attached can collide. What is it?"},
+    {t:"You find an old device in a closet where every PC plugged into it slows the others down, since only one can talk at a time. What is it?"}],
+ h:["It's the layer 1 ancestor of a switch.","Three letters. It's also what you call a USB splitter, or the center of a wheel."],
+ alts:["bridge","switch"]},
+{id:"m2-10",a:"half",topic:"Domains",ok:["half","half duplex","half-duplex","duplex half"],
+ does:"The duplex setting where a device can send or receive, but not both at once.",
+ why:"Picture a walkie-talkie: one side talks while the other listens. Devices on a hub have to work this way, which is what makes collisions possible.",
+ q:[{t:"A walkie-talkie lets you talk or listen, but not both at the same moment. What duplex setting is like that?",pt:"Switch(config-if)# duplex"},
+    {t:"Which duplex mode forces a device to take turns sending and receiving?",pt:"Switch(config-if)# duplex"}],
+ h:["It only gets to use the link in one direction at a time, so it gets a fraction of the link.","Think of cutting something into two equal pieces."],
+ alts:["full","auto"]},
+{id:"m2-11",a:"CSMA/CD",topic:"Domains",ok:["csma/cd","csma cd","csmacd","csma-cd","carrier sense multiple access with collision detection","carrier sense multiple access/collision detection"],
+ does:"The method half-duplex Ethernet uses: listen before sending, and if signals crash, stop and retry after a random wait.",
+ why:"It works like polite conversation. Wait for quiet, and if two people start at once, both stop and wait a random moment. Full duplex doesn't need it, because collisions can't happen.",
+ q:[{t:"A device on a half-duplex link listens before it transmits. If its signal crashes into another one, it backs off a random time and tries again. What's this method called?"},
+    {t:"Which method lets half-duplex Ethernet devices detect and recover from collisions?"}],
+ h:["The name is an acronym with a slash in it: carrier sense, multiple access, then what it does about collisions.","The end of it means collision detection. The Wi-Fi version ends in CA, for avoidance."],
+ alts:["STP","ARP"]},
+{id:"m2-12",a:"collision domain",topic:"Domains",ok:["collision domain","collision domains"],
+ does:"The network segment where frames sent at the same time can crash into each other.",
+ why:"A hub makes one big one. A switch gives every port its own, which is a big reason switches replaced hubs.",
+ q:[{t:"On an old shared Ethernet segment, two devices transmit at once and their signals crash. What's the name for the group of devices where that can happen?"},
+    {t:"Each switch port is its own one of these, which is why two devices on different ports can't crash into each other. What is it? Two words."}],
+ h:["Two words. The first is what you call it when two signals crash. The second means an area of control.","The second word is the same one in \"web domain.\""],
+ alts:["broadcast domain","VLAN"]},
+{id:"m2-13",a:"broadcast domain",topic:"Domains",ok:["broadcast domain","broadcast domains"],
+ does:"The group of devices that all receive a frame sent to everyone by any one of them.",
+ why:"Too many devices in one means everyone's constantly interrupted by traffic that's not for them. Keeping them small is a core part of network design.",
+ q:[{t:"A PC sends an ARP request meant for everyone on the local network. What's the name for the group of devices that receive it? Two words."},
+    {t:"A plain switch passes a message meant for everyone out all its ports. What do you call the set of devices that message reaches? Two words."}],
+ h:["Two words. The first is a one-to-everyone message, like a TV signal. The second means an area of control.","TV and radio stations do the first word for a living."],
+ alts:["collision domain","subnet mask"]},
+{id:"m2-14",a:"router",topic:"Domains",ok:["router","a router","routers"],
+ does:"A layer 3 device that doesn't forward broadcasts between its interfaces, so each one is a separate broadcast domain.",
+ why:"This is where local traffic stops. To reach another network, traffic has to be deliberately routed across, and messages for everyone stay on their own side.",
+ q:[{t:"Broadcasts pass straight through a switch by default. Which device stops them at its interfaces?"},
+    {t:"Which layer 3 device separates broadcast domains by default?"}],
+ h:["It works at layer 3 and moves packets between networks.","You've got one at home, usually with blinking lights and your Wi-Fi name on a sticker."],
+ alts:["hub","access point"]},
+{id:"m2-15",a:"VLAN",topic:"Domains",ok:["vlan","vlans","virtual lan","virtual local area network"],
+ does:"A way to split one switch into several separate broadcast domains using configuration alone.",
+ why:"HR and IT can share the same physical switch but act like separate networks, with no extra hardware. You'll configure these a lot, and they come up constantly in network jobs.",
+ q:[{t:"HR and IT share one physical switch, and you want their broadcasts kept apart without buying a second switch. What do you configure?"},
+    {t:"What switch feature divides one broadcast domain into several?"}],
+ h:["It's a LAN that exists only in the configuration.","Add one letter, meaning \"virtual,\" to the front of the word LAN."],
+ alts:["subnet mask","EtherChannel"]},
+{id:"m2-16",a:"store-and-forward",topic:"Switching methods",ok:["store-and-forward","store and forward","store-and-forward switching","store and forward switching"],
+ does:"A switching method that takes in the whole frame and checks it for errors before sending it on.",
+ why:"It's the slowest of the methods, but bad frames die here and don't travel across the network. It's the method used by Catalyst access switches like the 2960s in your labs.",
+ q:[{t:"This switching method waits until it has the complete frame, checks for errors, and only then sends it on. What's it called?"},
+    {t:"Which switching method would never pass a corrupted frame along, because it checks every frame first?"}],
+ h:["The name is literally the two steps it does, joined with \"and.\"","Step 1: put the frame in memory, like a warehouse. Step 2: send it onward, like an email you pass along."],
+ alts:["Cut-through","Fragment-free"]},
+{id:"m2-17",a:"Cut-through",topic:"Switching methods",ok:["cut-through","cut through","cutthrough","cut-through switching","cut through switching"],
+ does:"A switching method that starts sending a frame as soon as it has read the destination MAC.",
+ why:"It has the lowest latency, since the switch barely waits. The catch is that it can pass along damaged frames, because it starts before the errors can be checked.",
+ q:[{t:"This switching method starts forwarding as soon as it has read the destination MAC, so it has the lowest latency. What's it called?"},
+    {t:"Which switching method is fastest, but may pass along corrupted frames because it never waits for the end of the frame?"}],
+ h:["It's a hyphenated name that means taking a shortcut.","Think of walking across a parking lot to save time. You ____ through it."],
+ alts:["store-and-forward","Fragment-free"]},
+{id:"m2-18",a:"Fragment-free",topic:"Switching methods",ok:["fragment-free","fragment free","fragmentfree","fragment-free switching","fragment free switching"],
+ does:"A variation of the fastest switching method that checks the first 64 bytes before sending the frame on.",
+ why:"Most collision damage shows up in the first 64 bytes, so this catches most bad frames at only a small speed cost. It's a compromise between the other two methods.",
+ q:[{t:"This switching method checks the first 64 bytes of a frame before forwarding it, which catches most collision damage. What's it called?"},
+    {t:"Which method is the compromise between speed and error checking, reading just enough of a frame to spot collision damage?"}],
+ h:["Damaged scraps left over from a collision are called fragments.","It's hyphenated. The second part is the word on a \"sugar-____\" label."],
+ alts:["store-and-forward","Cut-through"]},
+{id:"m2-19",a:"FCS",topic:"Frames",ok:["fcs","frame check sequence","frame check sequence field"],
+ does:"The field at the end of an Ethernet frame that holds a CRC value used to detect errors.",
+ why:"The sender calculates a value from the frame and puts it here. The receiver does the same math, and if the two don't match, the frame gets dropped.",
+ q:[{t:"Which three-letter field at the end of an Ethernet frame lets the receiver tell whether the frame got damaged on the way?"},
+    {t:"A switch runs the math on a received frame and compares the result to a value stored in the trailer. Which field holds that value?"}],
+ h:["The three letters mean a sequence used to check a frame.","It starts with F for frame. The last two are check and sequence."],
+ alts:["TTL","MTU"]},
+{id:"m2-20",a:"shared",topic:"Switching methods",ok:["shared","shared memory","shared memory buffering"],
+ does:"A type of memory buffering where frames sit in one common pool that all ports can access.",
+ why:"Frames don't have to move around inside the switch, because everything's already in the same pool. It's the alternative to giving each port its own queue, which is called port-based.",
+ q:[{t:"Instead of each port having its own queue, all ports use one common pool of memory for frames. What's this type of memory buffering called?"},
+    {t:"Which word goes with \"memory buffering\" when every port can access the same buffer?"}],
+ h:["The opposite of port-based memory, where every port keeps its own.","It's what you do with a pizza or a Google Doc."],
+ alts:["port-based","dedicated"]}
+];
+
+/* The class worksheets, in order. Each question belongs to the card with the same number. */
+const M1_WS=[
+["The "," command moves you from user EXEC mode to privileged EXEC mode."],
+["From privileged EXEC mode, the "," command enters global configuration mode."],
+["The "," command assigns a name to a switch or router."],
+["The enable "," command sets an encrypted password for privileged EXEC mode."],
+["The "," command encrypts all plaintext passwords in the configuration file."],
+["The banner "," command displays a message to users before they log in."],
+["The startup configuration is stored in "," and is kept when the device loses power."],
+["The running configuration is stored in "," and is lost when the device loses power."],
+["The line "," 0 command enters the configuration mode used for local, direct access to a device."],
+["VTY lines provide "," access to a device over the network."],
+[""," sends all data, including passwords, in clear text, so it is not secure."],
+["Before SSH can be used, a key pair must be created with the crypto key generate "," command."],
+["The transport input "," command restricts VTY lines to encrypted connections only."],
+[""," duplex allows a port to send and receive data at the same time."],
+[""," lets a switch port automatically detect the cable type (straight-through or crossover) and adjust."],
+["To manage a switch remotely, assign an IP address to its "," (typically VLAN 1)."],
+["A switch needs a "," configured so that it can be managed from remote networks."],
+["The show "," interface brief command displays interface IP addresses and their status."],
+["A router interface is administratively down until you enter the "," command."],
+["The "," command adds descriptive text to an interface to help document its purpose."]
+];
+const M2_WS=[
+["The port on which a frame enters a switch is called the "," port."],
+["The port out of which a switch sends a frame is called the "," port."],
+["A switch learns MAC addresses by examining the "," MAC address of each incoming frame."],
+["A switch looks up the "," MAC address of a frame in its MAC address table to decide where to forward it."],
+["The MAC address table is also called the "," table, which stands for content addressable memory."],
+["The show "," address-table command displays the switch's MAC address table."],
+["By default, a Cisco switch removes a dynamic MAC address entry after "," seconds of inactivity."],
+["When a switch receives a frame whose destination MAC address is not in its table, it sends the frame out all ports except the ingress port. This process is called ","."],
+["A "," repeats incoming signals out all other ports and creates a single shared collision domain."],
+["In "," duplex, a device can send or receive data, but not both at the same time."],
+["Devices operating in half-duplex mode use "," to detect and recover from collisions."],
+["A "," is a network segment in which frames sent at the same time can collide. Each switch port is its own."],
+["A "," is the group of devices that receive a broadcast frame sent by any one device in the group."],
+["By default, a switch does not separate broadcast domains, but a "," does."],
+["A "," can be configured on a switch to divide one broadcast domain into several."],
+["A switch using "," switching receives the entire frame and checks it for errors before forwarding it."],
+[""," switching begins forwarding a frame as soon as the destination MAC address is read, giving the lowest latency."],
+[""," switching, a variation of cut-through, checks the first 64 bytes of a frame before forwarding it."],
+["The "," field at the end of an Ethernet frame holds a CRC value used to detect errors."],
+["With "," memory buffering, frames are placed in a common memory buffer that all ports can access."]
+];
+/* Lessons assume no background. Each step has text, an optional diagram (pre), a new term, and an optional understanding check. */
+const M1_LESSONS=[
+{id:"l1-1",t:"Talking to a switch",cards:["c01","c02","c03"],steps:[
+ {h:"A switch is a computer with no screen",p:["A switch connects the devices on a network. It runs its own operating system, called IOS, and you control it by typing commands, the same way you'd use Command Prompt on Windows.","The text at the start of each line is called the prompt. It tells you two things: the device's name, and how much power you have right now."],pre:"Switch>\n^^^^^^ ^\nname   power level"},
+ {h:"Modes are like security levels",p:["IOS doesn't let you do everything at once. Think of an office building: the lobby, then the staff floor, then the control room. You move up one level at a time.","The lobby is called user EXEC mode. You can look around a little, but you can't change anything. Its prompt ends in >."],pre:"Switch>          user EXEC: the lobby\nSwitch#          privileged EXEC: the staff floor\nSwitch(config)#  global config: the control room"},
+ {h:"Moving up the ladder",p:["One command takes you from the lobby to the staff floor, where you can see everything and save your work. A second command takes you into the control room, where you change settings for the whole switch."],term:{a:"enable",d:"Moves you from > up to #."},term2:{a:"configure terminal",d:"Moves you from # up to (config)#. Most people type the short form, conf t."}},
+ {h:"Naming the switch",p:["Out of the box, every switch is called Switch. With ten of them, that's how you end up changing the wrong one. From the control room, one command gives the switch a real name, and the prompt changes right away."],term:{a:"hostname",d:"Sets the device's name. Typing hostname S1 turns the prompt into S1(config)#."}},
+ {check:{q:"The prompt says S1#. You want to change a setting for the whole switch. What has to happen first?",opts:["Move up one more level, into global config","Nothing, # is the highest level","Go back down to the > level"],a:0,why:"# lets you look and save, but device-wide changes need the (config)# level."}}
+]},
+{id:"l1-2",t:"Where settings are kept",cards:["c07","c08","c21"],steps:[
+ {h:"Think of an unsaved Word document",p:["When you type in Word, your changes exist right away, but they're only in memory. If the laptop dies before you hit Save, they're gone. A switch works exactly the same way."],pre:"running-config   what the switch is using right now\nstartup-config   the saved copy it loads when it boots"},
+ {h:"Two kinds of memory",p:["The running configuration lives in the fast working memory that gets wiped when the power goes out, like your laptop's memory.","The startup configuration lives in a separate memory that keeps its contents with the power off. Volatile means forgetful, so this one's called non-volatile."],term:{a:"RAM",d:"Working memory, wiped at power-off. The running configuration lives here."},term2:{a:"NVRAM",d:"Non-volatile memory, kept at power-off. The startup configuration lives here."}},
+ {h:"Hitting Save",p:["Every command you type changes the running configuration right away. It's only safe once you copy it over the saved one. The source comes first and the destination second, like a file copy."],term:{a:"copy running-config startup-config",d:"Saves your work. You typed the short form, copy run start, in lab 2.7.6."}},
+ {check:{q:"You configure a switch for an hour and don't save. The power goes out. What happens when it comes back?",opts:["It boots with the old saved settings, and your hour of work is gone","It keeps everything, since the commands already took effect","It boots with nothing at all, even if you'd saved before"],a:0,why:"Your changes were only in the memory that gets wiped. The switch reloads whatever was last saved."}}
+]},
+{id:"l1-3",t:"Locking the doors",cards:["c09","c10","c23","c04","c05","c06"],steps:[
+ {h:"Two ways in",p:["You can reach a switch two ways. You can stand next to it with a special cable plugged in, or you can connect from your desk over the network.","Each way in has its own line, and each one needs its own lock. VTY lines are virtual, with no physical port behind them."],term:{a:"console",d:"The line for a cable plugged directly into the device. Configured with line console 0."},term2:{a:"remote",d:"The kind of access VTY lines give you: over the network, without being at the device."}},
+ {h:"A password needs a second command",p:["Setting a password on a line doesn't lock it yet. You also have to tell the line to actually ask for the password. Forgetting this step is a classic mistake."],pre:"S1(config)# line console 0\nS1(config-line)# password cisco\nS1(config-line)# login",term:{a:"login",d:"Tells a line to check for its password."}},
+ {h:"Locking the staff floor",p:["The lines guard the lobby door. Getting from > to # needs a lock of its own. There's an old way to set it, which leaves the password readable, and a better way, which stores it encrypted."],term:{a:"secret",d:"Used in enable secret class. It locks privileged mode and stores the password encrypted."}},
+ {h:"Hiding the other passwords",p:["Your line passwords still show up as readable text if someone looks at the configuration. One global command scrambles all of them. The scrambling is weak, so it mainly stops someone reading over your shoulder."],term:{a:"service password-encryption",d:"Scrambles every plaintext password in the configuration file."}},
+ {h:"The warning sign",p:["A banner is the sign on the door: Authorized access only. It's shown to everyone before they log in, and it can matter legally. The keyword is short for message of the day."],term:{a:"motd",d:"Used in banner motd #Authorized access only#."}},
+ {check:{q:"You set password cisco on the console line, but anyone can walk up and connect without being asked for it. What's the likely cause?",opts:["The login command is missing from that line","The password is too short","The device needs a reboot"],a:0,why:"A line only asks for its password once you've told it to check."}}
+]},
+{id:"l1-4",t:"Logging in safely",cards:["c11","c24","c12","c13"],steps:[
+ {h:"Postcards and sealed letters",p:["Logging in over the network means sending your password across cables other people can tap. The old way works like a postcard, where anyone handling it can read it. The modern way works like a sealed letter."],term:{a:"Telnet",d:"The old remote login. Everything, passwords included, travels in clear text."},term2:{a:"ssh",d:"The modern remote login. Everything is encrypted."}},
+ {h:"Encryption needs keys",p:["To encrypt, the switch needs a pair of keys, and it doesn't come with any. You generate them yourself. The switch builds the key's name from its hostname plus a domain name, so it needs both first."],pre:"S1(config)# ip domain-name cisco.com\nS1(config)# crypto key generate rsa",term:{a:"ip domain-name",d:"Sets the domain the keys need."},term2:{a:"rsa",d:"The encryption algorithm named in the command that creates the key pair."}},
+ {h:"Closing the old door",p:["Setting up the sealed-letter way doesn't close the postcard way. You have to tell the VTY lines which kinds of connection to accept."],pre:"S1(config)# line vty 0 15\nS1(config-line)# transport input ssh"},
+ {check:{q:"Why isn't setting up keys enough to make remote login secure?",opts:["The insecure way in can stay open until you restrict the VTY lines","Keys expire every day","Keys only work over the console cable"],a:0,why:"Secure setup adds a new door. Restricting the lines is what closes the old one."}}
+]},
+{id:"l1-5",t:"Making a switch reachable",cards:["c16","c22","c17","c18","c19"],steps:[
+ {h:"Switch ports don't have IP addresses",p:["Your PC has an IP address so other devices can reach it. A switch's physical ports just pass traffic along, and they don't hold IP addresses. So how do you reach the switch itself from your desk?","You give it a software-only interface, a virtual port that exists to be the switch's address."],term:{a:"SVI",d:"Switch virtual interface. It holds the switch's management IP, usually on VLAN 1."},pre:"S1(config)# interface vlan 1\nS1(config-if)# ip address 192.168.1.2 255.255.255.0"},
+ {h:"The command that gets you there",p:["The first line on the last screen is the command that gets you into that virtual port. It's what you typed in lab 2.7.6, right before you set the IP address."],term:{a:"interface vlan 1",d:"Enters configuration for the VLAN 1 management interface."}},
+ {h:"The door out of your network",p:["You've seen this in ipconfig on the help desk. A device can reach its own network directly. For anything else, it hands traffic to a router, the door out. Without that address, a switch can't reply to anyone on another network."],term:{a:"default gateway",d:"The router address a device uses for anything outside its own network."}},
+ {h:"Turning it on and checking",p:["Router interfaces start out switched off. They show as administratively down, meaning someone has to turn them on on purpose. IOS undoes a command by putting no in front of it, so to turn one on, you undo the command that turns it off."],term:{a:"no shutdown",d:"Turns an interface on. Short form: no shut."},term2:{a:"ip",d:"The word in show ip interface brief, which lists every interface with its address and status."}},
+ {check:{q:"PCs on the switch's own network can reach it, but a tech on another network can't. The switch has an IP address. What's the most likely thing missing?",opts:["The address of the router, the way out of the network","A second IP address","A hostname"],a:0,why:"The switch got the tech's traffic but has no idea where to send replies for another network."}}
+]},
+{id:"l1-6",t:"Port settings",cards:["c14","c15","c20"],steps:[
+ {h:"Phone call or walkie-talkie",p:["Duplex describes how a link handles talking and listening. On a phone call, both people can talk at the same moment. On a walkie-talkie, you have to take turns.","Modern switch ports work like the phone call: they send and receive at once."],term:{a:"full",d:"The duplex setting where a port sends and receives at the same time."}},
+ {h:"The wrong-cable problem",p:["Cables come in two wirings, straight-through and crossover, and years ago, the wrong one meant no connection. Modern ports detect what's plugged in and adjust themselves."],term:{a:"auto-MDIX",d:"The feature that detects the cable type and adjusts."}},
+ {h:"Leaving a note",p:["Six months from now, nobody will remember what's plugged into port 14. You can attach a text note to any interface. It doesn't change how the port works."],term:{a:"description",d:"Adds a text note to an interface, like description Link to Room 204 printer."}},
+ {check:{q:"What changes on a port after you add a description to it?",opts:["Only the documentation. The port works the same","Its speed","Its IP address"],a:0,why:"It's a note for humans, and the switch ignores it when passing traffic."}}
+]}
+];
+const M2_LESSONS=[
+{id:"l2-1",t:"Frames and MAC addresses",cards:["m2-03","m2-04","m2-19"],steps:[
+ {h:"Data travels in envelopes",p:["When your PC sends something across a local network, it doesn't send one long stream. It breaks the data into pieces and wraps each piece in an envelope called a frame. A switch's whole job is reading those envelopes and passing them along."]},
+ {h:"Every network card has a unique ID",p:["An IP address can change. A MAC address is the ID built into a network card, like a serial number. You can see yours by running ipconfig /all, listed as Physical Address.","Switches work with MAC addresses, and they don't look at IP addresses to do their basic job."],pre:"A1-B2-C3-D4-E5-F6   Windows shows it like this\na1b2.c3d4.e5f6      Cisco shows it like this"},
+ {h:"Two addresses on every envelope",p:["Like a real envelope, every frame has a return address and a delivery address. Both are MAC addresses."],pre:"| Destination MAC | Source MAC | Type | Data | FCS |",term:{a:"source",d:"The MAC address of the device that sent the frame. The return address."},term2:{a:"destination",d:"The MAC address of the device the frame is going to. The delivery address."}},
+ {h:"The tamper seal at the end",p:["Cables get noisy and data gets damaged. Before sending, the sender runs some math on the frame and writes the result in the last field. The receiver runs the same math. If the results don't match, the frame was damaged, and it gets thrown away. The math is called a CRC."],term:{a:"FCS",d:"Frame check sequence: the field at the end of a frame that holds the CRC value."}},
+ {check:{q:"PC1 sends a frame to PC2. Which address is on the envelope as the return address?",opts:["PC1's MAC address","PC2's MAC address","The switch's MAC address"],a:0,why:"The return address is always whoever sent it, which is PC1."}}
+]},
+{id:"l2-2",t:"How a switch learns",cards:["m2-01","m2-02","m2-05","m2-06","m2-07","m2-08"],steps:[
+ {h:"In and out",p:["Picture a mailroom with a door for each department. Every frame comes in one door and leaves by another. Those two ports have formal names, and they depend on the direction of that frame."],term:{a:"ingress",d:"The port where a frame comes in."},term2:{a:"egress",d:"The port where a frame goes out."}},
+ {h:"The switch builds its own directory",p:["Nobody types addresses into a switch. It starts with an empty table and fills it in by watching traffic.","Each time a frame arrives, the switch reads the return address and notes the port. If PC1's frame came in on port 1, PC1 must be on port 1."],pre:"Vlan  Mac Address     Type     Ports\n1     a1b2.c3d4.0001  DYNAMIC  Fa0/1\n1     a1b2.c3d4.0002  DYNAMIC  Fa0/2",term:{a:"CAM",d:"The other name for the MAC address table, after its memory: content addressable memory."},term2:{a:"mac",d:"The word in show mac address-table, the command that displays this table."}},
+ {h:"Then it reads the delivery address",p:["So the switch learns from the source. Next it looks up the destination in the table to pick a port. When it finds a match, the frame goes out only that port, and nobody else sees it."]},
+ {h:"What if the address isn't in the table?",p:["The switch doesn't know where the device is, so it sends a copy out every port except the one it came in on. It's like a mailroom asking every department, \"Is this yours?\" When the right device replies, that reply teaches the switch where it lives."],term:{a:"flooding",d:"Sending a frame out all ports except the one it came in on."}},
+ {h:"Old entries get removed",p:["Devices move and get unplugged, and the table has limited space. So every entry has a timer, which restarts whenever that device sends something. If it stays quiet too long, the entry is removed. On a Cisco switch, the default is 5 minutes, which the worksheet gives in seconds: 5 x 60."]},
+ {check:{q:"A frame arrives for a device the switch has never heard from. What does it do?",opts:["Sends a copy out every port except the one it came in on","Throws the frame away","Asks the router where the device is"],a:0,why:"The switch doesn't drop it. It sends copies everywhere, then learns from the reply."}},
+ {check:{q:"From which address on the frame does a switch fill in its table?",opts:["The source MAC, the return address","The destination MAC, the delivery address","The IP address"],a:0,why:"A frame's return address proves which device is behind the port it came in on."}}
+]},
+{id:"l2-3",t:"Hubs and taking turns",cards:["m2-09","m2-10","m2-11","m2-12"],steps:[
+ {h:"Before switches",p:["Before switches, there was a much dumber box. It has no table and reads no addresses. Whatever comes in one port gets shouted out all the others, so everyone hears everything."],term:{a:"hub",d:"An old device that repeats every signal out all its other ports."}},
+ {h:"Taking turns",p:["If everyone shares one wire, only one device can talk at a time. That's the walkie-talkie way of working: you can send or receive, but not both."],term:{a:"half",d:"The duplex setting where a device can send or receive, but not both at once."}},
+ {h:"When two talk at once",p:["Two devices can start talking at the same moment. Their signals crash, and both are ruined. That's a collision. The group of devices that can crash into each other has its own name.","A hub is one big group. A switch gives every port its own, so devices on different ports can't crash. That's a big reason switches replaced hubs."],term:{a:"collision domain",d:"A network segment where frames sent at the same time can collide."}},
+ {h:"The rules for polite conversation",p:["Half-duplex devices follow rules, like people on a conference call. Listen first, and talk only when it's quiet. If you crash into someone, stop and wait a random moment before trying again. The random wait keeps you both from trying again at the same instant."],term:{a:"CSMA/CD",d:"Carrier sense multiple access with collision detection: the rules half-duplex Ethernet follows."}},
+ {check:{q:"Four PCs are plugged into a hub. PC1 and PC3 both transmit at the same moment. What happens?",opts:["Their signals collide, and both wait a random time before trying again","The hub saves one frame and sends it later","Nothing, because a hub gives each port its own space"],a:0,why:"A hub is one shared space with no memory for frames, so the signals crash and the rules kick in."}}
+]},
+{id:"l2-4",t:"Who hears the shout",cards:["m2-13","m2-14","m2-15"],steps:[
+ {h:"Sometimes a device needs everyone",p:["Sometimes a device has to send a message to everybody, like shouting across an office. A switch forwards that shout out all its ports. The group that hears it has its own name."],term:{a:"broadcast domain",d:"The group of devices that all receive a broadcast from any one of them."}},
+ {h:"Too much shouting",p:["If one broadcast domain gets huge, everyone keeps getting interrupted by messages that aren't for them. It helps to split it into smaller rooms. This is a different thing from collisions: switches split up collisions, but by default they pass broadcasts along."]},
+ {h:"The first way to split: a wall",p:["The device that connects separate networks together stops broadcasts at its interfaces. A shout on one side stays on that side. It's the box you have at home connecting you to the internet."],term:{a:"router",d:"A layer 3 device that separates broadcast domains by default."}},
+ {h:"The second way: invisible walls",p:["You can also split one physical switch into separate groups just by configuring it. HR and IT can plug into the same switch but act like separate networks, without buying anything."],term:{a:"VLAN",d:"Virtual LAN: a way to divide one broadcast domain into several on a switch."}},
+ {check:{q:"A company has one big switch with 200 PCs and too much broadcast traffic. They can't buy hardware. What fixes it?",opts:["Dividing the switch into separate groups through configuration","Adding a hub","Nothing, because switches can't divide broadcasts by default, ever"],a:0,why:"The switch won't do it by default, but you can configure it to with no new hardware."}}
+]},
+{id:"l2-5",t:"How fast to pass it on",cards:["m2-16","m2-17","m2-18","m2-20"],steps:[
+ {h:"Speed or safety",p:["When a frame arrives, the switch has a choice to make: how much of it should it read before sending it on? Reading more catches damaged frames. Reading less is faster. There are three approaches."]},
+ {h:"Read the whole thing",p:["Like a mailroom that opens each package and inspects it before passing it on. The switch takes in the whole frame, checks it for errors using the field at the end, and drops it if it's damaged. It's the slowest, and the safest."],term:{a:"store-and-forward",d:"Takes in the whole frame and checks it for errors before forwarding."}},
+ {h:"Read just the address",p:["Like a mailroom that glances at the label and throws the package down the chute right away. The switch starts sending as soon as it has read the delivery address, which comes first in the frame. It's the fastest, but damaged frames get through."],term:{a:"Cut-through",d:"Starts forwarding as soon as the destination MAC is read, for the lowest latency."}},
+ {h:"The compromise",p:["Collision damage almost always shows up early in a frame, in the first 64 bytes. So one variation of the fast method waits for just those 64 bytes before sending. Damaged scraps left by collisions are called fragments, and this method keeps them out."],term:{a:"Fragment-free",d:"A variation of the fast method that checks the first 64 bytes before forwarding."}},
+ {h:"Where frames wait",p:["If a port is busy, frames have to wait in memory. There are two designs. Each port can keep its own queue, or all the ports can use one common pool, which means frames don't have to move around inside the switch."],term:{a:"shared",d:"The memory buffering type where all ports use one common buffer."}},
+ {check:{q:"A switch must never pass a corrupted frame, even if it costs some speed. Which approach fits?",opts:["Read the whole frame first","Read just the address","Read the first 64 bytes"],a:0,why:"Only reading the whole frame gets to the error check at the end, so it's the only one that catches everything."}}
+]}
+];
+const MODULES=[
+{id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
+{id:"m2",short:"Module 2",name:"Module 2: Switching Concepts",cards:M2_CARDS,ws:M2_WS,lessons:M2_LESSONS,note:"Ports 1-20 worksheet"}
+];
+const CARDS=MODULES.flatMap(m=>m.cards.map((c,i)=>{c.n=i+1;c.mod=m;return c}));
+const BYID=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+const bankOf=m=>m.cards.slice(0,20).map(c=>c.a).sort((a,b)=>a.localeCompare(b,"en",{sensitivity:"base"}));
+
+const RAR=["Unranked","Bronze","Silver","Gold","Hero"];
+const KEY="cisco-gallery-v1";
+const app=document.getElementById("app");
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const dstr=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>dstr(new Date());
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
+const norm=s=>s.toLowerCase().replace(/\s+/g," ").trim().replace(/[.?!]+$/,"");
+const curMod=()=>MODULES.find(m=>m.id===S.mod)||null;
+const scopeCards=()=>{const m=curMod();return m?m.cards:CARDS};
+const cardLabel=c=>(curMod()?"":c.mod.short+" · ")+"Port "+c.n+" · "+c.topic;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function dist(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+const shape=a=>a.split(" ").map((w,i)=>w.split("").map((ch,k)=>(i===0&&k===0)?ch.toLowerCase():(/[a-z0-9]/i.test(ch)?"_":ch)).join(" ")).join("    ");
+
+/* ---------- saved progress ---------- */
+const fresh=()=>({v:1,mod:"m2",lessons:{},cards:{},cold:{},ws:{},wsHist:[],streak:0,lastDay:"",updatedAt:0});
+/* Saves from before modules existed kept worksheet answers by question number. Those are all Module 1. */
+const migrate=o=>{const r=Object.assign(fresh(),o);if(Object.keys(r.ws).some(k=>/^\d+$/.test(k)))r.ws={m1:r.ws};return r};
+let S=fresh();
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&r.v===1)S=migrate(r)}catch(e){}
+const cs=c=>S.cards[c.id]||{m:0,right:0,misses:0,solved:false,tried:false,lastV:-1};
+const ensure=c=>S.cards[c.id]||(S.cards[c.id]={m:0,right:0,misses:0,solved:false,tried:false,lastV:-1});
+function saveLocal(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let db=null,dbChain=Promise.resolve();
+function pushDb(){if(!db)return;const body=JSON.parse(JSON.stringify(S));dbChain=dbChain.then(()=>db.doc("progress/main").set(body)).catch(()=>{})}
+function save(){saveLocal();pushDb()}
+(async()=>{
+  try{
+    if(!window.claude||!window.claude.use)return;
+    db=await window.claude.use("db");if(!db)return;
+    const snap=await db.doc("progress/main").get();
+    if(snap.exists){const r=snap.data();
+      if(r&&r.v===1&&(r.updatedAt||0)>(S.updatedAt||0)){S=migrate(JSON.parse(JSON.stringify(r)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(view==="hub")renderHub()}
+      else if((S.updatedAt||0)>((r&&r.updatedAt)||0))pushDb()}
+    else if(S.updatedAt)pushDb();
+  }catch(e){db=null}
+})();
+
+/* Only the first answer of the day counts, with no hints. Repeats the same day are practice and can't raise the score. */
+/* A card taught today is too fresh to prove anything, so its score waits until tomorrow. */
+const taughtToday=c=>c.mod.lessons.some(l=>l.cards.includes(c.id)&&S.lessons[l.id]===today());
+function recordCold(c,ok){if(taughtToday(c))return false;const e=S.cold[c.id];if(e&&e.d===today())return false;S.cold[c.id]={d:today(),ok:!!ok};return true}
+const recall=list=>{const right=list.filter(c=>S.cold[c.id]&&S.cold[c.id].ok).length,seen=list.filter(c=>S.cold[c.id]).length;return{right,seen,pct:Math.round(right/list.length*100)}};
+const wsChecks=m=>S.wsHist.filter(h=>(h.m||"m1")===m.id);
+function touchStreak(){const t=today();if(S.lastDay===t)return;S.streak=S.lastDay===yesterday()?S.streak+1:1;S.lastDay=t}
+const liveStreak=()=>(S.lastDay===today()||S.lastDay===yesterday())?S.streak:0;
+const weak=list=>list.filter(c=>{const s=cs(c),e=S.cold[c.id];return s.tried&&(!s.solved||(e&&!e.ok))});
+const portState=c=>{const s=cs(c);if(s.m>0)return String(s.m);if(s.solved)return "solved";if(s.tried)return "tried";return "off"};
+
+/* ---------- hub ---------- */
+let view="hub",selected=null;
+function renderHub(){
+  view="hub";app.textContent="";window.scrollTo(0,0);
+  const head=el("div");head.style.display="grid";head.style.gap="8px";
+  head.append(el("div","eyebrow","CCNA · Switching, Routing, and Wireless Essentials"),el("h1",null,"Cisco Gallery"),
+    el("p","muted","Type the answers from memory to light up the switch. Hints get stronger as you ask, and nothing shows you the answer until you've produced it."));
+  app.append(head);
+
+  const tabs=el("div","tabs");
+  [...MODULES.map(m=>({id:m.id,label:m.name,cards:m.cards})),{id:"all",label:"All modules",cards:CARDS}].forEach(t=>{
+    const b=el("button","tab"+(S.mod===t.id?" on":""));b.type="button";b.setAttribute("aria-pressed",S.mod===t.id?"true":"false");
+    b.append(el("span","tab-name",t.label),el("span","tab-sub",t.cards.filter(c=>cs(c).solved).length+"/"+t.cards.length+" ports lit"));
+    b.onclick=()=>{S.mod=t.id;selected=null;save();renderHub()};
+    tabs.append(b);
+  });
+  app.append(tabs);
+
+  const mod=curMod(),list=scopeCards();
+  const r=recall(list),earned=list.filter(c=>cs(c).solved).length;
+  const stats=el("div","stats");
+  const stat=(k,v,s)=>{const d=el("div","stat");d.append(el("div","k",k),el("div","v",v),el("div","s",s));return d};
+  let wsStat;
+  if(mod){
+    const hist=wsChecks(mod),last=hist[hist.length-1];
+    const n=last?hist.filter(h=>h.d===last.d).length:0;
+    wsStat=stat("Worksheet",last?last.s+"/20":"--",last?"Took "+n+" check"+(n===1?"":"s")+" on "+last.d:"Not checked yet");
+  }else{
+    const done=MODULES.filter(m=>{const h=wsChecks(m);return h.length&&h[h.length-1].s===20}).length;
+    wsStat=stat("Worksheets",done+"/"+MODULES.length,"At 20/20 on the last check");
+  }
+  stats.append(
+    stat("Cold recall",r.seen?r.pct+"%":"--",r.seen?r.right+" of "+list.length+" right on the first try, no hints. Only your first answer each day counts.":"Your first answer each day, with no hints. Play a round to get a score."),
+    stat("Ports lit",earned+"/"+list.length,"Answered at least once"),
+    wsStat,
+    stat("Streak",String(liveStreak()),liveStreak()===1?"day":"days"));
+  app.append(stats);
+
+  const lessonsDone=mod?mod.lessons.every(l=>S.lessons[l.id]):true;
+  if(mod){
+    const sec=el("section","lessons");
+    const done=mod.lessons.filter(l=>S.lessons[l.id]).length;
+    const hd=el("div","row between");hd.append(el("h2",null,"Learn it first"),el("span","tab-sub",done+" of "+mod.lessons.length+" done"));
+    sec.append(hd,el("p","muted small","No background needed. Each lesson teaches the ideas in plain language, then you try them out."));
+    const next=mod.lessons.find(l=>!S.lessons[l.id]);
+    const ul=el("div","lesson-list");
+    mod.lessons.forEach((l,i)=>{
+      const b=el("button","lesson"+(l===next?" next":""));b.type="button";
+      b.append(el("span","lesson-n",String(i+1)),el("span","lesson-t",l.t),el("span","lesson-s",S.lessons[l.id]?"Done":l===next?"Start here":l.cards.length+" cards"));
+      b.onclick=()=>startLesson(l);
+      ul.append(b);
+    });
+    sec.append(ul);app.append(sec);
+  }
+
+  (mod?[mod]:MODULES).forEach(m=>app.append(renderFace(m)));
+
+  const modes=el("div","modes");
+  const modeBtn=(t,d,fn,cls,off)=>{const b=el("button","mode"+(cls?" "+cls:""));b.type="button";b.append(el("div","t",t),el("div","d",d));b.onclick=fn;if(off)b.disabled=true;return b};
+  const w=weak(list);
+  const weakBtn=()=>modeBtn("Weak ports",w.length?w.length+" card"+(w.length===1?"":"s")+" you've missed or needed help on.":"Nothing here yet. Cards you miss will land here.",()=>startRound(shuffle(w)),"",!w.length);
+  const quickBtn=()=>modeBtn("Quick round","8 cards, weakest and newest first. Good for a 5-minute session.",()=>startRound(quickPick(list)));
+  if(mod)modes.append(
+    modeBtn("Worksheet run","All 20 concepts from this worksheet, reworded so you learn the idea and not one sentence.",()=>startRound(shuffle(mod.cards.slice(0,20))),lessonsDone?"featured":""),
+    quickBtn(),weakBtn(),
+    modeBtn("Check my worksheet","Enter your answers after you've done it on paper. It says which are right and never tells you what the others should be.",renderWorksheet));
+  else modes.append(
+    modeBtn("Full review","All "+CARDS.length+" cards from every module, mixed together. Good for test prep.",()=>startRound(shuffle(CARDS)),"featured wide"),
+    quickBtn(),weakBtn());
+  app.append(modes);
+  app.append(el("footer",null,"Unofficial study game. Not made by or affiliated with Cisco. Questions are original, except the Check my worksheet page, which uses your class worksheet."));
+}
+function renderFace(m){
+  const face=el("section","face");
+  const top=el("div","face-top");top.append(el("span",null,curMod()?"Tap a port to see its card":m.name),el("span",null,m.note));
+  const ports=el("div","ports");
+  m.cards.forEach((c,i)=>{
+    const st=portState(c),b=el("button","port"+(selected===c.id?" sel":""));
+    b.dataset.s=st;b.type="button";
+    b.setAttribute("aria-label","Port "+(i+1)+", "+(st==="off"?"not tried":st==="tried"?"tried, not solved":st==="solved"?"solved with help":RAR[+st]));
+    b.append(el("span","led"),el("span","jack",+st>0?RAR[+st][0]:""),el("span","num",String(i+1)));
+    b.onclick=()=>{selected=selected===c.id?null:c.id;renderHub()};
+    ports.append(b);
+  });
+  const leg=el("div","legend");
+  [["var(--amber)","Tried"],["var(--good)","Solved with help"],["var(--bronze)","Bronze"],["var(--silver)","Silver"],["var(--gold)","Gold"],["var(--hero)","Hero"]].forEach(([c,t])=>{const s=el("span");const i=el("i");i.style.setProperty("--c",c);s.append(i,document.createTextNode(t));leg.append(s)});
+  face.append(top,ports,leg);
+  if(selected&&BYID[selected].mod===m)face.append(renderDetail(BYID[selected]));
+  return face;
+}
+function renderDetail(c){
+  const s=cs(c),d=el("div","detail");
+  if(s.solved){
+    const st=el("div","row");st.append(el("span","eyebrow",cardLabel(c)),el("span","chip",RAR[s.m]));
+    d.append(st,el("div","term",c.a),el("p",null,c.does),el("p","muted small",c.why));
+    if(c.lab)d.append(el("p","muted small","You've used this in lab "+(c.lab===true?"2.7.6":c.lab)+"."));
+  }else{
+    d.append(el("span","eyebrow",cardLabel(c)),el("p",null,s.tried?"You've tried this one but haven't solved it yet. The card unlocks when you do.":"Locked. The card unlocks when you answer it."));
+  }
+  const b=el("button","btn",s.solved?"Practice this card":"Try this card");b.type="button";b.style.width="fit-content";b.onclick=()=>startRound([c]);d.append(b);
+  return d;
+}
+function quickPick(list){
+  const score=c=>{const s=cs(c),e=S.cold[c.id];return (s.tried?0:2)+(s.solved?0:3)+(e&&!e.ok?4:0)-s.m+Math.random()*1.5};
+  return list.slice().sort((a,b)=>score(b)-score(a)).slice(0,8);
+}
+
+/* ---------- lessons ---------- */
+let L=null;
+function startLesson(l){L={l,i:0,passed:false};renderLesson()}
+function termBox(t){const d=el("div","term-box");d.append(el("span","eyebrow","New term"),el("div","term",t.a),el("p",null,t.d));return d}
+function renderLesson(){
+  view="lesson";app.textContent="";window.scrollTo(0,0);
+  const {l,i}=L,mod=curMod()||BYID[l.cards[0]].mod,step=l.steps[i],idx=mod.lessons.indexOf(l)+1;
+  const head=el("div","row between");
+  head.append(el("span","eyebrow",mod.short+" · Lesson "+idx+" of "+mod.lessons.length+" · "+l.t));
+  const quit=el("button","btn ghost","Exit lesson");quit.type="button";quit.onclick=renderHub;head.append(quit);app.append(head);
+  const track=el("div","track"),bar=el("i");bar.style.width=(i/l.steps.length*100)+"%";track.append(bar);app.append(track);
+  const box=el("section","lesson-step");
+  const nav=el("div","row");
+  const back=el("button","btn","Back");back.type="button";back.onclick=()=>{L.i--;L.passed=false;renderLesson()};
+  if(i>0)nav.append(back);
+  const last=i===l.steps.length-1;
+  const go=el("button","btn primary",last?"Finish lesson":"Continue");go.type="button";
+  go.onclick=()=>{if(last)finishLesson();else{L.i++;L.passed=false;renderLesson()}};
+  nav.append(go);
+  if(step.check){
+    const c=step.check;go.disabled=!L.passed;
+    box.append(el("span","eyebrow","Check your understanding"),el("p","ask",c.q));
+    const fb=el("div");fb.style.display="grid";fb.style.gap="8px";
+    const opts=el("div","choices");
+    const order=L.order&&L.orderFor===i?L.order:(L.order=shuffle(c.opts.map((_,k)=>k)),L.orderFor=i,L.order);
+    order.forEach(k=>{
+      const b=el("button","choice plain",c.opts[k]);b.type="button";
+      b.onclick=()=>{
+        fb.textContent="";
+        if(k===c.a){L.passed=true;go.disabled=false;fb.append(el("div","msg ok","Right. "+c.why));go.focus()}
+        else{b.disabled=true;fb.append(el("div","msg bad","Not quite. Read the choices again and try another one."))}
+      };
+      opts.append(b);
+    });
+    box.append(opts,fb);
+  }else{
+    box.append(el("h2",null,step.h));
+    step.p.forEach(t=>{const p=el("p",null,t);p.style.maxWidth="66ch";box.append(p)});
+    if(step.pre)box.append(el("pre","diagram",step.pre));
+    if(step.term)box.append(termBox(step.term));
+    if(step.term2)box.append(termBox(step.term2));
+  }
+  box.append(nav);app.append(box);
+}
+function finishLesson(){
+  const {l}=L;S.lessons[l.id]=today();touchStreak();save();
+  view="lesson";app.textContent="";window.scrollTo(0,0);
+  const mod=BYID[l.cards[0]].mod,next=mod.lessons[mod.lessons.indexOf(l)+1];
+  const box=el("section","lesson-step");
+  box.append(el("span","eyebrow","Lesson finished"),el("h2",null,l.t),
+    el("p",null,"Now try these "+l.cards.length+" cards with the lesson closed. Getting one wrong is fine, and it's how this sticks."),
+    el("p","muted small","These won't change your Cold recall today, because you just learned them. They start counting tomorrow, when it takes real memory."));
+  const row=el("div","row");
+  const go=el("button","btn primary","Try the cards");go.type="button";go.onclick=()=>startRound(shuffle(l.cards.map(id=>BYID[id])));
+  row.append(go);
+  if(next){const n=el("button","btn","Next lesson: "+next.t);n.type="button";n.onclick=()=>startLesson(next);row.append(n)}
+  const hub=el("button","btn ghost","Back to the switch");hub.type="button";hub.onclick=renderHub;row.append(hub);
+  box.append(row);app.append(box);go.focus();
+}
+
+/* ---------- round ---------- */
+let R=null;
+function startRound(list){R={queue:list.map(c=>({c,retry:false})),total:list.length,done:0,first:0,helped:0,leveled:[],parked:new Set(),missed:new Set()};nextCard()}
+function nextCard(){
+  if(!R.queue.length)return renderResults();
+  const item=R.queue.shift(),c=item.c,s=ensure(c);
+  const v=(s.lastV+1)%c.q.length;s.lastV=v;
+  R.cur={c,q:c.q[v],retry:item.retry,wrong:0,hints:0,msgs:[],optsLeft:null,solved:false};
+  renderCard();
+}
+function renderCard(){
+  view="round";app.textContent="";window.scrollTo(0,0);
+  const C=R.cur,c=C.c;
+  const head=el("div","row between");
+  head.append(el("span","eyebrow","Card "+(R.done+1)+" of "+R.total+" · "+cardLabel(c)+(C.retry?" · Second try":"")));
+  const quit=el("button","btn ghost","End round");quit.type="button";quit.onclick=renderResults;head.append(quit);
+  app.append(head);
+  const track=el("div","track"),bar=el("i");bar.style.width=(R.done/R.total*100)+"%";track.append(bar);app.append(track);
+
+  const box=el("section","console");
+  box.append(el("p","ask",C.q.t));
+  const form=el("form");form.style.display="grid";form.style.gap="14px";
+  const line=el("label","term-line");
+  if(C.q.pt)line.append(el("span",null,C.q.pt));else line.append(el("span",null,"Answer:"));
+  const inp=el("input");inp.id="answer";inp.autocomplete="off";inp.autocapitalize="off";inp.spellcheck=false;inp.setAttribute("aria-label","Your answer");
+  if(C.q.post){inp.style.flex="0 1 150px";line.append(inp,el("span",null,C.q.post))}else line.append(inp);
+  form.append(line);
+  const msgs=el("div");msgs.style.display="grid";msgs.style.gap="10px";msgs.id="msgs";
+  form.append(msgs);
+  const choices=el("div","choices");choices.id="choices";form.append(choices);
+  const row=el("div","row");
+  const check=el("button","btn primary","Check");check.type="submit";
+  const hint=el("button","btn");hint.type="button";hint.id="hintBtn";hint.onclick=()=>useHint();
+  const park=el("button","btn ghost","Come back to it");park.type="button";park.onclick=parkCard;
+  row.append(check,hint,park);form.append(row);
+  form.addEventListener("submit",e=>{e.preventDefault();submit(inp.value);inp.select()});
+  box.append(form);app.append(box);
+  paintHelp();
+  inp.focus();
+}
+function paintHelp(){
+  const C=R.cur,box=document.getElementById("msgs"),btn=document.getElementById("hintBtn"),ch=document.getElementById("choices");
+  box.textContent="";C.msgs.forEach(m=>{const d=el("div","msg "+m.k);d.textContent=m.t;box.append(d)});
+  btn.textContent=C.hints<3?"Hint "+(C.hints+1)+" of 4":C.hints===3?"Show 3 choices":"No more hints";
+  btn.disabled=C.hints>3;
+  ch.textContent="";
+  if(C.optsLeft)C.optsLeft.forEach(o=>{const b=el("button","choice",o);b.type="button";b.onclick=()=>pick(o);ch.append(b)});
+}
+function noteFirstMiss(){
+  const C=R.cur,c=C.c,s=ensure(c);
+  if(C.wrong+C.hints===0&&!C.retry){recordCold(c,false);if(!taughtToday(c))s.misses++;s.tried=true;touchStreak();R.missed.add(c.id);save()}
+}
+function useHint(){
+  const C=R.cur,c=C.c;
+  noteFirstMiss();
+  if(C.hints<2)C.msgs.push({k:"hint",t:"Hint: "+c.h[C.hints]});
+  else if(C.hints===2)C.msgs.push({k:"hint",t:"Shape: "+shape(c.a)});
+  else if(C.hints===3)C.optsLeft=shuffle([c.a,...c.alts]);
+  C.hints++;paintHelp();
+}
+function submit(raw){
+  const C=R.cur,c=C.c,a=norm(raw);
+  if(!a){C.msgs.push({k:"hint",t:"Type your best guess, even a rough one. A wrong guess teaches you more than a blank."});if(C.msgs.length>4)C.msgs.shift();return paintHelp()}
+  if(c.ok.includes(a))return solve(a);
+  noteFirstMiss();C.wrong++;
+  const other=CARDS.find(o=>o!==c&&o.ok.includes(a));
+  const close=c.ok.some(o=>o.length>=4&&dist(o,a)<=1);
+  let t;
+  if(close)t="Very close. Check your spelling.";
+  else if(other)t="\""+raw.trim()+"\" is real, but it's a different thing. "+other.does;
+  else t="Not that one. Read the scenario again and think about which mode or job it describes.";
+  C.msgs=C.msgs.filter(m=>m.k!=="bad");C.msgs.push({k:"bad",t});paintHelp();
+}
+function pick(o){
+  const C=R.cur,c=C.c;
+  if(o===c.a)return solve(norm(o));
+  noteFirstMiss();C.wrong++;
+  C.optsLeft=C.optsLeft.filter(x=>x!==o);
+  const other=CARDS.find(x=>x.a===o);
+  C.msgs=C.msgs.filter(m=>m.k!=="bad");
+  C.msgs.push({k:"bad",t:"Not \""+o+"\"."+(other?" "+other.does:" That's a different command or term.")});
+  paintHelp();
+}
+function parkCard(){
+  const C=R.cur;noteFirstMiss();
+  ensure(C.c).tried=true;save();
+  R.parked.add(C.c.id);R.queue.push({c:C.c,retry:true});
+  nextCard();
+}
+function solve(typed){
+  const C=R.cur,c=C.c,s=ensure(c);
+  const clean=C.wrong===0&&C.hints===0&&!C.retry;
+  C.solved=true;
+  let up=false,counted=false;
+  if(clean){
+    counted=recordCold(c,true);
+    if(counted){s.right++;if(s.m<4){s.m++;up=true;R.leveled.push(c.id)}}
+    R.first++;
+  }else R.helped++;
+  s.solved=true;s.tried=true;touchStreak();R.parked.delete(c.id);R.done++;save();
+
+  view="round";app.textContent="";window.scrollTo(0,0);
+  app.append(el("span","eyebrow","Card "+R.done+" of "+R.total+" · "+cardLabel(c)));
+  const track=el("div","track"),bar=el("i");bar.style.width=(R.done/R.total*100)+"%";track.append(bar);app.append(track);
+  const box=el("section","console reveal");
+  box.append(el("p","ask",C.q.t),el("div","answer",c.a));
+  let chip;
+  if(up)chip=el("span","chip up","First try. Now "+RAR[s.m]+".");
+  else if(clean&&taughtToday(c))chip=el("span","chip","Right. You learned this today, so it starts counting tomorrow.");
+  else if(clean)chip=el("span","chip","Right. Today's first answer already counted, so this one's practice.");
+  else chip=el("span","chip","Solved with help. It'll stay on your Weak ports list until you get it on a first try.");
+  box.append(chip,el("p",null,c.does),el("p","why muted",c.why));
+  if(c.lab)box.append(el("p","muted small","You've used this in lab "+(c.lab===true?"2.7.6":c.lab)+"."));
+  const next=el("button","btn primary",R.queue.length?"Next card":"See results");next.type="button";next.style.width="fit-content";next.onclick=nextCard;
+  box.append(next);app.append(box);next.focus();
+}
+function renderResults(){
+  view="results";app.textContent="";window.scrollTo(0,0);
+  const left=[...new Set([...R.parked,...R.queue.map(i=>i.c.id),...(R.cur&&!R.cur.solved?[R.cur.c.id]:[])])];
+  const redo=[...new Set([...R.missed,...left])].map(id=>BYID[id]);
+  app.append(el("span","eyebrow","Round over"));
+  const sc=el("div");sc.style.display="grid";sc.style.gap="4px";
+  sc.append(el("div","score",R.first+"/"+R.total),el("p","muted","right on the first try with no hints"));
+  app.append(sc);
+  const rows=el("div");rows.style.display="grid";rows.style.gap="6px";
+  rows.append(el("p",null,R.helped+" solved with help"),el("p",null,left.length+" not finished"+(left.length?" (port"+(left.length===1?" ":"s ")+left.map(id=>BYID[id]).sort((a,b)=>CARDS.indexOf(a)-CARDS.indexOf(b)).map(c=>(curMod()?"":c.mod.short+" ")+c.n).join(", ")+")":"")),el("p",null,R.leveled.length+" card"+(R.leveled.length===1?"":"s")+" leveled up"));
+  app.append(rows);
+  const acts=el("div","row");
+  if(redo.length){const b=el("button","btn primary","Go again on the "+redo.length+" you missed");b.type="button";b.onclick=()=>startRound(shuffle(redo));acts.append(b)}
+  const ws=el("button","btn","Check my worksheet");ws.type="button";ws.onclick=renderWorksheet;
+  const hub=el("button","btn","Back to the switch");hub.type="button";hub.onclick=renderHub;
+  if(curMod())acts.append(ws);
+  acts.append(hub);app.append(acts);
+}
+
+/* ---------- worksheet check: says right or not yet, never shows the correct answer ---------- */
+function renderWorksheet(){
+  const mod=curMod();if(!mod)return renderHub();
+  view="ws";app.textContent="";window.scrollTo(0,0);
+  const saved=S.ws[mod.id]||(S.ws[mod.id]={});
+  const head=el("div");head.style.display="grid";head.style.gap="8px";
+  head.append(el("div","eyebrow",mod.name),el("h2",null,"Check my worksheet"),
+    el("p","muted","Do it on your paper first, then enter your answers here. Each word is used once. You'll see which ones are right, and the rest stay blank for you to fix."));
+  app.append(head);
+  const list=el("div","ws"),selects=[],marks=[];
+  mod.ws.forEach((w,i)=>{
+    const row=el("div","ws-row");
+    row.append(el("span","ws-n",(i+1)+"."));
+    const text=el("div","ws-text");
+    const sel=el("select");sel.id="ws"+(i+1);sel.setAttribute("aria-label","Answer for question "+(i+1));
+    sel.append(new Option("Choose...",""));
+    bankOf(mod).forEach(b=>sel.append(new Option(b,b)));
+    sel.value=saved[i+1]||"";
+    sel.onchange=()=>{saved[i+1]=sel.value;marks[i].textContent="";marks[i].className="ws-mark";paintUsed();saveLocal()};
+    selects.push(sel);
+    text.append(document.createTextNode(w[0]),sel,document.createTextNode(w[1]));
+    const mark=el("span","ws-mark");marks.push(mark);
+    row.append(text,mark);list.append(row);
+  });
+  function paintUsed(){
+    const used={};selects.forEach(s=>{if(s.value)used[s.value]=(used[s.value]||0)+1});
+    selects.forEach(s=>{[...s.options].forEach(o=>{if(o.value)o.textContent=o.value+(used[o.value]&&s.value!==o.value?" (used)":"")})});
+  }
+  paintUsed();
+  app.append(list);
+  const bar=el("div","sticky");bar.style.display="grid";bar.style.gap="10px";
+  const out=el("div");out.style.display="grid";out.style.gap="4px";
+  const acts=el("div","row");
+  const check=el("button","btn primary","Check my answers");check.type="button";
+  const hub=el("button","btn","Back to the switch");hub.type="button";hub.onclick=()=>{save();renderHub()};
+  const drill=el("button","btn");drill.type="button";drill.hidden=true;
+  check.onclick=()=>{
+    let score=0;const miss=[];
+    selects.forEach((s,i)=>{
+      const c=mod.cards[i],right=s.value===c.a;
+      if(right)score++;else miss.push(c);
+      marks[i].textContent=right?"Right":s.value?"Not yet":"Blank";
+      marks[i].className="ws-mark "+(right?"yes":"no");
+    });
+    S.wsHist.push({d:today(),s:score,m:mod.id});if(S.wsHist.length>200)S.wsHist.shift();
+    touchStreak();save();
+    out.textContent="";out.append(el("strong",null,score+" of 20 right."));
+    if(miss.length){out.append(el("span","muted small","The ones marked Not yet or Blank are still yours to solve."));drill.hidden=false;drill.textContent="Practice those "+miss.length;drill.onclick=()=>startRound(shuffle(miss))}
+    else{out.append(el("span","muted small","All 20. Play again tomorrow and see if they stick."));drill.hidden=true}
+  };
+  acts.append(check,drill,hub);
+  bar.append(out,acts);app.append(bar);
+}
+
+renderHub();
+</script>
+
+</body></html>
