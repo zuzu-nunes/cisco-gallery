@@ -586,7 +586,14 @@ const CP1_CARDS=[
  q:[{t:"What is the significant difference between a hub and a Layer 2 LAN switch? A hub extends a collision domain, and a switch ____ collision domains."},
     {t:"Plugging more PCs into a hub makes its one collision domain bigger. What does a switch do to collision domains instead? One word."}],
  h:["The hub makes one big domain bigger. The switch does the opposite.","It's the math operation that turns 24 into 24 groups of 1."],
- alts:["extends","forwards"]}
+ alts:["extends","forwards"]},
+{id:"cp1-17",a:"CAM table",topic:"Forwarding",ok:["cam table","cam","the cam table","mac address table","mac table","the mac address table","mac address-table"],
+ does:"A switch forwards frames by looking up the destination MAC address in its CAM (MAC address) table and using the port it maps to.",
+ why:"Wrong choices to watch for: broadcasts aren't the only frames flooded, because unknown unicasts are too. Cut-through does NOT drop invalid frames, since it forwards before checking. Store-and-forward is the one that drops them. And unicast forwarding depends entirely on the destination MAC.",
+ q:[{t:"Which statement is correct about Ethernet switch frame forwarding decisions? They are based on MAC address and port mappings in the ____."},
+    {t:"A switch gets a frame for a MAC it already knows. Where does it look to find which port to send it out?"}],
+ h:["It's the table the switch builds by learning source MAC addresses.","Two words. The first is three letters, from the fast memory the table lives in."],
+ alts:["routing table","ARP table"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
