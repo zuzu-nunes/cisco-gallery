@@ -692,7 +692,21 @@ const CP1_CARDS=[
  q:[{t:"Under which two occasions should an administrator disable DTP? Second: on links that should ____."},
     {t:"A port connects to a PC and should never carry more than one VLAN. Should DTP stay on? Finish: disable DTP on links that should ____."}],
  h:["Think security: what should never happen on a port to a PC?","Three words: not, be, and the word for carrying many VLANs, with -ing."],
- alts:["dynamically attempt trunking","use dynamic desirable"]}
+ alts:["dynamically attempt trunking","use dynamic desirable"]},
+{id:"cp1-32",a:"switchport voice vlan 150",topic:"Voice VLAN",ok:["switchport voice vlan 150","sw voice vlan 150","switchport voi vlan 150","switchport voice vl 150"],
+ does:"Assigns a voice VLAN to an access port, so an IP phone's traffic is tagged into that VLAN while the PC behind it uses the data VLAN.",
+ why:"The four voice VLAN steps: put the port in access mode, add the voice VLAN (vlan 150), assign it to the port (this command), and trust the CoS priority tag (mls qos trust cos). A phone port stays an access port, with no trunk and no subinterfaces. PortFast is nice to have, but not required.",
+ q:[{t:"Which four steps are needed to configure a voice VLAN on a switch port? The port is already in access mode and VLAN 150 exists. Which command assigns VLAN 150 as the voice VLAN on the port?",pt:"S1(config-if)#"},
+    {t:"An IP phone is plugged into Fa0/18 and its traffic should go to VLAN 150. Which interface command does that?",pt:"S1(config-if)#"}],
+ h:["It's like switchport access vlan, but for phones.","switchport, then the kind of traffic a phone carries, then vlan 150."],
+ alts:["switchport access vlan 150","switchport trunk native vlan 150"]},
+{id:"cp1-33",a:"mls qos trust cos",topic:"Voice VLAN",ok:["mls qos trust cos","mls qos trust","trust cos","qos trust cos"],
+ does:"Tells the switch port to trust the CoS priority value that the IP phone puts on its voice frames.",
+ why:"Voice can't tolerate delay, so phones mark their frames with a CoS priority. The switch only honors that mark if the port is told to trust it. This is the trusted-and-tagged step of the four-step voice VLAN setup.",
+ q:[{t:"Which four steps are needed to configure a voice VLAN? One is ensuring that voice traffic is trusted and tagged with a CoS priority value. Which interface command trusts the CoS value?",pt:"S1(config-if)#"},
+    {t:"An IP phone marks its frames with a CoS priority. What interface command makes the switch honor that mark?",pt:"S1(config-if)#"}],
+ h:["It starts with mls qos, the switch's quality-of-service commands.","Four words: mls, qos, a word meaning believe, then the three-letter priority value."],
+ alts:["spanning-tree portfast","switchport mode trunk"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
