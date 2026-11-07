@@ -558,7 +558,14 @@ const CP1_CARDS=[
  q:[{t:"What is a characteristic of an IPv4 loopback interface on a Cisco IOS router? It is a ____ interface internal to the router. One word."},
     {t:"You type interface loopback 0 and give it an IP address. There's no port on the router for it. What kind of interface is it? One word."}],
  h:["It isn't a physical port, and you can't plug a cable into it.","It's the opposite of physical. It also describes a sensible argument."],
- alts:["physical","shutdown"]}
+ alts:["physical","shutdown"]},
+{id:"cp1-13",a:"POST",topic:"Boot",ok:["post","after post","after post execution","power-on self-test","power on self test","power-on self test","power on self-test"],
+ does:"On a switch, the boot loader runs right after POST (power-on self-test) finishes.",
+ why:"Boot order: POST checks the hardware, then the boot loader runs. The boot loader starts up the CPU, initializes the flash file system, then finds and loads IOS. So CPU and flash setup happen after the boot loader starts, because the boot loader is what does them.",
+ q:[{t:"After which step of the switch bootup sequence is the boot loader executed? Four-letter acronym."},
+    {t:"A switch powers on and checks its own hardware first. Which step is that, the one the boot loader runs right after?"}],
+ h:["It's the very first thing the switch does when it powers on: a hardware check.","Four letters, also what you do on social media. The letters stand for power-on self-test."],
+ alts:["CPU initialization","flash initialization"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
