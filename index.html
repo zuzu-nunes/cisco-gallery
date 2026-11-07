@@ -748,7 +748,14 @@ const CP1_CARDS=[
  q:[{t:"Legacy inter-VLAN routing: R1 G0/1 (172.16.10.254) goes to switch Gi1/2 for VLAN 10, and R1 G0/0 (172.16.20.254) goes to Gi1/1 for VLAN 20. Gi1/1 shows Administrative Mode: trunk, Access Mode VLAN: 1 (default). What mode command should Gi1/1 have?",pt:"Switch(config-if)#"},
     {t:"A router uses one physical interface per VLAN, with no subinterfaces. What mode should the switch ports facing that router use?",pt:"Switch(config-if)#"}],
  h:["Each router port carries only one VLAN here. A trunk is for many VLANs on one link.","switchport mode, then the opposite of trunk. After that you'd also add switchport access vlan 20."],
- alts:["switchport mode trunk","switchport nonegotiate"]}
+ alts:["switchport mode trunk","switchport nonegotiate"]},
+{id:"cp1-40",a:"4",topic:"Inter-VLAN routing",ok:["4","four","4 subinterfaces"],
+ does:"Router-on-a-stick needs one subinterface per VLAN, and every separate subnet in the picture is its own VLAN.",
+ why:"The networks: printer 10.1.4.3/29 is in 10.1.4.0/29, PC 10.1.5.76/24 is in 10.1.5.0/24, phone 10.1.4.18/28 is in 10.1.4.16/28, and management VLAN 7 172.16.7.2/28 is in 172.16.7.0/28. That's 4. The trap: the printer and phone both start with 10.1.4, but they're different subnets.",
+ q:[{t:"Router-on-a-stick: a printer is 10.1.4.3/29, a PC is 10.1.5.76/24, an IP phone is 10.1.4.18/28, and the switch's management VLAN 7 is 172.16.7.2/28. How many subinterfaces are needed if each VLAN has its own?"},
+    {t:"Two devices are 10.1.4.3/29 and 10.1.4.18/28. Are they on the same network? Count all the networks: those two, plus 10.1.5.0/24 and 172.16.7.0/28. How many subinterfaces?"}],
+ h:["Work out the network address of each device. Don't merge 10.1.4.3/29 and 10.1.4.18/28. A /29 only covers .0 to .7.","One per subnet: printer, PC, phone, and switch management."],
+ alts:["3","5"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
