@@ -593,7 +593,14 @@ const CP1_CARDS=[
  q:[{t:"Which statement is correct about Ethernet switch frame forwarding decisions? They are based on MAC address and port mappings in the ____."},
     {t:"A switch gets a frame for a MAC it already knows. Where does it look to find which port to send it out?"}],
  h:["It's the table the switch builds by learning source MAC addresses.","Two words. The first is three letters, from the fast memory the table lives in."],
- alts:["routing table","ARP table"]}
+ alts:["routing table","ARP table"]},
+{id:"cp1-18",a:"flood",topic:"Forwarding",ok:["flood","floods","flooding","it floods","flood the frame","floods the frame","forwards out all ports","forward out all ports","out all ports except the incoming port"],
+ does:"A switch learns the source MAC first. Then, if the destination isn't in the table, it floods the frame out every port except the one it came in on.",
+ why:"Learning always happens before forwarding. In the exhibit, the source 000b.a023.c501 is new, so it's added first. The destination 0050.0fae.75aa isn't in the table either. 0050.0fae.7518 looks close, but the last digits don't match. So the second step is flooding. Always compare the last digits.",
+ q:[{t:"S1's MAC table has 0050.0fae.7518 on Fa0/24, 0000.0cd1.e501 on Fa0/3 (VLAN 2), 000b.beea.c5d4 on Fa0/3 and 00d0.d3b6.c26b on Fa0/4. A frame arrives with source 000b.a023.c501 and destination 0050.0fae.75aa. First the switch adds the source MAC to its table. What does it do second? One word."},
+    {t:"A switch has just learned a frame's source MAC. The destination MAC isn't in its table. What does it do with the frame?"}],
+ h:["Check the destination carefully against the table. Does it match exactly?","The destination is unknown, so the switch sends the frame out every port except the one it came in on, like water filling a basement."],
+ alts:["drop","forward out Fa0/24"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
