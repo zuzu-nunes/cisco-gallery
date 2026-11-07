@@ -741,7 +741,14 @@ const CP1_CARDS=[
  q:[{t:"Router-on-a-stick: G0/0.15 has 172.16.15.254, G0/0.30 has 172.16.3.254, G0/0.45 has 172.16.45.254, all /24. VLAN 45 PCs can't reach VLAN 30 PCs on 172.16.30.0/24. What IP address should G0/0.30 have?",pt:"R1(config-subif)# ip address",post:"255.255.255.0"},
     {t:"VLAN 30 uses 172.16.30.0/24, and the gateway is always .254 here. What address goes on subinterface G0/0.30?",pt:"R1(config-subif)# ip address",post:"255.255.255.0"}],
  h:["Compare the third number of each address to the VLAN number. One doesn't match.","Follow the pattern of the other two: 172.16, then the VLAN number, then .254."],
- alts:["172.16.3.254","172.16.30.1"]}
+ alts:["172.16.3.254","172.16.30.1"]},
+{id:"cp1-39",a:"switchport mode access",topic:"Inter-VLAN routing",ok:["switchport mode access","sw mode access","switchport mode acc","sw mo acc","switchport mo access"],
+ does:"In legacy inter-VLAN routing, each router interface connects to a switch access port in one VLAN. Those switch ports must be access ports, not trunks.",
+ why:"In the exhibit, R1 G0/0 (172.16.20.254) plugs into Gi1/1, but Gi1/1 was a trunk in the default VLAN 1. That's the two errors in this choose-two question. dot1q encapsulation, DTP negotiation and the missing voice VLAN weren't the problem. Remember: router-on-a-stick uses a trunk, legacy uses one access port per VLAN.",
+ q:[{t:"Legacy inter-VLAN routing: R1 G0/1 (172.16.10.254) goes to switch Gi1/2 for VLAN 10, and R1 G0/0 (172.16.20.254) goes to Gi1/1 for VLAN 20. Gi1/1 shows Administrative Mode: trunk, Access Mode VLAN: 1 (default). What mode command should Gi1/1 have?",pt:"Switch(config-if)#"},
+    {t:"A router uses one physical interface per VLAN, with no subinterfaces. What mode should the switch ports facing that router use?",pt:"Switch(config-if)#"}],
+ h:["Each router port carries only one VLAN here. A trunk is for many VLANs on one link.","switchport mode, then the opposite of trunk. After that you'd also add switchport access vlan 20."],
+ alts:["switchport mode trunk","switchport nonegotiate"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
