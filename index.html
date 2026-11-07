@@ -579,7 +579,14 @@ const CP1_CARDS=[
  q:[{t:"Which switch characteristic helps keep traffic local and alleviates network congestion?"},
     {t:"A school wants more devices to talk without their traffic leaving one switch over the uplinks. Which switch feature, about how many ports it has, helps?"}],
  h:["It's about how many devices can connect to one switch, not how fast.","Three words. Card 1's answer was a switch with this feature."],
- alts:["large frame buffers","fast port speed"]}
+ alts:["large frame buffers","fast port speed"]},
+{id:"cp1-16",a:"divides",topic:"Domains",ok:["divides","divide","divides collision domains","splits","split","separates","segments","breaks up","a switch divides collision domains"],
+ does:"A hub extends one collision domain to every device on it. A switch divides collision domains, one per port.",
+ why:"Every device on a hub shares one collision domain, and it grows with each device you add. Wrong choices to watch for: hub ports aren't separate collision domains, switches don't divide broadcast domains (routers and VLANs do), and hubs and switches don't forward packets (routers do).",
+ q:[{t:"What is the significant difference between a hub and a Layer 2 LAN switch? A hub extends a collision domain, and a switch ____ collision domains."},
+    {t:"Plugging more PCs into a hub makes its one collision domain bigger. What does a switch do to collision domains instead? One word."}],
+ h:["The hub makes one big domain bigger. The switch does the opposite.","It's the math operation that turns 24 into 24 groups of 1."],
+ alts:["extends","forwards"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
