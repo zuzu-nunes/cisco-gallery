@@ -481,7 +481,14 @@ const CP1_CARDS=[
  q:[{t:"Which solution would help a college alleviate network congestion due to collisions?"},
     {t:"A college network built on hubs keeps slowing down because frames keep colliding. What should replace the hubs?"}],
  h:["Think about what turns one big shared collision domain into one per port.","It's the layer 2 device that replaced the hub. You configure them in every lab."],
- alts:["routers","hubs"]}
+ alts:["routers","hubs"]},
+{id:"cp1-02",a:"router",topic:"Domains",ok:["router","a router","routers","layer 3 device","layer 3 switch","multilayer switch"],
+ does:"A router stops broadcasts at its interfaces, so every router interface is its own broadcast domain.",
+ why:"Switches and hubs pass broadcasts out every port, so they don't split anything. A router only forwards traffic that's routed to another network, so broadcasts stay on their own side. VLANs also split broadcast domains, but they're a configuration, not a device.",
+ q:[{t:"Which device separates broadcast domains?"},
+    {t:"A switch passes a broadcast out every port. Which device would keep that broadcast from reaching another network?"}],
+ h:["It works at layer 3, not layer 2.","It's the box that moves packets between networks. You have one at home."],
+ alts:["switch","hub"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
