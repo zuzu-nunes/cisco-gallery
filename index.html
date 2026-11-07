@@ -565,7 +565,14 @@ const CP1_CARDS=[
  q:[{t:"After which step of the switch bootup sequence is the boot loader executed? Four-letter acronym."},
     {t:"A switch powers on and checks its own hardware first. Which step is that, the one the boot loader runs right after?"}],
  h:["It's the very first thing the switch does when it powers on: a hardware check.","Four letters, also what you do on social media. The letters stand for power-on self-test."],
- alts:["CPU initialization","flash initialization"]}
+ alts:["CPU initialization","flash initialization"]},
+{id:"cp1-14",a:"SSH",topic:"SSH",ok:["ssh","secure shell","ssh2","sshv2"],
+ does:"SSH (Secure Shell) encrypts remote login sessions, so passwords and commands can't be read in transit.",
+ why:"Telnet sends everything as readable text, and SSH replaces it. The other usual choices: POP downloads email, HTTP is unencrypted web traffic, NetBEUI is an old Windows LAN protocol, and FTP is unencrypted file transfer.",
+ q:[{t:"Which protocol adds security to remote connections?"},
+    {t:"You don't want your switch password crossing the network as readable text when you log in remotely. Which protocol should you use instead of Telnet?"}],
+ h:["It's the protocol that replaced Telnet for managing devices.","Three letters. The S stands for secure."],
+ alts:["FTP","HTTP"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
