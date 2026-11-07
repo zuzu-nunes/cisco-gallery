@@ -544,7 +544,14 @@ const CP1_CARDS=[
  q:[{t:"Which type of VLAN is used to designate which traffic is untagged when crossing a trunk port?"},
     {t:"A frame crosses an 802.1Q trunk with no VLAN tag. Which VLAN does the receiving switch put it in?"}],
  h:["Not where ports start out, and not the VLAN you use to remote into the switch.","It's the word for the country you were born in: your ____ language."],
- alts:["default","management"]}
+ alts:["default","management"]},
+{id:"cp1-11",a:"transport input ssh",topic:"SSH",ok:["transport input ssh","transport in ssh","trans input ssh","transport i ssh","modify the transport input command","transport input"],
+ does:"On the VTY lines, transport input ssh lets in SSH connections only, so Telnet gets refused.",
+ why:"The exhibit's config is fine apart from transport input all, which lets both SSH and Telnet in. SSH version 2 is the secure one, the RSA key is already generated, and VTY 0-15 is the right place for it. The fix is to modify the transport input command.",
+ q:[{t:"Switch1 has ip ssh version 2, ip domain-name cisco.com, crypto key generate rsa, then line vty 0-15 with transport input all. The admin wants to allow SSH connections and prohibit Telnet. What should the command on the VTY lines be instead?",pt:"Switch1(config-line)#"},
+    {t:"Which VTY line command allows only SSH, so Telnet gets refused?",pt:"Switch1(config-line)#"}],
+ h:["The last line of the exhibit lets every protocol in. Change only its last word.","Three words: transport, input, and the secure protocol."],
+ alts:["transport input all","transport input telnet"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
