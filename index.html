@@ -516,7 +516,21 @@ const CP1_CARDS=[
  q:[{t:"A network administrator issues the show vlan brief command while troubleshooting a user support ticket. The output shows the VLAN assignment and membership for all ____. Fill in the blank."},
     {t:"A user says they're on the wrong network. You run show vlan brief. Next to each VLAN, it lists the VLAN's members. What are they?"}],
  h:["Not MAC addresses, and not trunk details. Think about what you physically plug cables into.","Two words: the device, then the things on its front panel."],
- alts:["device MAC addresses","native VLAN"]}
+ alts:["device MAC addresses","native VLAN"]},
+{id:"cp1-07",a:"faster",topic:"Inter-VLAN routing",ok:["faster","it is faster","its faster","switching is faster","switching packets is faster","speed","quicker","fast"],
+ does:"With SVI inter-VLAN routing, the layer 3 switch routes between VLANs in hardware, so switching packets is faster than with router-on-a-stick.",
+ why:"Router-on-a-stick sends every packet between VLANs up one link to a router and back down. A layer 3 switch does it internally. This is one of the two correct answers to the exam's choose-two question. The other is that no router connection is needed.",
+ q:[{t:"Which two statements are correct with respect to SVI inter-VLAN routing? First one: compared to router-on-a-stick, switching packets with SVIs is ____. One word."},
+    {t:"Your school moves inter-VLAN routing from router-on-a-stick to SVIs on a layer 3 switch. What happens to how quickly packets get switched between VLANs? One word."}],
+ h:["The traffic no longer has to make a round trip to a separate router.","It's the comparative of fast."],
+ alts:["slower","the same"]},
+{id:"cp1-08",a:"router",topic:"Inter-VLAN routing",ok:["router","a router","no router","no need for a router","no connection to a router","there is no need for a connection to a router","no need for a connection to a router","router connection"],
+ does:"With SVI inter-VLAN routing, the layer 3 switch does the routing itself, so there is no need for a connection to a router.",
+ why:"Each SVI is a virtual interface for one VLAN, with its own IP address. Hosts still need a default gateway, and the SVI's IP is that gateway. SVIs can't be bundled into EtherChannels, which only bundle physical ports, and subinterfaces belong to router-on-a-stick.",
+ q:[{t:"Which two statements are correct with respect to SVI inter-VLAN routing? Second one: there is no need for a connection to a ____."},
+    {t:"Inter-VLAN routing with SVIs on a layer 3 switch works without which separate device that router-on-a-stick needs?"}],
+ h:["Router-on-a-stick needs this device. A layer 3 switch does its job internally.","It's the layer 3 device at the top of most network diagrams."],
+ alts:["default gateway","EtherChannel"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
