@@ -16,6 +16,7 @@ A study game for the CCNA **Switching, Routing, and Wireless Essentials (SRWE)**
 
 - Module 1: Basic Device Configuration (20 worksheet cards + 4 lab cards)
 - Module 2: Switching Concepts (20 cards)
+- Checkpoint Review: Switching Concepts, VLANs and Inter-VLAN Routing (exam practice questions, added as they come up)
 
 ## Running it
 

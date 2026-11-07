@@ -473,6 +473,17 @@ const M2_CARDS=[
  alts:["port-based","dedicated"]}
 ];
 
+/* Checkpoint exam questions, added as they come up in practice. No worksheet or lessons for this one. */
+const CP1_CARDS=[
+{id:"cp1-01",a:"switches",topic:"Domains",ok:["switches","switch","replace hubs with switches","replace the hubs with switches","install switches","use switches","replace hubs with a switch"],
+ does:"Replacing hubs with switches fixes congestion from collisions, because every switch port is its own collision domain.",
+ why:"A hub puts every device in one shared collision domain, so more devices means more crashes. A switch gives each port its own, and in full duplex there are no collisions at all. A router also splits them, but its real job is splitting broadcast domains, so it's not the expected answer.",
+ q:[{t:"Which solution would help a college alleviate network congestion due to collisions?"},
+    {t:"A college network built on hubs keeps slowing down because frames keep colliding. What should replace the hubs?"}],
+ h:["Think about what turns one big shared collision domain into one per port.","It's the layer 2 device that replaced the hub. You configure them in every lab."],
+ alts:["routers","hubs"]}
+];
+
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
 const M1_WS=[
 ["The "," command moves you from user EXEC mode to privileged EXEC mode."],
@@ -603,7 +614,8 @@ const M2_LESSONS=[
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
-{id:"m2",short:"Module 2",name:"Module 2: Switching Concepts",cards:M2_CARDS,ws:M2_WS,lessons:M2_LESSONS,note:"Ports 1-20 worksheet"}
+{id:"m2",short:"Module 2",name:"Module 2: Switching Concepts",cards:M2_CARDS,ws:M2_WS,lessons:M2_LESSONS,note:"Ports 1-20 worksheet"},
+{id:"cp1",short:"Checkpoint",name:"Checkpoint Review: Switching Concepts, VLANs and Inter-VLAN Routing",cards:CP1_CARDS,ws:[],lessons:[],note:"Exam practice questions"}
 ];
 const CARDS=MODULES.flatMap(m=>m.cards.map((c,i)=>{c.n=i+1;c.mod=m;return c}));
 const BYID=Object.fromEntries(CARDS.map(c=>[c.id,c]));
@@ -653,6 +665,7 @@ function save(){saveLocal();pushDb()}
 const taughtToday=c=>c.mod.lessons.some(l=>l.cards.includes(c.id)&&S.lessons[l.id]===today());
 function recordCold(c,ok){if(taughtToday(c))return false;const e=S.cold[c.id];if(e&&e.d===today())return false;S.cold[c.id]={d:today(),ok:!!ok};return true}
 const recall=list=>{const right=list.filter(c=>S.cold[c.id]&&S.cold[c.id].ok).length,seen=list.filter(c=>S.cold[c.id]).length;return{right,seen,pct:Math.round(right/list.length*100)}};
+const hasWs=m=>m.ws.length>0;
 const wsChecks=m=>S.wsHist.filter(h=>(h.m||"m1")===m.id);
 function touchStreak(){const t=today();if(S.lastDay===t)return;S.streak=S.lastDay===yesterday()?S.streak+1:1;S.lastDay=t}
 const liveStreak=()=>(S.lastDay===today()||S.lastDay===yesterday())?S.streak:0;
@@ -682,13 +695,15 @@ function renderHub(){
   const stats=el("div","stats");
   const stat=(k,v,s)=>{const d=el("div","stat");d.append(el("div","k",k),el("div","v",v),el("div","s",s));return d};
   let wsStat;
-  if(mod){
+  if(mod&&!hasWs(mod)){
+    wsStat=stat("Questions",String(mod.cards.length),"Exam practice, added as you go");
+  }else if(mod){
     const hist=wsChecks(mod),last=hist[hist.length-1];
     const n=last?hist.filter(h=>h.d===last.d).length:0;
     wsStat=stat("Worksheet",last?last.s+"/20":"--",last?"Took "+n+" check"+(n===1?"":"s")+" on "+last.d:"Not checked yet");
   }else{
-    const done=MODULES.filter(m=>{const h=wsChecks(m);return h.length&&h[h.length-1].s===20}).length;
-    wsStat=stat("Worksheets",done+"/"+MODULES.length,"At 20/20 on the last check");
+    const wsMods=MODULES.filter(hasWs),done=wsMods.filter(m=>{const h=wsChecks(m);return h.length&&h[h.length-1].s===20}).length;
+    wsStat=stat("Worksheets",done+"/"+wsMods.length,"At 20/20 on the last check");
   }
   stats.append(
     stat("Cold recall",r.seen?r.pct+"%":"--",r.seen?r.right+" of "+list.length+" right on the first try, no hints. Only your first answer each day counts.":"Your first answer each day, with no hints. Play a round to get a score."),
@@ -698,7 +713,7 @@ function renderHub(){
   app.append(stats);
 
   const lessonsDone=mod?mod.lessons.every(l=>S.lessons[l.id]):true;
-  if(mod){
+  if(mod&&mod.lessons.length){
     const sec=el("section","lessons");
     const done=mod.lessons.filter(l=>S.lessons[l.id]).length;
     const hd=el("div","row between");hd.append(el("h2",null,"Learn it first"),el("span","tab-sub",done+" of "+mod.lessons.length+" done"));
@@ -721,7 +736,10 @@ function renderHub(){
   const w=weak(list);
   const weakBtn=()=>modeBtn("Weak ports",w.length?w.length+" card"+(w.length===1?"":"s")+" you've missed or needed help on.":"Nothing here yet. Cards you miss will land here.",()=>startRound(shuffle(w)),"",!w.length);
   const quickBtn=()=>modeBtn("Quick round","8 cards, weakest and newest first. Good for a 5-minute session.",()=>startRound(quickPick(list)));
-  if(mod)modes.append(
+  if(mod&&!hasWs(mod))modes.append(
+    modeBtn("All questions","Every checkpoint question, shuffled. Good for the night before the exam.",()=>startRound(shuffle(mod.cards)),"featured"),
+    quickBtn(),weakBtn());
+  else if(mod)modes.append(
     modeBtn("Worksheet run","All 20 concepts from this worksheet, reworded so you learn the idea and not one sentence.",()=>startRound(shuffle(mod.cards.slice(0,20))),lessonsDone?"featured":""),
     quickBtn(),weakBtn(),
     modeBtn("Check my worksheet","Enter your answers after you've done it on paper. It says which are right and never tells you what the others should be.",renderWorksheet));
@@ -957,7 +975,7 @@ function renderResults(){
   if(redo.length){const b=el("button","btn primary","Go again on the "+redo.length+" you missed");b.type="button";b.onclick=()=>startRound(shuffle(redo));acts.append(b)}
   const ws=el("button","btn","Check my worksheet");ws.type="button";ws.onclick=renderWorksheet;
   const hub=el("button","btn","Back to the switch");hub.type="button";hub.onclick=renderHub;
-  if(curMod())acts.append(ws);
+  if(curMod()&&hasWs(curMod()))acts.append(ws);
   acts.append(hub);app.append(acts);
 }
 
