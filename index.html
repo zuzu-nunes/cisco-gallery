@@ -551,7 +551,14 @@ const CP1_CARDS=[
  q:[{t:"Switch1 has ip ssh version 2, ip domain-name cisco.com, crypto key generate rsa, then line vty 0-15 with transport input all. The admin wants to allow SSH connections and prohibit Telnet. What should the command on the VTY lines be instead?",pt:"Switch1(config-line)#"},
     {t:"Which VTY line command allows only SSH, so Telnet gets refused?",pt:"Switch1(config-line)#"}],
  h:["The last line of the exhibit lets every protocol in. Change only its last word.","Three words: transport, input, and the secure protocol."],
- alts:["transport input all","transport input telnet"]}
+ alts:["transport input all","transport input telnet"]},
+{id:"cp1-12",a:"logical",topic:"Interfaces",ok:["logical","logical interface","a logical interface","virtual","virtual interface","internal","logical interface internal to the router","it is a logical interface internal to the router"],
+ does:"A loopback is a logical interface internal to the router. It isn't tied to a physical port and nothing plugs into it.",
+ why:"It's always up while the router runs, with no no shutdown needed, so it's handy for testing and as a stable router ID. You can create many of them, not just one.",
+ q:[{t:"What is a characteristic of an IPv4 loopback interface on a Cisco IOS router? It is a ____ interface internal to the router. One word."},
+    {t:"You type interface loopback 0 and give it an IP address. There's no port on the router for it. What kind of interface is it? One word."}],
+ h:["It isn't a physical port, and you can't plug a cable into it.","It's the opposite of physical. It also describes a sensible argument."],
+ alts:["physical","shutdown"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
