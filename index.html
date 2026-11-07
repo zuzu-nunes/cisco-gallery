@@ -755,7 +755,14 @@ const CP1_CARDS=[
  q:[{t:"Router-on-a-stick: a printer is 10.1.4.3/29, a PC is 10.1.5.76/24, an IP phone is 10.1.4.18/28, and the switch's management VLAN 7 is 172.16.7.2/28. How many subinterfaces are needed if each VLAN has its own?"},
     {t:"Two devices are 10.1.4.3/29 and 10.1.4.18/28. Are they on the same network? Count all the networks: those two, plus 10.1.5.0/24 and 172.16.7.0/28. How many subinterfaces?"}],
  h:["Work out the network address of each device. Don't merge 10.1.4.3/29 and 10.1.4.18/28. A /29 only covers .0 to .7.","One per subnet: printer, PC, phone, and switch management."],
- alts:["3","5"]}
+ alts:["3","5"]},
+{id:"cp1-41",a:"privileged",topic:"Modes",ok:["privileged","privileged mode","privileged exec","privileged exec mode","priv","priv exec","enable mode"],
+ does:"enable moves you from user EXEC mode (the > prompt) to privileged EXEC mode (the # prompt).",
+ why:"Global configuration mode is the step after it, reached with configure terminal. SVI configuration is interface vlan 1. The MAC table and IPv6 choices have nothing to do with enable.",
+ q:[{t:"A technician is configuring a new Cisco 2960 switch. What is the effect of issuing the BranchSw> enable command? It enters ____ mode. One word."},
+    {t:"The prompt changes from BranchSw> to BranchSw#. Which mode are you in now? One word."}],
+ h:["Not global config. That's one more step, with configure terminal.","It's the word for having special rights, like a VIP."],
+ alts:["global configuration","SVI configuration"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
