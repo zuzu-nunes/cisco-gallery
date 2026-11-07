@@ -713,7 +713,21 @@ const CP1_CARDS=[
  q:[{t:"What happens to switch ports after the VLAN to which they are assigned is deleted? The ports ____ with the attached devices. Two words."},
     {t:"You type no vlan 30 while Fa0/5 and Fa0/6 are still in VLAN 30. What happens to the PCs on those ports? Two words."}],
  h:["They don't move to VLAN 1 on their own. They're stuck in a VLAN that's gone.","Two words: the opposite of start, then a word for talking or exchanging data."],
- alts:["move to VLAN 1","become trunks"]}
+ alts:["move to VLAN 1","become trunks"]},
+{id:"cp1-35",a:"speed",topic:"Inter-VLAN routing",ok:["speed","traffic flow speed","the traffic flow speed","traffic speed","flow speed","performance","bandwidth","slower"],
+ does:"With router-on-a-stick, many subinterfaces share one physical link, so they can slow down the traffic flow.",
+ why:"Every VLAN's traffic goes up and back down the same cable to the router. With lots of VLANs, that link becomes a bottleneck. It's one of two answers to this choose-two question. The other is that a dedicated router is required.",
+ q:[{t:"When routing a large number of VLANs, what are two disadvantages of router-on-a-stick compared to a multilayer switch? First: multiple subinterfaces may impact the traffic flow ____. One word."},
+    {t:"Twenty VLANs all route through one router-on-a-stick link. What suffers? One word: the traffic flow ____."}],
+ h:["Every VLAN shares one cable up to the router.","How fast something goes."],
+ alts:["security","subnet"]},
+{id:"cp1-36",a:"dedicated router",topic:"Inter-VLAN routing",ok:["dedicated router","a dedicated router","router","a router","a dedicated router is required","separate router","a separate router","external router"],
+ does:"Router-on-a-stick needs a dedicated router. A multilayer switch routes between VLANs by itself.",
+ why:"This is the second answer to the choose-two question, and the flip side of question 5, where SVIs need no router. Traps: multiple physical interfaces is the legacy method, multiple SVIs belong to the multilayer switch method, and subinterfaces must be on different subnets, not the same one.",
+ q:[{t:"When routing a large number of VLANs, what are two disadvantages of router-on-a-stick compared to a multilayer switch? Second: a ____ is required. Two words."},
+    {t:"Router-on-a-stick needs an extra piece of hardware that a multilayer switch doesn't. What is it? Two words."}],
+ h:["A layer 3 switch does its own routing. Router-on-a-stick can't.","Two words: a word meaning set aside for one job, then the device."],
+ alts:["multiple SVIs","multiple physical interfaces"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
