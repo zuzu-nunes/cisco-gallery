@@ -600,7 +600,14 @@ const CP1_CARDS=[
  q:[{t:"S1's MAC table has 0050.0fae.7518 on Fa0/24, 0000.0cd1.e501 on Fa0/3 (VLAN 2), 000b.beea.c5d4 on Fa0/3 and 00d0.d3b6.c26b on Fa0/4. A frame arrives with source 000b.a023.c501 and destination 0050.0fae.75aa. First the switch adds the source MAC to its table. What does it do second? One word."},
     {t:"A switch has just learned a frame's source MAC. The destination MAC isn't in its table. What does it do with the frame?"}],
  h:["Check the destination carefully against the table. Does it match exactly?","The destination is unknown, so the switch sends the frame out every port except the one it came in on, like water filling a basement."],
- alts:["drop","forward out Fa0/24"]}
+ alts:["drop","forward out Fa0/24"]},
+{id:"cp1-19",a:"8",topic:"Domains",ok:["8","eight","8 broadcast domains"],
+ does:"Each router interface is its own broadcast domain. Here that's 4 host LANs plus 4 router-to-router links, so 8.",
+ why:"Count every separate network, not just the ones with PCs. The links between routers are networks too. Traps: 4 counts only the host LANs, 55 is the total number of hosts (15+20+8+12), and 1 would only be true with no routers.",
+ q:[{t:"One router sits in the middle, connected to 4 other routers. Each of those 4 routers has its own LAN, with 15, 20, 8 and 12 hosts. How many broadcast domains are displayed?"},
+    {t:"A hub-and-spoke diagram: a center router links to 4 edge routers, and each edge router has one LAN of PCs. How many broadcast domains are there?"}],
+ h:["Every router interface is a separate broadcast domain. Don't forget the red links between the routers.","4 LANs plus 4 router-to-router links."],
+ alts:["4","55"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
