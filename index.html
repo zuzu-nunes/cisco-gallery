@@ -509,7 +509,14 @@ const CP1_CARDS=[
  q:[{t:"R1 is set up for inter-VLAN routing: interface gigabitethernet 0/0.7, then encapsulation dot1q ?, then ip address 10.105.7.1 255.255.255.0. The PC is on switch port Fa0/3 in VLAN 7. What does the missing parameter identify?"},
     {t:"In the command encapsulation dot1q 20, what does the 20 identify?",pt:"R1(config-subif)#"}],
  h:["dot1q is the encapsulation type, and the .7 is the subinterface. What's left for the number to tell the router?","Two words. Look at what's written next to Fa0/3 on the switch."],
- alts:["subinterface","native VLAN number"]}
+ alts:["subinterface","native VLAN number"]},
+{id:"cp1-06",a:"switch ports",topic:"VLANs",ok:["switch ports","all switch ports","ports","all ports","the switch ports","vlan assignment and membership for all switch ports","the vlan assignment and membership for all switch ports","port membership","vlan membership for all switch ports"],
+ does:"show vlan brief lists every VLAN with its number, name and status, plus the access ports assigned to each.",
+ why:"It's the quickest way to check which VLAN a user's port is in. Native VLAN and trunk encapsulation come from show interfaces trunk, and MAC addresses per VLAN come from show mac address-table. Trunk ports don't actually appear in show vlan brief, but the exam's answer is still all switch ports.",
+ q:[{t:"A network administrator issues the show vlan brief command while troubleshooting a user support ticket. The output shows the VLAN assignment and membership for all ____. Fill in the blank."},
+    {t:"A user says they're on the wrong network. You run show vlan brief. Next to each VLAN, it lists the VLAN's members. What are they?"}],
+ h:["Not MAC addresses, and not trunk details. Think about what you physically plug cables into.","Two words: the device, then the things on its front panel."],
+ alts:["device MAC addresses","native VLAN"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
