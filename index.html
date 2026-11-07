@@ -537,7 +537,14 @@ const CP1_CARDS=[
  q:[{t:"Packet Tracer: PC1 is on VLAN 5 (SW1 Fa0/5), Server1 is on VLAN 10 (SW1 Fa0/10), and R1 G0/0/0 connects to SW1 G0/1. Which interface command on SW1 G0/1 lets PC1 reach Server1?",pt:"SW1(config-if)#"},
     {t:"A switch port connects to a router doing router-on-a-stick for several VLANs. Which command must go on that switch port?",pt:"SW1(config-if)#"}],
  h:["The port toward the router has to carry more than one VLAN at once.","Three words: switchport, mode, and the name for a link that carries every VLAN, like an elephant's nose."],
- alts:["switchport mode access","switchport access vlan 10"]}
+ alts:["switchport mode access","switchport access vlan 10"]},
+{id:"cp1-10",a:"native",topic:"VLANs",ok:["native","native vlan","the native vlan"],
+ does:"The native VLAN is the one VLAN whose traffic crosses an 802.1Q trunk without a tag.",
+ why:"Every other VLAN's frames get tagged on a trunk so the other side knows where they belong. Native VLAN frames go untagged. It's VLAN 1 by default, which is why people mix it up with the default VLAN, where every port starts. Management is the VLAN you use to reach the switch remotely, and data VLANs carry user traffic.",
+ q:[{t:"Which type of VLAN is used to designate which traffic is untagged when crossing a trunk port?"},
+    {t:"A frame crosses an 802.1Q trunk with no VLAN tag. Which VLAN does the receiving switch put it in?"}],
+ h:["Not where ports start out, and not the VLAN you use to remote into the switch.","It's the word for the country you were born in: your ____ language."],
+ alts:["default","management"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
