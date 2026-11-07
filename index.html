@@ -478,11 +478,11 @@ const M2_CARDS=[
 const CP1_CARDS=[
 {id:"cp1-01",a:"high port density switch",topic:"Domains",ok:["high port density switch","a high port density switch","high-port-density switch","high-port density switch","high port-density switch","high density switch","high port density","switch","switches","a switch","replace hubs with switches","replace the hubs with switches"],
  does:"A high port density switch fixes congestion from collisions, because every switch port is its own collision domain.",
- why:"On hubs, every device shares one collision domain, so more devices means more crashes. A switch gives each port its own, and with lots of ports more devices get their own collision-free link. A firewall, a router with two LAN ports or an expansion module doesn't fix collisions.",
+ why:"On hubs, every device shares one collision domain, so more devices means more crashes. A switch gives each port its own, and with lots of ports, more devices get their own collision-free link. The other exam choices: a router with two or three Ethernet ports splits broadcast domains, not one per device, and a firewall connecting to two Internet providers is about security and redundancy, not collisions.",
  q:[{t:"Which solution would help a college alleviate network congestion due to collisions?"},
     {t:"A college has lots of devices crashing into each other on shared hubs. What kind of device, described by how many ports it has, fixes that?"}],
  h:["You want one collision domain per device, so you need a layer 2 device with lots of ports.","Four words: how many ports it has (two words, meaning lots), then the device."],
- alts:["router with two LAN ports","firewall"]},
+ alts:["a router with two Ethernet ports","a firewall that connects to two Internet providers"]},
 {id:"cp1-02",a:"router",topic:"Domains",ok:["router","a router","routers","layer 3 device","layer 3 switch","multilayer switch"],
  does:"A router stops broadcasts at its interfaces, so every router interface is its own broadcast domain.",
  why:"Switches and hubs pass broadcasts out every port, so they don't split anything. A router only forwards traffic that's routed to another network, so broadcasts stay on their own side. VLANs also split broadcast domains, but they're a configuration, not a device.",
