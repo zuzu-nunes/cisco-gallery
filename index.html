@@ -502,7 +502,14 @@ const CP1_CARDS=[
  q:[{t:"R1's serial 0/0/0 got a description and the IP address 209.165.200.225 255.255.255.252, then the admin typed exit. R2 is the DCE end of the link. The interface shows as administratively down. What additional command must be entered on R1's serial interface to bring it up?",pt:"R1(config-if)#"},
     {t:"show ip interface brief says a router port is \"administratively down\" even though it has an IP address. Which interface command fixes it?",pt:"R1(config-if)#"}],
  h:["Administratively down means the port is still switched off. Router ports start that way.","Two words: the command that turns a port off, with \"no\" in front of it."],
- alts:["clockrate 128000","end"]}
+ alts:["clockrate 128000","end"]},
+{id:"cp1-05",a:"VLAN number",topic:"Inter-VLAN routing",ok:["vlan number","the vlan number","vlan id","vlan-id","the vlan id","vlan","7","vlan 7","it identifies the vlan number"],
+ does:"In encapsulation dot1q 7, the number at the end is the VLAN that this subinterface handles tagged traffic for.",
+ why:"Router-on-a-stick gives one subinterface per VLAN. dot1q is already the encapsulation type, and the .7 in g0/0.7 is the subinterface number, which matches the VLAN only by habit. Adding the word native after the number would make it the native VLAN.",
+ q:[{t:"R1 is set up for inter-VLAN routing: interface gigabitethernet 0/0.7, then encapsulation dot1q ?, then ip address 10.105.7.1 255.255.255.0. The PC is on switch port Fa0/3 in VLAN 7. What does the missing parameter identify?"},
+    {t:"In the command encapsulation dot1q 20, what does the 20 identify?",pt:"R1(config-subif)#"}],
+ h:["dot1q is the encapsulation type, and the .7 is the subinterface. What's left for the number to tell the router?","Two words. Look at what's written next to Fa0/3 on the switch."],
+ alts:["subinterface","native VLAN number"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
