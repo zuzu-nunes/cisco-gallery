@@ -678,7 +678,21 @@ const CP1_CARDS=[
  q:[{t:"Match the DTP mode with its function: which one requires manual configuration of trunking or nontrunking?"},
     {t:"Which command stops a switch port from sending DTP frames, so the trunk setting has to be configured by hand?",pt:"S1(config-if)# switchport"}],
  h:["It turns off negotiation entirely.","One word: no, then negotiate, written together."],
- alts:["dynamic auto","trunk"]}
+ alts:["dynamic auto","trunk"]},
+{id:"cp1-30",a:"non-Cisco",topic:"DTP",ok:["non-cisco","non cisco","noncisco","non-cisco switch","a non-cisco switch","non cisco switch","other vendor","another vendor"],
+ does:"Disable DTP when connecting a Cisco switch to a non-Cisco switch, because DTP is Cisco proprietary.",
+ why:"The other vendor's switch doesn't speak DTP, so there's nothing to negotiate. Set the mode manually and turn DTP off. This is a choose-two question, and the other answer is links that should not be trunking.",
+ q:[{t:"Under which two occasions should an administrator disable DTP? First: when connecting a Cisco switch to a ____ switch."},
+    {t:"DTP is a Cisco-only protocol. What kind of switch on the other end of a link means you should turn DTP off?"}],
+ h:["Who invented DTP? The other switch wasn't made by them.","Hyphenated: non, then the company that makes your lab gear."],
+ alts:["dynamic auto","dynamic desirable"]},
+{id:"cp1-31",a:"not be trunking",topic:"DTP",ok:["not be trunking","should not be trunking","not trunking","links that should not be trunking","non-trunking","nontrunking","non trunking","access","access links","access ports"],
+ does:"Disable DTP on links that should not be trunking, so nobody can talk the port into becoming a trunk.",
+ why:"If DTP is left on, a device that sends DTP frames could negotiate a trunk and reach every VLAN, which is a security risk. Links that should dynamically try to trunk need DTP, and so do neighbors running dynamic auto or desirable.",
+ q:[{t:"Under which two occasions should an administrator disable DTP? Second: on links that should ____."},
+    {t:"A port connects to a PC and should never carry more than one VLAN. Should DTP stay on? Finish: disable DTP on links that should ____."}],
+ h:["Think security: what should never happen on a port to a PC?","Three words: not, be, and the word for carrying many VLANs, with -ing."],
+ alts:["dynamically attempt trunking","use dynamic desirable"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
