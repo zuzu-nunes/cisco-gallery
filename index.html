@@ -996,7 +996,14 @@ const CP2_CARDS=[
  q:[{t:"In which two port states does a switch learn MAC addresses and process BPDUs in a PVST network? (Choose two.) Choices: learning, listening, disabled, blocking, forwarding. (Name the one that also forwards frames.)"},
     {t:"Which STP port state is fully working: forwarding frames, learning MACs and processing BPDUs?"}],
  h:["It's the last state, after learning.", "It's named after what it does with frames."],
- alts:["listening", "blocking"]}
+ alts:["listening", "blocking"]},
+{id:"cp2-33",a:"root port",topic:"Port roles",ok:["root port", "root", "the root port", "rp"],
+ does:"The root port is the port on a non-root switch with the lowest cost to reach the root bridge. Each non-root switch has exactly one.",
+ why:"Non-designated is the leftover port that gets blocked to stop a loop, the opposite of the best path. First pick on the exam was non-designated. Designated ports forward for each link, and disabled ports are turned off by an admin. If the question says \"lowest cost to reach the root\", the answer has root in it.",
+ q:[{t:"Which port role is assigned to the switch port that has the lowest cost to reach the root bridge? Choices: disabled port, designated port, non-designated port, root port."},
+    {t:"S2 has two paths to the root bridge: one costs 4, the other costs 19. What role does the cost-4 port get?"}],
+ h:["Think \"road to the boss\": the cheapest way to reach the root bridge.", "The role is named after the switch it leads to."],
+ alts:['non-designated port', 'designated port']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
