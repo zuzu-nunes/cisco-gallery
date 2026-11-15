@@ -877,7 +877,14 @@ const CP2_CARDS=[
  q:[{t:"PT activity: SW1 Gi0/1 and Gi0/2 connect to SW2 Gi0/1 and Gi0/2. EtherChannel is correctly configured on SW2. Examine SW1's configuration. Which set of configuration commands issued on SW1 will successfully complete the EtherChannel link between SW1 and SW2? Give the channel-group mode.",pt:"SW1(config-if-range)# channel-group 1 mode"},
     {t:"SW2's EtherChannel ports use PAgP auto. Which mode on SW1 brings the channel up?",pt:"SW1(config-if-range)# channel-group 1 mode"}],
  h:["SW2 only answers. SW1 has to start the PAgP conversation.", "It's PAgP's \"I want to\" mode."],
- alts:["auto","active"]}
+ alts:["auto","active"]},
+{id:"cp2-16",a:"desirable",topic:"EtherChannel",ok:["desirable", "mode desirable", "pagp desirable", "channel-group 1 mode desirable", "desirable mode"],
+ does:"PAgP desirable mode starts the negotiation, so it forms a channel with a switch set to auto or desirable.",
+ why:"auto only answers PAgP requests and never starts one, so the other side has to be desirable. auto + auto never forms. on doesn't negotiate, so it only works with on. off never forms a channel. The LACP version of this is active + passive.",
+ q:[{t:"Refer to the exhibit. An administrator wants to form an EtherChannel between the two switches by using the Port Aggregation Protocol. If switch S1 is configured to be in auto mode, which mode should be configured on S2 to form the EtherChannel? Choices: on, desirable, auto, off."},
+    {t:"S1 and S2 use PAgP. S1 only answers negotiation requests. What mode does S2 need so the bundle comes up?"}],
+ h:["auto only answers. Someone has to start the PAgP conversation.", "It's PAgP's \"I want to\" mode, starting with D."],
+ alts:["auto","on"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
