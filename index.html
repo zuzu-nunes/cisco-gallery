@@ -1073,7 +1073,14 @@ const CP2_CARDS=[
  q:[{t:"What are two load-balancing methods in the EtherChannel technology? (Choose two.) Choices: combination of source MAC and IP to destination MAC and IP, combination of source port and IP to destination port and IP, source port to destination port, source MAC to destination MAC, source IP to destination IP. (Name the layer 3 one.)"},
     {t:"Which EtherChannel load-balancing method uses the layer 3 addresses of both ends to pick a member link?"}],
  h:["Same kind of address on both ends, no mixing.", "Layer 3 addresses: source __ to destination __."],
- alts:["source port to destination port", "combination of source port and IP to destination port and IP"]}
+ alts:["source port to destination port", "combination of source port and IP to destination port and IP"]},
+{id:"cp2-44",a:"Cisco proprietary protocol",topic:"EtherChannel",ok:["cisco proprietary protocol", "cisco proprietary", "proprietary", "a cisco proprietary protocol", "a cisco proprietary protocol was used", "a cisco proprietary protocol was used to negotiate the etherchannel link", "pagp", "proprietary protocol"],
+ does:"PAgP in show etherchannel summary means a Cisco proprietary protocol negotiated the bundle.",
+ why:"Po1(SU): S = Layer 2 only (Layer 3 would be R), U = in use, so it isn't down. The ports are Fa (FastEthernet), not Gigabit. First pick on the exam was \"operating at both Layer 2 and Layer 3\", but S means Layer 2 only.",
+ q:[{t:"Refer to the exhibit. On the basis of the output that is shown, what can be determined about the EtherChannel bundle? (Output: 1  Po1(SU)  PAgP  Fa0/1(P) Fa0/2(P).) Choices: The EtherChannel bundle is operating at both Layer 2 and Layer 3. The EtherChannel bundle is down. Two Gigabit Ethernet ports are used to form the EtherChannel. A Cisco proprietary protocol was used to negotiate the EtherChannel link."},
+    {t:"show etherchannel summary lists PAgP in the Protocol column. What kind of protocol negotiated the link? Three words."}],
+ h:["S = Layer 2 only, U = in use, Fa = FastEthernet. What does the Protocol column tell you?", "PAgP = P for ____. Whose protocol is it?"],
+ alts:['operating at both Layer 2 and Layer 3', 'two Gigabit Ethernet ports']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
