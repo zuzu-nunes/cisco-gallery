@@ -898,7 +898,14 @@ const CP2_CARDS=[
  q:[{t:"Refer to the exhibit. What are the possible port roles for ports A, B, C, and D in this RSTP-enabled network? (S1 is root. A = S2's port to S3, B = S2's port to S1, C = S2's port to PC C, D = S3's port to S1.)"},
     {t:"RSTP, S1 is root, triangle S1-S2-S3 with PCs on S2. Give roles in order: S2-to-S3, S2-to-S1, S2-to-PC, S3-to-S1."}],
  h:["Each non-root switch gets exactly one root port, its direct link to the root.", "PC ports are designated. The leftover port on the S2-S3 link is the RSTP backup role through a different switch."],
- alts:["designated, alternate, root, root","designated, root, alternate, root"]}
+ alts:["designated, alternate, root, root","designated, root, alternate, root"]},
+{id:"cp2-19",a:"lowest MAC address",topic:"Root bridge",ok:["lowest mac address", "lowest mac", "the lowest mac address", "the lowest mac", "lowest mac addr", "smallest mac address"],
+ does:"With no bridge priority configured, every switch keeps the default 32768, so the lowest MAC address breaks the tie and becomes root bridge.",
+ why:"Bridge ID = priority + extended system ID (VLAN) + MAC. Same default priority on every switch, so the MAC decides, and in STP lowest always wins. IP addresses are layer 3, so STP never looks at them.",
+ q:[{t:"If no bridge priority is configured in PVST, which criteria is considered when electing the root bridge? Choices: highest MAC address, lowest MAC address, lowest IP address, highest IP address."},
+    {t:"Nobody touched the spanning-tree priority on any switch. What decides which one becomes root?"}],
+ h:["Every switch has the same default priority, so STP moves to the tiebreaker part of the Bridge ID.", "STP is layer 2, and in STP lowest always wins."],
+ alts:["highest MAC address","lowest IP address"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
