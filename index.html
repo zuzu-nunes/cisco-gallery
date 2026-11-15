@@ -891,7 +891,14 @@ const CP2_CARDS=[
  q:[{t:"Refer to the exhibit. Which switching technology would allow each access layer switch link to be aggregated to provide more bandwidth between each Layer 2 switch and the Layer 3 switch? Choices: Trunking, PortFast, HSRP, EtherChannel."},
     {t:"Each access switch has three cables to the core switch, but STP blocks two of them. What technology bundles them into one fat link?"}],
  h:["The keyword is aggregated: several links acting as one.", "It's the name of Module 6."],
- alts:["trunking","HSRP"]}
+ alts:["trunking","HSRP"]},
+{id:"cp2-18",a:"alternate, root, designated, root",topic:"Port roles",ok:["alternate, root, designated, root", "alternate root designated root", "alternate, root, designated, and root", "alternate, root, designated and root", "alternate/root/designated/root", "alt, root, designated, root"],
+ does:"With S1 as root: A (S2 to S3) is alternate, B (S2 to S1) is root, C (S2 to PC C) is designated, and D (S3 to S1) is root.",
+ why:"Every non-root switch gets exactly one root port: its direct link to S1 (B on S2, D on S3). Ports to PCs are designated. On the S2-S3 link, S3's end is designated, so S2's end (A) is the leftover backup path through a different switch, which is alternate. Picked designated, alternate, root, root on the first try: that makes B a backup even though it's S2's direct link to the root, and gives S2 two root ports.",
+ q:[{t:"Refer to the exhibit. What are the possible port roles for ports A, B, C, and D in this RSTP-enabled network? (S1 is root. A = S2's port to S3, B = S2's port to S1, C = S2's port to PC C, D = S3's port to S1.)"},
+    {t:"RSTP, S1 is root, triangle S1-S2-S3 with PCs on S2. Give roles in order: S2-to-S3, S2-to-S1, S2-to-PC, S3-to-S1."}],
+ h:["Each non-root switch gets exactly one root port, its direct link to the root.", "PC ports are designated. The leftover port on the S2-S3 link is the RSTP backup role through a different switch."],
+ alts:["designated, alternate, root, root","designated, root, alternate, root"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
