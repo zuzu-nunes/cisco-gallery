@@ -870,7 +870,14 @@ const CP2_CARDS=[
  q:[{t:"SW1 is configured with channel-group 1 mode on and SW2 with channel-group 1 mode desirable. Will the channel form?"},
     {t:"SW1 uses mode on, SW2 uses mode desirable. Does the channel come up? Yes or no."}],
  h:["on doesn't talk at all. desirable sends PAgP and waits for an answer.", "on only works with on."],
- alts:["yes", "only if both use LACP"]}
+ alts:["yes", "only if both use LACP"]},
+{id:"cp2-15",a:"desirable",topic:"EtherChannel",ok:["desirable", "mode desirable", "pagp desirable", "channel-group 1 mode desirable", "desirable mode"],
+ does:"PAgP desirable mode starts the negotiation, so it forms a channel with a switch set to auto or desirable.",
+ why:"Full answer on SW1: interface range GigabitEthernet0/1 - 2, channel-group 1 mode desirable, switchport mode trunk. SW2 is PAgP auto, which only answers, so auto + auto would never form. active is LACP and can't talk to a PAgP side. The ports also have to be trunks to match SW2.",
+ q:[{t:"PT activity: SW1 Gi0/1 and Gi0/2 connect to SW2 Gi0/1 and Gi0/2. EtherChannel is correctly configured on SW2. Examine SW1's configuration. Which set of configuration commands issued on SW1 will successfully complete the EtherChannel link between SW1 and SW2? Give the channel-group mode.",pt:"SW1(config-if-range)# channel-group 1 mode"},
+    {t:"SW2's EtherChannel ports use PAgP auto. Which mode on SW1 brings the channel up?",pt:"SW1(config-if-range)# channel-group 1 mode"}],
+ h:["SW2 only answers. SW1 has to start the PAgP conversation.", "It's PAgP's \"I want to\" mode."],
+ alts:["auto","active"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
