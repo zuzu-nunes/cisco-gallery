@@ -1101,7 +1101,14 @@ const CP2_CARDS=[
  q:[{t:"Refer to the exhibit. An EtherChannel was configured between switches S1 and S2, but the interfaces do not form an EtherChannel. What is the problem? (S1: interface range Fa0/0-1, channel-group 1 mode active, interface port-channel 1, switchport mode trunk, switchport trunk allowed vlan 1-5,10. S2: the same, but switchport trunk allowed vlan 1,5,10.) Choices: The switch ports were not configured with speed and duplex mode. The interface port-channel number has to be different on each switch. The switch ports have to be configured as access ports with each port having a VLAN assigned. The EtherChannel was not configured with the same allowed range of VLANs on each interface."},
     {t:"Both switches use channel-group 1 mode active and trunk mode, but S1 allows VLANs 1-5,10 and S2 allows 1,5,10. Which setting is mismatched?"}],
  h:["Compare the last line of each config side by side.", "Two words: what the trunk lets through, and VLANs."],
- alts:['speed and duplex', 'port-channel number']}
+ alts:['speed and duplex', 'port-channel number']},
+{id:"cp2-48",a:"on",topic:"EtherChannel",pt:"SW1(config-if-range)# channel-group 1 mode",ok:["on", "on + on", "on/on", "on and on", "both on", "mode on", "on on", "sw1 on sw2 on"],
+ does:"on + on forces an EtherChannel with no negotiation: neither side sends PAgP or LACP traffic.",
+ why:"passive + active forms through LACP negotiation, and desirable + desirable through PAgP negotiation. auto + auto never forms, since both only listen; PortFast or trunking doesn't change that.",
+ q:[{t:"Which mode configuration setting would allow formation of an EtherChannel link between switches SW1 and SW2 without sending negotiation traffic? Choices: SW1 passive / SW2 active; SW1 auto / SW2 auto with PortFast; SW1 auto / SW2 auto with trunking; SW1 on / SW2 on; SW1 desirable / SW2 desirable. (Give the mode used on both.)",pt:"SW1(config-if-range)# channel-group 1 mode"},
+    {t:"You want a static EtherChannel with no PAgP or LACP traffic at all. What mode goes on both switches?",pt:"SW1(config-if-range)# channel-group 1 mode"}],
+ h:["No negotiation means neither PAgP nor LACP modes.", "Two letters. It just forces the channel."],
+ alts:['desirable', 'active']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
