@@ -968,7 +968,14 @@ const CP2_CARDS=[
  q:[{t:"Which two network design features require Spanning Tree Protocol (STP) to ensure correct network operation? (Choose two.) Choices: removing single points of failure with multiple Layer 2 switches, implementing VLANs to contain broadcasts, redundant links between Layer 2 switches, static default routes, link-state dynamic routing that provides redundant routes. (Second answer: ____ between Layer 2 switches.)"},
     {t:"You run a second cable between two switches as a backup. What are those called, and why does it make STP necessary?"}],
  h:["Extra cables between the same switches, kept for backup.", "Two words: a word for \"spare, just in case\", then links."],
- alts:["VLANs", "static routes"]}
+ alts:["VLANs", "static routes"]},
+{id:"cp2-29",a:"28672",topic:"Root bridge",ok:["28672", "28,672", "28 672"],
+ does:"28672 (4096 x 7) is lower than the default 32768 and a valid multiple of 4096, so that switch becomes root.",
+ why:"Lowest priority wins, and it must be a multiple of 4096. 32768 is the default, so every switch would still tie. First pick on the exam was 32768. 34816 and 61440 are higher, so they'd lose. 1 isn't a multiple of 4096, so the switch rejects it.",
+ q:[{t:"A small company network has six interconnected Layer 2 switches. Currently all switches are using the default bridge priority value. Which value can be used to configure the bridge priority of one of the switches to ensure that it becomes the root bridge in this design? Choices: 34816, 28672, 1, 32768, 61440."},
+    {t:"Every switch is at the default priority. Which of these makes one switch root: 32768, 28672, or 34816?"}],
+ h:["32768 is the default, so it just ties. You need lower, and a multiple of 4096.", "4096 x 7."],
+ alts:['32768', '34816']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
