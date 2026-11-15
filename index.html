@@ -1038,7 +1038,14 @@ const CP2_CARDS=[
  q:[{t:"What is a characteristic of spanning tree? Choices: It is enabled by default on Cisco switches. It is used to discover information about an adjacent Cisco device. It has a TTL mechanism that works at Layer 2. It prevents propagation of Layer 2 broadcast frames."},
     {t:"You take a brand-new Cisco switch out of the box and connect two cables to another switch without configuring anything. Is STP already running? Describe its default state in three words."}],
  h:["Layer 2 has no TTL, CDP does discovery, and STP doesn't stop broadcasts. What's left?", "Three words: what state it ships in."],
- alts:['has a TTL at Layer 2', 'discovers adjacent Cisco devices']}
+ alts:['has a TTL at Layer 2', 'discovers adjacent Cisco devices']},
+{id:"cp2-39",a:"fails",topic:"EtherChannel",ok:["fails", "it fails", "fail", "fails to establish", "the etherchannel fails to establish", "it fails to establish", "doesn't form", "does not form", "won't form", "it won't form", "no channel"],
+ does:"on + desirable fails: on sends no PAgP messages, so desirable never gets an answer.",
+ why:"SW1 is channel-group 1 mode on, SW2 is channel-group 1 mode desirable. on only works with on. \"Established without negotiation\" is on + on. SW1 (on) never initiates anything, and SW2 initiates but never gets a reply.",
+ q:[{t:"Refer to the exhibit. A network administrator is configuring an EtherChannel link between two switches, SW1 and SW2. Which statement describes the effect after the commands are issued on SW1 and SW2? (SW1 Gi0/1-2: switchport mode trunk, channel-group 1 mode on. SW2 Gi0/1-2: switchport mode trunk, channel-group 1 mode desirable.) Choices: The EtherChannel fails to establish. The EtherChannel is established without negotiation. The EtherChannel is established after SW1 initiates the link request. The EtherChannel is established after SW2 initiates the link request."},
+    {t:"SW1 is set to channel-group 1 mode on and SW2 to channel-group 1 mode desirable. What happens to the EtherChannel? One word."}],
+ h:["on doesn't talk at all. desirable is waiting for a PAgP reply.", "on only works with on."],
+ alts:['established without negotiation', 'established after SW2 initiates']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
