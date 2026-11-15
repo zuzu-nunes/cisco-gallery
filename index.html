@@ -1059,7 +1059,21 @@ const CP2_CARDS=[
  q:[{t:"Which technology is an open protocol standard that allows switches to automatically bundle physical ports into a single logical link? Choices: Multilink PPP, PAgP, DTP, LACP."},
     {t:"You need an EtherChannel between a Cisco switch and another vendor's switch. Which negotiation protocol do you use?"}],
  h:["Both PAgP and LACP bundle ports. Only one isn't Cisco-only.", "It's the IEEE 802.3ad one."],
- alts:['PAgP', 'DTP']}
+ alts:['PAgP', 'DTP']},
+{id:"cp2-42",a:"source MAC to destination MAC",topic:"EtherChannel",ok:["source mac to destination mac", "src-dst-mac", "src dst mac", "mac to mac", "source mac destination mac", "source and destination mac", "src-dst mac"],
+ does:"Source MAC to destination MAC (src-dst-mac) is an EtherChannel load-balancing method: the MAC pair decides which member link a frame uses.",
+ why:"EtherChannel load balancing hashes a same-to-same address pair to pick a member link: src-dst-mac or src-dst-ip. It doesn't mix MACs with IPs or ports with IPs, and port-to-port isn't a method in this course. First picks on the exam were the MAC+IP combination and source port to destination port.",
+ q:[{t:"What are two load-balancing methods in the EtherChannel technology? (Choose two.) Choices: combination of source MAC and IP to destination MAC and IP, combination of source port and IP to destination port and IP, source port to destination port, source MAC to destination MAC, source IP to destination IP. (Name the layer 2 one.)"},
+    {t:"Which EtherChannel load-balancing method uses the layer 2 addresses of both ends to pick a member link?"}],
+ h:["Same kind of address on both ends, no mixing.", "Layer 2 addresses: source ___ to destination ___."],
+ alts:["source port to destination port", "combination of source MAC and IP to destination MAC and IP"]},
+{id:"cp2-43",a:"source IP to destination IP",topic:"EtherChannel",ok:["source ip to destination ip", "src-dst-ip", "src dst ip", "ip to ip", "source ip destination ip", "source and destination ip", "src-dst ip"],
+ does:"Source IP to destination IP (src-dst-ip) is an EtherChannel load-balancing method: the IP pair decides which member link a packet uses.",
+ why:"EtherChannel load balancing hashes a same-to-same address pair to pick a member link: src-dst-mac or src-dst-ip. It doesn't mix MACs with IPs or ports with IPs, and port-to-port isn't a method in this course. First picks on the exam were the MAC+IP combination and source port to destination port.",
+ q:[{t:"What are two load-balancing methods in the EtherChannel technology? (Choose two.) Choices: combination of source MAC and IP to destination MAC and IP, combination of source port and IP to destination port and IP, source port to destination port, source MAC to destination MAC, source IP to destination IP. (Name the layer 3 one.)"},
+    {t:"Which EtherChannel load-balancing method uses the layer 3 addresses of both ends to pick a member link?"}],
+ h:["Same kind of address on both ends, no mixing.", "Layer 3 addresses: source __ to destination __."],
+ alts:["source port to destination port", "combination of source port and IP to destination port and IP"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
