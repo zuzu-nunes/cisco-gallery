@@ -1136,7 +1136,14 @@ const CP2_CARDS=[
  q:[{t:"A network administrator is configuring an EtherChannel link between switches SW1 and SW2 by using the command SW1(config-if-range)# channel-group 1 mode auto. Which command must be used on SW2 to enable this EtherChannel? Choices: mode active, mode passive, mode on, mode desirable.",pt:"SW2(config-if-range)# channel-group 1 mode"},
     {t:"SW1 uses channel-group 1 mode auto. Finish SW2's command so the channel forms.",pt:"SW2(config-if-range)# channel-group 1 mode"}],
  h:["auto is PAgP and only answers. SW2 must start, and it has to speak PAgP.", "PAgP's \"I want to\" mode."],
- alts:['active', 'on']}
+ alts:['active', 'on']},
+{id:"cp2-53",a:"trunked port",topic:"EtherChannel",ok:["trunked port", "trunk port", "trunk", "trunk ports", "trunked ports", "a trunked port", "a trunk port", "trunks", "yes"],
+ does:"A trunked port can be part of an EtherChannel bundle. Members just all need to be trunks with the same native and allowed VLANs.",
+ why:"PAgP is one of the two EtherChannel negotiation protocols, so it definitely works with EtherChannel. The max is 8 active links, not 10. EtherChannel can run at Layer 2 (S flag) or Layer 3 (R flag), not only Layer 2.",
+ q:[{t:"Which statement describes an EtherChannel implementation? Choices: A trunked port can be part of an EtherChannel bundle. PAgP cannot be used in conjunction with EtherChannel. EtherChannel can support up to a maximum of ten separate links. EtherChannel operates only at Layer 2. (Name the kind of port that can be bundled.)"},
+    {t:"Gi0/1 and Gi0/2 are set to switchport mode trunk. Can they still go into channel-group 1? What kind of port are they?"}],
+ h:["Think of your PT lab: what switchport mode were the bundled ports?", "The port mode that carries many VLANs."],
+ alts:['ten links max', 'Layer 2 only']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
