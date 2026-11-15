@@ -1031,7 +1031,14 @@ const CP2_CARDS=[
  q:[{t:"What is the value used to determine which port on a non-root bridge will become a root port in a STP network? Choices: the VTP revision number, the highest MAC address of all the ports in the switch, the lowest MAC address of all the ports in the switch, the path cost."},
     {t:"S3 has a 1 Gbps port and a 100 Mbps port that both lead to the root. What value does STP compare to choose S3's root port?"}],
  h:["Think back to the root port: it has the lowest ____ to reach the root.", "Two words: the road, and how expensive it is."],
- alts:['lowest MAC address', 'VTP revision number']}
+ alts:['lowest MAC address', 'VTP revision number']},
+{id:"cp2-38",a:"enabled by default",topic:"STP versions",ok:["enabled by default", "on by default", "it is enabled by default", "it is enabled by default on cisco switches", "enabled by default on cisco switches", "default", "it's on by default", "its on by default", "yes by default"],
+ does:"Spanning tree is enabled by default on Cisco switches (PVST+), so loops get blocked even with no configuration.",
+ why:"Ethernet has no TTL at layer 2, and that's why STP exists; it blocks ports instead. First pick on the exam was \"It has a TTL mechanism that works at Layer 2\", which is the opposite. Discovering adjacent Cisco devices is CDP. STP doesn't stop broadcasts from spreading, only from looping; VLANs and routers contain broadcasts.",
+ q:[{t:"What is a characteristic of spanning tree? Choices: It is enabled by default on Cisco switches. It is used to discover information about an adjacent Cisco device. It has a TTL mechanism that works at Layer 2. It prevents propagation of Layer 2 broadcast frames."},
+    {t:"You take a brand-new Cisco switch out of the box and connect two cables to another switch without configuring anything. Is STP already running? Describe its default state in three words."}],
+ h:["Layer 2 has no TTL, CDP does discovery, and STP doesn't stop broadcasts. What's left?", "Three words: what state it ships in."],
+ alts:['has a TTL at Layer 2', 'discovers adjacent Cisco devices']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
