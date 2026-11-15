@@ -1080,7 +1080,14 @@ const CP2_CARDS=[
  q:[{t:"Refer to the exhibit. On the basis of the output that is shown, what can be determined about the EtherChannel bundle? (Output: 1  Po1(SU)  PAgP  Fa0/1(P) Fa0/2(P).) Choices: The EtherChannel bundle is operating at both Layer 2 and Layer 3. The EtherChannel bundle is down. Two Gigabit Ethernet ports are used to form the EtherChannel. A Cisco proprietary protocol was used to negotiate the EtherChannel link."},
     {t:"show etherchannel summary lists PAgP in the Protocol column. What kind of protocol negotiated the link? Three words."}],
  h:["S = Layer 2 only, U = in use, Fa = FastEthernet. What does the Protocol column tell you?", "PAgP = P for ____. Whose protocol is it?"],
- alts:['operating at both Layer 2 and Layer 3', 'two Gigabit Ethernet ports']}
+ alts:['operating at both Layer 2 and Layer 3', 'two Gigabit Ethernet ports']},
+{id:"cp2-45",a:"one link",topic:"EtherChannel",ok:["one link", "one logical link", "a single logical link", "single link", "one", "a single link", "as one link", "seen as one link", "one logical"],
+ does:"EtherChannel combines multiple physical links between two switches so they're seen as one logical link.",
+ why:"Member ports must all be the same speed, so no mixing 100 Mb/s and 1 Gb/s. It bundles up to 8 active links, not 4. The course teaches it between switches, not a switch and a router.",
+ q:[{t:"Which statement describes a characteristic of EtherChannel? Fill in: it is made by combining multiple physical links that are seen as ____ between two switches. Choices: It can bundle mixed types of 100 Mb/s and 1Gb/s Ethernet links. It can combine up to a maximum of 4 physical links. It is made by combining multiple physical links that are seen as one link between two switches. It consists of multiple parallel links between a switch and a router."},
+    {t:"Four cables between SW1 and SW2 get bundled with EtherChannel. How does STP see them now?"}],
+ h:["The whole point is that STP stops seeing several links.", "Two words: how many, and link."],
+ alts:['four separate links', 'up to 4 links']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
