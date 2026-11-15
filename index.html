@@ -940,7 +940,14 @@ const CP2_CARDS=[
  q:[{t:"What are two drawbacks to turning spanning tree off and having multiple paths through the Layer 2 switch network? (Choose two.) Choices: Broadcast frames are transmitted indefinitely. The MAC address table becomes unstable. The switch acts like a hub. Port security shuts down all of the ports that have attached devices. Port security becomes unstable. (Second answer: the ____ becomes unstable.)"},
     {t:"With a loop, a switch sees PC A's frames arrive on Fa0/1, then Gi0/1, then Fa0/1 again. Which table keeps changing?"}],
  h:["It's the table a switch uses to know which port each device is on.", "Three words: the address type, address, table."],
- alts:["port security", "routing table"]}
+ alts:["port security", "routing table"]},
+{id:"cp2-25",a:"prevents Layer 2 loops",topic:"Loops",ok:["prevents layer 2 loops", "prevent layer 2 loops", "prevents loops", "prevent loops", "prevents l2 loops", "stops layer 2 loops", "stops loops", "prevents switching loops", "loop prevention", "prevents layer 2 switching loops", "to prevent layer 2 loops"],
+ does:"STP prevents layer 2 loops by blocking redundant switch ports, and unblocks them if an active link fails.",
+ why:"Routing tables and routing loops are layer 3, on routers (OSPF, EIGRP). VLANs and routers make smaller broadcast domains, and switch ports make smaller collision domains. First pick on the exam was \"allows Cisco devices to exchange routing table updates\", which is a routing protocol's job, not STP's.",
+ q:[{t:"What is the purpose of the Spanning Tree Protocol (STP)? Choices: allows Cisco devices to exchange routing table updates, prevents Layer 2 loops, prevents routing loops on a router, creates smaller broadcast domains, creates smaller collision domains."},
+    {t:"You add a second cable between two switches for redundancy. What does STP do about it, in three words?"}],
+ h:["STP runs on switches, not routers. What problem do redundant switch links cause?", "Three words: prevents, the OSI layer, and the problem."],
+ alts:['allows Cisco devices to exchange routing table updates', 'prevents routing loops on a router']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
