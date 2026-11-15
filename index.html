@@ -1094,7 +1094,14 @@ const CP2_CARDS=[
  q:[{t:"A network administrator has configured an EtherChannel between two switches that are connected via four trunk links. If the physical interface for one of the trunk links changes to a down state, what happens to the EtherChannel? Choices: The EtherChannel will transition to a down state. The EtherChannel will remain functional. Spanning Tree Protocol will transition the failed physical interface into forwarding mode. Spanning Tree Protocol will recalculate the remaining trunk links."},
     {t:"Someone unplugs one of the four cables in Po1. Does STP reconverge, or does the EtherChannel just keep working?"}],
  h:["STP only sees one logical link, and it's still up.", "Two words: the EtherChannel will ____ ____."],
- alts:['transition to a down state', 'STP will recalculate the remaining trunk links']}
+ alts:['transition to a down state', 'STP will recalculate the remaining trunk links']},
+{id:"cp2-47",a:"allowed VLANs",topic:"EtherChannel",ok:["allowed vlans", "allowed vlan", "allowed vlan list", "allowed vlan range", "the allowed vlans", "allowed range of vlans", "the allowed range of vlans", "vlan mismatch", "allowed vlan mismatch", "allowed vlans don't match", "allowed vlans dont match", "mismatched allowed vlans"],
+ does:"EtherChannel trunk members must have the same allowed VLAN list on both sides, or the channel won't form.",
+ why:"S1 allows 1-5,10 but S2 allows 1,5,10, so they don't match. Everything else does: active + active works and both sides are trunks. Speed and duplex just need to match, and they do by default. Port-channel numbers don't need to differ, and trunks are fine.",
+ q:[{t:"Refer to the exhibit. An EtherChannel was configured between switches S1 and S2, but the interfaces do not form an EtherChannel. What is the problem? (S1: interface range Fa0/0-1, channel-group 1 mode active, interface port-channel 1, switchport mode trunk, switchport trunk allowed vlan 1-5,10. S2: the same, but switchport trunk allowed vlan 1,5,10.) Choices: The switch ports were not configured with speed and duplex mode. The interface port-channel number has to be different on each switch. The switch ports have to be configured as access ports with each port having a VLAN assigned. The EtherChannel was not configured with the same allowed range of VLANs on each interface."},
+    {t:"Both switches use channel-group 1 mode active and trunk mode, but S1 allows VLANs 1-5,10 and S2 allows 1,5,10. Which setting is mismatched?"}],
+ h:["Compare the last line of each config side by side.", "Two words: what the trunk lets through, and VLANs."],
+ alts:['speed and duplex', 'port-channel number']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
