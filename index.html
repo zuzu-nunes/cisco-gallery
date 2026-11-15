@@ -1143,7 +1143,14 @@ const CP2_CARDS=[
  q:[{t:"Which statement describes an EtherChannel implementation? Choices: A trunked port can be part of an EtherChannel bundle. PAgP cannot be used in conjunction with EtherChannel. EtherChannel can support up to a maximum of ten separate links. EtherChannel operates only at Layer 2. (Name the kind of port that can be bundled.)"},
     {t:"Gi0/1 and Gi0/2 are set to switchport mode trunk. Can they still go into channel-group 1? What kind of port are they?"}],
  h:["Think of your PT lab: what switchport mode were the bundled ports?", "The port mode that carries many VLANs."],
- alts:['ten links max', 'Layer 2 only']}
+ alts:['ten links max', 'Layer 2 only']},
+{id:"cp2-54",a:"root bridge",topic:"Root bridge",ok:["root bridge", "the root bridge", "root switch", "root"],
+ does:"The root bridge is the reference point for all STP path calculations; every path cost is measured to it.",
+ why:"Root, designated and alternate are port roles, the roads toward the root and the spares. The reference everything is measured from is the switch itself: the root bridge (lowest Bridge ID).",
+ q:[{t:"A switch is configured to run STP. What term describes the reference point for all path calculations? Choices: alternate port, root bridge, designated port, root port."},
+    {t:"Every STP path cost is measured to one switch. What is that switch called?"}],
+ h:["It's a switch, not a port.", "The boss: root ____."],
+ alts:['root port', 'designated port']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
