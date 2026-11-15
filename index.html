@@ -954,7 +954,21 @@ const CP2_CARDS=[
  q:[{t:"Which spanning tree standard supports only one root bridge so that traffic from all VLANs flows over the same path? Choices: PVST+, Rapid PVST, 802.1D, MST."},
     {t:"Which original IEEE STP standard runs one single tree for every VLAN, instead of one per VLAN?"}],
  h:["Cross out anything with \"PV\" (per-VLAN) or \"multiple\" in it.", "It's the original IEEE STP number: 802.1 and a letter."],
- alts:['PVST+', 'MST']}
+ alts:['PVST+', 'MST']},
+{id:"cp2-27",a:"single points of failure",topic:"Loops",ok:["single points of failure", "single point of failure", "removing single points of failure", "spof", "spofs", "removing single points of failure with multiple layer 2 switches"],
+ does:"Removing single points of failure with multiple layer 2 switches creates extra paths, so STP is needed to block the loops.",
+ why:"Both right answers add extra paths between layer 2 switches, which creates loops, and STP blocks them. VLANs split broadcast domains but don't create loops. Static default routes and link-state routing are layer 3, on routers, so STP has nothing to do with them.",
+ q:[{t:"Which two network design features require Spanning Tree Protocol (STP) to ensure correct network operation? (Choose two.) Choices: removing single points of failure with multiple Layer 2 switches, implementing VLANs to contain broadcasts, redundant links between Layer 2 switches, static default routes, link-state dynamic routing that provides redundant routes. (First answer: removing ____ with multiple Layer 2 switches.)"},
+    {t:"You add a second distribution switch so one dead switch can't take down the network. What are you removing? Four words."}],
+ h:["It's the thing that, if it dies, takes everything down with it.", "Single ____ of ____."],
+ alts:["broadcast domains", "collision domains"]},
+{id:"cp2-28",a:"redundant links",topic:"Loops",ok:["redundant links", "redundant link", "redundant links between layer 2 switches", "redundancy", "extra links", "backup links", "redundant paths"],
+ does:"Redundant links between layer 2 switches create physical loops, so STP must block some ports to keep the topology loop-free.",
+ why:"Both right answers add extra paths between layer 2 switches, which creates loops, and STP blocks them. VLANs split broadcast domains but don't create loops. Static default routes and link-state routing are layer 3, on routers, so STP has nothing to do with them.",
+ q:[{t:"Which two network design features require Spanning Tree Protocol (STP) to ensure correct network operation? (Choose two.) Choices: removing single points of failure with multiple Layer 2 switches, implementing VLANs to contain broadcasts, redundant links between Layer 2 switches, static default routes, link-state dynamic routing that provides redundant routes. (Second answer: ____ between Layer 2 switches.)"},
+    {t:"You run a second cable between two switches as a backup. What are those called, and why does it make STP necessary?"}],
+ h:["Extra cables between the same switches, kept for backup.", "Two words: a word for \"spare, just in case\", then links."],
+ alts:["VLANs", "static routes"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
