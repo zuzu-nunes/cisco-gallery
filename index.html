@@ -926,7 +926,21 @@ const CP2_CARDS=[
  q:[{t:"Which three components are combined to form a bridge ID? Choices: MAC address, Extended system ID, Cost, Bridge priority, IP address, Port ID. (Name one: the tiebreaker part.)"},
     {t:"Two switches have the same priority on the same VLAN. Which part of the Bridge ID breaks the tie?"}],
  h:["It's the layer 2 hardware address burned into the switch.", "Three letters, then address."],
- alts:["IP address", "cost"]}
+ alts:["IP address", "cost"]},
+{id:"cp2-23",a:"indefinitely",topic:"Loops",ok:["indefinitely", "forever", "endlessly", "nonstop", "infinitely", "continuously", "without end", "over and over"],
+ does:"Without STP, broadcast frames are transmitted indefinitely around a layer 2 loop, because Ethernet frames have no TTL.",
+ why:"With STP off, the extra paths form a loop. Ethernet frames have no TTL, so broadcasts circle forever (a broadcast storm), and the same frame arrives on different ports, so the switch keeps relearning MACs. The switch doesn't turn into a hub, and port security limits MACs per port, which has nothing to do with loops.",
+ q:[{t:"What are two drawbacks to turning spanning tree off and having multiple paths through the Layer 2 switch network? (Choose two.) Choices: Broadcast frames are transmitted indefinitely. The MAC address table becomes unstable. The switch acts like a hub. Port security shuts down all of the ports that have attached devices. Port security becomes unstable. (First answer: broadcast frames are transmitted ____.)"},
+    {t:"Spanning tree is off and there's a loop between three switches. A PC sends one broadcast. For how long does it keep getting forwarded? One word."}],
+ h:["Ethernet frames have no TTL, so nothing ever stops them.", "One word meaning \"with no end\", starting with in-."],
+ alts:["once", "until it times out"]},
+{id:"cp2-24",a:"MAC address table",topic:"Loops",ok:["mac address table", "mac table", "the mac address table", "the mac table", "cam table", "the cam table", "mac address-table"],
+ does:"Without STP, the MAC address table becomes unstable: the same source MAC shows up on different ports, so the switch keeps relearning it.",
+ why:"With STP off, the extra paths form a loop. Ethernet frames have no TTL, so broadcasts circle forever (a broadcast storm), and the same frame arrives on different ports, so the switch keeps relearning MACs. The switch doesn't turn into a hub, and port security limits MACs per port, which has nothing to do with loops.",
+ q:[{t:"What are two drawbacks to turning spanning tree off and having multiple paths through the Layer 2 switch network? (Choose two.) Choices: Broadcast frames are transmitted indefinitely. The MAC address table becomes unstable. The switch acts like a hub. Port security shuts down all of the ports that have attached devices. Port security becomes unstable. (Second answer: the ____ becomes unstable.)"},
+    {t:"With a loop, a switch sees PC A's frames arrive on Fa0/1, then Gi0/1, then Fa0/1 again. Which table keeps changing?"}],
+ h:["It's the table a switch uses to know which port each device is on.", "Three words: the address type, address, table."],
+ alts:["port security", "routing table"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
