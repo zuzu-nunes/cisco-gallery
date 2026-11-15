@@ -884,7 +884,14 @@ const CP2_CARDS=[
  q:[{t:"Refer to the exhibit. An administrator wants to form an EtherChannel between the two switches by using the Port Aggregation Protocol. If switch S1 is configured to be in auto mode, which mode should be configured on S2 to form the EtherChannel? Choices: on, desirable, auto, off."},
     {t:"S1 and S2 use PAgP. S1 only answers negotiation requests. What mode does S2 need so the bundle comes up?"}],
  h:["auto only answers. Someone has to start the PAgP conversation.", "It's PAgP's \"I want to\" mode, starting with D."],
- alts:["auto","on"]}
+ alts:["auto","on"]},
+{id:"cp2-17",a:"EtherChannel",topic:"EtherChannel",ok:["etherchannel", "ether channel", "ether-channel", "link aggregation", "port-channel", "port channel", "port channels", "lacp", "pagp"],
+ does:"EtherChannel bundles several parallel physical links into one logical link (a port-channel), adding their bandwidth together.",
+ why:"Without EtherChannel, STP would block all but one of the parallel links to each access switch. Trunking only lets one link carry many VLANs. PortFast lets access ports skip listening and learning. HSRP is a first-hop redundancy protocol for the default gateway.",
+ q:[{t:"Refer to the exhibit. Which switching technology would allow each access layer switch link to be aggregated to provide more bandwidth between each Layer 2 switch and the Layer 3 switch? Choices: Trunking, PortFast, HSRP, EtherChannel."},
+    {t:"Each access switch has three cables to the core switch, but STP blocks two of them. What technology bundles them into one fat link?"}],
+ h:["The keyword is aggregated: several links acting as one.", "It's the name of Module 6."],
+ alts:["trunking","HSRP"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
