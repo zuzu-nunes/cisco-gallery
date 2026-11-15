@@ -68,7 +68,7 @@ SW1 G0/1 isn't a trunk yet, so it can't carry both VLANs to the router.
 
 ## PT: Complete the EtherChannel on SW1
 
-_(No photo yet.)_
+![SW1 running-config: Gi0/2 has channel-group 1 mode desirable, Gi0/1 does not](img/cp2-pt-etherchannel-sw1-config.png)
 
 ### The task (from the PT Activity window)
 
@@ -96,12 +96,18 @@ SW2 is already done (PAgP, trunk). PC1 is the console into SW1.
    ```
 3. Pick the choice that puts both ports in the same channel group with a mode that forms a channel with SW2, and makes them trunks.
 
-### Answer
+### What SW1's config showed
+
+- Gi0/1: `switchport mode trunk` only (missing the channel-group)
+- Gi0/2: `switchport mode trunk` + `channel-group 1 mode desirable`
+
+### Answer (confirmed correct)
+
+Gi0/1 is the only port missing from the bundle:
 
 ```
-interface range GigabitEthernet0/1 - 2
+interface GigabitEthernet0/1
 channel-group 1 mode desirable
-switchport mode trunk
 ```
 
 ### To break down in review
