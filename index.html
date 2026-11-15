@@ -1024,7 +1024,14 @@ const CP2_CARDS=[
  q:[{t:"What is the outcome of a Layer 2 broadcast storm? Fill in: new traffic is ____ by the switch because it is unable to be processed. Choices: CSMA/CD will cause each host to continue transmitting frames. New traffic is discarded by the switch because it is unable to be processed. Routers will take over the forwarding of frames as switches become congested. ARP broadcast requests are returned to the transmitting host."},
     {t:"A loop has the switch CPU at 100% from endless broadcasts. A user sends a new frame. What happens to it? One word."}],
  h:["The switch is completely overloaded. What happens to anything new it can't handle?", "One word meaning thrown away, starting with D."],
- alts:['returned to the sender', 'forwarded by a router']}
+ alts:['returned to the sender', 'forwarded by a router']},
+{id:"cp2-37",a:"path cost",topic:"Path cost",ok:["path cost", "the path cost", "cost", "root path cost", "lowest path cost", "lowest cost", "the cost"],
+ does:"A non-root switch picks its root port by path cost: the port with the lowest total cost to the root bridge wins.",
+ why:"Two separate elections: the root bridge is picked by lowest Bridge ID (priority, then MAC), and each switch's root port is picked by lowest path cost (1 Gbps = 4, 100 Mbps = 19). MAC addresses decide the root bridge, not the root port. The VTP revision number is about sharing VLAN lists, not STP.",
+ q:[{t:"What is the value used to determine which port on a non-root bridge will become a root port in a STP network? Choices: the VTP revision number, the highest MAC address of all the ports in the switch, the lowest MAC address of all the ports in the switch, the path cost."},
+    {t:"S3 has a 1 Gbps port and a 100 Mbps port that both lead to the root. What value does STP compare to choose S3's root port?"}],
+ h:["Think back to the root port: it has the lowest ____ to reach the root.", "Two words: the road, and how expensive it is."],
+ alts:['lowest MAC address', 'VTP revision number']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
