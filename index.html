@@ -1129,7 +1129,14 @@ const CP2_CARDS=[
  q:[{t:"What are two requirements to be able to configure an EtherChannel between two switches? (Choose two.) Choices: All the interfaces need to work at the same speed. The interfaces that are involved need to be contiguous on the switch. All interfaces need to be assigned to different VLANs. All the interfaces need to be working in the same duplex mode. Different allowed ranges of VLANs must exist on each end. (Name the one about full or half.)"},
     {t:"One member port is full duplex and another is half duplex. Which EtherChannel requirement is broken? Two words."}],
  h:["Every EtherChannel requirement is about things being the same.", "Same ____: full or half."],
- alts:["different allowed VLAN ranges", "contiguous ports"]}
+ alts:["different allowed VLAN ranges", "contiguous ports"]},
+{id:"cp2-52",a:"desirable",topic:"EtherChannel",ok:["desirable", "mode desirable", "channel-group 1 mode desirable", "pagp desirable", "desirable mode"],
+ does:"With SW1 on PAgP auto, SW2 needs channel-group 1 mode desirable, because auto only answers and desirable starts the PAgP negotiation.",
+ why:"auto is PAgP, so the other side must be a PAgP mode that initiates: desirable. active and passive are LACP and can't talk to PAgP. on doesn't negotiate, so it only works with on. Same idea as the earlier question: S1 auto, S2 = desirable.",
+ q:[{t:"A network administrator is configuring an EtherChannel link between switches SW1 and SW2 by using the command SW1(config-if-range)# channel-group 1 mode auto. Which command must be used on SW2 to enable this EtherChannel? Choices: mode active, mode passive, mode on, mode desirable.",pt:"SW2(config-if-range)# channel-group 1 mode"},
+    {t:"SW1 uses channel-group 1 mode auto. Finish SW2's command so the channel forms.",pt:"SW2(config-if-range)# channel-group 1 mode"}],
+ h:["auto is PAgP and only answers. SW2 must start, and it has to speak PAgP.", "PAgP's \"I want to\" mode."],
+ alts:['active', 'on']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
