@@ -975,7 +975,14 @@ const CP2_CARDS=[
  q:[{t:"A small company network has six interconnected Layer 2 switches. Currently all switches are using the default bridge priority value. Which value can be used to configure the bridge priority of one of the switches to ensure that it becomes the root bridge in this design? Choices: 34816, 28672, 1, 32768, 61440."},
     {t:"Every switch is at the default priority. Which of these makes one switch root: 32768, 28672, or 34816?"}],
  h:["32768 is the default, so it just ties. You need lower, and a multiple of 4096.", "4096 x 7."],
- alts:['32768', '34816']}
+ alts:['32768', '34816']},
+{id:"cp2-30",a:"S2",topic:"Root bridge",ok:["s2", "switch 2", "sw2", "switch s2"],
+ does:"S2 becomes root: every switch has priority 32769, so the lowest MAC (000A00031111) wins.",
+ why:"Priorities tie at 32769 (32768 + VLAN 1). All MACs start with 000A0003, so compare the endings: S1 2222, S2 1111, S3 3333, S4 1212. 1111 is lowest. S4 (1212) is the trap, but 11 comes before 12.",
+ q:[{t:"Refer to the exhibit. Which switch will be the root bridge after the election process is complete? (All four switches: priority 32769. MACs: S1 000A00032222, S2 000A00031111, S3 000A00033333, S4 000A00031212.)"},
+    {t:"Four switches, all priority 32769. MACs end in S1 2222, S2 1111, S3 3333, S4 1212. Which is root?"}],
+ h:["Priorities tie, so go to the MAC. Lowest wins.", "Ignore the matching start (000A0003) and compare the last four digits."],
+ alts:['S4', 'S1']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
