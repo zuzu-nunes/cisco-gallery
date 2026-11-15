@@ -982,7 +982,21 @@ const CP2_CARDS=[
  q:[{t:"Refer to the exhibit. Which switch will be the root bridge after the election process is complete? (All four switches: priority 32769. MACs: S1 000A00032222, S2 000A00031111, S3 000A00033333, S4 000A00031212.)"},
     {t:"Four switches, all priority 32769. MACs end in S1 2222, S2 1111, S3 3333, S4 1212. Which is root?"}],
  h:["Priorities tie, so go to the MAC. Lowest wins.", "Ignore the matching start (000A0003) and compare the last four digits."],
- alts:['S4', 'S1']}
+ alts:['S4', 'S1']},
+{id:"cp2-31",a:"learning",topic:"Port states",ok:["learning", "learning state"],
+ does:"In the learning state, a port learns MAC addresses and processes BPDUs, but doesn't forward frames yet.",
+ why:"Only learning and forwarding learn MAC addresses, and both still process BPDUs. Blocking and listening handle BPDUs but don't learn MACs. Disabled does nothing.",
+ q:[{t:"In which two port states does a switch learn MAC addresses and process BPDUs in a PVST network? (Choose two.) Choices: learning, listening, disabled, blocking, forwarding. (Name the one that learns MACs but doesn't forward yet.)"},
+    {t:"Which STP port state fills the MAC address table but still won't forward data frames?"}],
+ h:["It's the state right before forwarding.", "It's named after what it does with MAC addresses."],
+ alts:["listening", "blocking"]},
+{id:"cp2-32",a:"forwarding",topic:"Port states",ok:["forwarding", "forwarding state", "forward"],
+ does:"In the forwarding state, a port forwards frames, learns MAC addresses and processes BPDUs. It's fully working.",
+ why:"Only learning and forwarding learn MAC addresses, and both still process BPDUs. Blocking and listening handle BPDUs but don't learn MACs. Disabled does nothing.",
+ q:[{t:"In which two port states does a switch learn MAC addresses and process BPDUs in a PVST network? (Choose two.) Choices: learning, listening, disabled, blocking, forwarding. (Name the one that also forwards frames.)"},
+    {t:"Which STP port state is fully working: forwarding frames, learning MACs and processing BPDUs?"}],
+ h:["It's the last state, after learning.", "It's named after what it does with frames."],
+ alts:["listening", "blocking"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
