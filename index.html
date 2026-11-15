@@ -1115,7 +1115,21 @@ const CP2_CARDS=[
  q:[{t:"A network administrator configured an EtherChannel link with three interfaces between two switches. What is the result if one of the three interfaces is down? Fill in: the remaining two interfaces continue to ____ traffic. Choices: One interface becomes an active link for data traffic and the other becomes a backup link. The EtherChannel fails. The remaining two interfaces continue to load balance traffic. The remaining two interfaces become separate links between the two switches."},
     {t:"Po1 has three members and one goes down. What do the other two keep doing with traffic? Two words."}],
  h:["All members carry traffic at the same time. That doesn't stop when one drops.", "Two words: spreading traffic evenly."],
- alts:['active and backup', 'separate links']}
+ alts:['active and backup', 'separate links']},
+{id:"cp2-50",a:"same speed",topic:"EtherChannel",ok:["same speed", "speed", "the same speed", "all the interfaces need to work at the same speed", "matching speed", "all same speed"],
+ does:"All EtherChannel member interfaces must work at the same speed.",
+ why:"Member ports must match: same speed and same duplex (plus same VLAN settings). Different VLANs or different allowed VLAN ranges break it, and the ports don't have to be next to each other. First picks on the exam were \"different VLANs\" (wrong) and \"same duplex\" (right). Rule: in EtherChannel requirements, any option with \"different\" is wrong.",
+ q:[{t:"What are two requirements to be able to configure an EtherChannel between two switches? (Choose two.) Choices: All the interfaces need to work at the same speed. The interfaces that are involved need to be contiguous on the switch. All interfaces need to be assigned to different VLANs. All the interfaces need to be working in the same duplex mode. Different allowed ranges of VLANs must exist on each end. (Name the one about how fast the ports run.)"},
+    {t:"Gi0/1 runs at 1000 Mb/s and Gi0/2 at 100 Mb/s. Which EtherChannel requirement is broken? Two words."}],
+ h:["Every EtherChannel requirement is about things being the same.", "Same ____: how fast the link runs."],
+ alts:["different VLANs", "contiguous ports"]},
+{id:"cp2-51",a:"same duplex",topic:"EtherChannel",ok:["same duplex", "duplex", "the same duplex", "same duplex mode", "the same duplex mode", "all the interfaces need to be working in the same duplex mode", "matching duplex"],
+ does:"All EtherChannel member interfaces must use the same duplex mode.",
+ why:"Member ports must match: same speed and same duplex (plus same VLAN settings). Different VLANs or different allowed VLAN ranges break it, and the ports don't have to be next to each other. First picks on the exam were \"different VLANs\" (wrong) and \"same duplex\" (right). Rule: in EtherChannel requirements, any option with \"different\" is wrong.",
+ q:[{t:"What are two requirements to be able to configure an EtherChannel between two switches? (Choose two.) Choices: All the interfaces need to work at the same speed. The interfaces that are involved need to be contiguous on the switch. All interfaces need to be assigned to different VLANs. All the interfaces need to be working in the same duplex mode. Different allowed ranges of VLANs must exist on each end. (Name the one about full or half.)"},
+    {t:"One member port is full duplex and another is half duplex. Which EtherChannel requirement is broken? Two words."}],
+ h:["Every EtherChannel requirement is about things being the same.", "Same ____: full or half."],
+ alts:["different allowed VLAN ranges", "contiguous ports"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
