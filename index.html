@@ -1045,7 +1045,14 @@ const CP2_CARDS=[
  q:[{t:"Refer to the exhibit. A network administrator is configuring an EtherChannel link between two switches, SW1 and SW2. Which statement describes the effect after the commands are issued on SW1 and SW2? (SW1 Gi0/1-2: switchport mode trunk, channel-group 1 mode on. SW2 Gi0/1-2: switchport mode trunk, channel-group 1 mode desirable.) Choices: The EtherChannel fails to establish. The EtherChannel is established without negotiation. The EtherChannel is established after SW1 initiates the link request. The EtherChannel is established after SW2 initiates the link request."},
     {t:"SW1 is set to channel-group 1 mode on and SW2 to channel-group 1 mode desirable. What happens to the EtherChannel? One word."}],
  h:["on doesn't talk at all. desirable is waiting for a PAgP reply.", "on only works with on."],
- alts:['established without negotiation', 'established after SW2 initiates']}
+ alts:['established without negotiation', 'established after SW2 initiates']},
+{id:"cp2-40",a:"not functional",topic:"EtherChannel",ok:["not functional", "the etherchannel is not functional", "it is not functional", "nonfunctional", "non-functional", "down", "it's down", "its down", "the etherchannel is down", "not working", "it is down"],
+ does:"Po1(SD) means the port-channel is Layer 2 and Down, and the (I) ports are stand-alone, so the EtherChannel is not functional.",
+ why:"Flags: S = Layer 2, D = down, I = stand-alone. A working channel shows Po1(SU) with (P) on each port. Suspended is lowercase s, which isn't shown. The output doesn't show PAgP is misconfigured; the cause could be the other switch, speed, or VLANs. \"Ports do not join\" is tempting since they're stand-alone, but Cisco's key is the bigger conclusion: the channel is not functional.",
+ q:[{t:"Refer to the exhibit. A network administrator issued the show etherchannel summary command on the switch S1. What conclusion can be drawn? (Output: 1  Po1(SD)  PAgP  Fa0/1(I) Fa0/2(I) Fa0/3(I).) Choices: FastEthernet ports Fa0/1, Fa0/2, and Fa0/3 do not join the EtherChannel. The EtherChannel is suspended. The EtherChannel is not functional. The port aggregation protocol PAgP is misconfigured."},
+    {t:"show etherchannel summary shows Po1(SD) with every port flagged (I). What state is the EtherChannel in? Two words."}],
+ h:["Decode the flags: S = Layer 2, D = ?, I = stand-alone.", "D means down. Two words for \"doesn't work\"."],
+ alts:['suspended', 'PAgP is misconfigured']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
