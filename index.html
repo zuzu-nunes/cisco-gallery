@@ -1087,7 +1087,14 @@ const CP2_CARDS=[
  q:[{t:"Which statement describes a characteristic of EtherChannel? Fill in: it is made by combining multiple physical links that are seen as ____ between two switches. Choices: It can bundle mixed types of 100 Mb/s and 1Gb/s Ethernet links. It can combine up to a maximum of 4 physical links. It is made by combining multiple physical links that are seen as one link between two switches. It consists of multiple parallel links between a switch and a router."},
     {t:"Four cables between SW1 and SW2 get bundled with EtherChannel. How does STP see them now?"}],
  h:["The whole point is that STP stops seeing several links.", "Two words: how many, and link."],
- alts:['four separate links', 'up to 4 links']}
+ alts:['four separate links', 'up to 4 links']},
+{id:"cp2-46",a:"remain functional",topic:"EtherChannel",ok:["remain functional", "remains functional", "it will remain functional", "the etherchannel will remain functional", "stays up", "it stays up", "keeps working", "it keeps working", "still works", "stays functional", "remains up"],
+ does:"If one member link of an EtherChannel goes down, the EtherChannel remains functional on the remaining links, without STP reconverging.",
+ why:"STP sees the whole bundle as one logical link. Losing 1 of 4 members leaves the bundle up on 3, so STP has nothing to recalculate. First pick on the exam was \"STP will recalculate the remaining trunk links.\" A dead interface can't be put into forwarding, and the channel doesn't go down while members are left.",
+ q:[{t:"A network administrator has configured an EtherChannel between two switches that are connected via four trunk links. If the physical interface for one of the trunk links changes to a down state, what happens to the EtherChannel? Choices: The EtherChannel will transition to a down state. The EtherChannel will remain functional. Spanning Tree Protocol will transition the failed physical interface into forwarding mode. Spanning Tree Protocol will recalculate the remaining trunk links."},
+    {t:"Someone unplugs one of the four cables in Po1. Does STP reconverge, or does the EtherChannel just keep working?"}],
+ h:["STP only sees one logical link, and it's still up.", "Two words: the EtherChannel will ____ ____."],
+ alts:['transition to a down state', 'STP will recalculate the remaining trunk links']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
