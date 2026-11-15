@@ -947,7 +947,14 @@ const CP2_CARDS=[
  q:[{t:"What is the purpose of the Spanning Tree Protocol (STP)? Choices: allows Cisco devices to exchange routing table updates, prevents Layer 2 loops, prevents routing loops on a router, creates smaller broadcast domains, creates smaller collision domains."},
     {t:"You add a second cable between two switches for redundancy. What does STP do about it, in three words?"}],
  h:["STP runs on switches, not routers. What problem do redundant switch links cause?", "Three words: prevents, the OSI layer, and the problem."],
- alts:['allows Cisco devices to exchange routing table updates', 'prevents routing loops on a router']}
+ alts:['allows Cisco devices to exchange routing table updates', 'prevents routing loops on a router']},
+{id:"cp2-26",a:"802.1D",topic:"STP versions",ok:["802.1d", "8021d", "802.1 d", "ieee 802.1d", "802.1d stp", "common spanning tree", "cst"],
+ does:"IEEE 802.1D is Common Spanning Tree: one tree and one root bridge for all VLANs, so every VLAN uses the same path.",
+ why:"PVST+ and Rapid PVST+ are Per-VLAN: each VLAN gets its own tree and can have its own root bridge. MST groups VLANs into several trees, so it can have more than one root too. Only 802.1D has a single tree for everything.",
+ q:[{t:"Which spanning tree standard supports only one root bridge so that traffic from all VLANs flows over the same path? Choices: PVST+, Rapid PVST, 802.1D, MST."},
+    {t:"Which original IEEE STP standard runs one single tree for every VLAN, instead of one per VLAN?"}],
+ h:["Cross out anything with \"PV\" (per-VLAN) or \"multiple\" in it.", "It's the original IEEE STP number: 802.1 and a letter."],
+ alts:['PVST+', 'MST']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
