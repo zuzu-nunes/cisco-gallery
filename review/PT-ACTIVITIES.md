@@ -61,3 +61,51 @@ SW1 G0/1 isn't a trunk yet, so it can't carry both VLANs to the router.
 - Why router-on-a-stick needs a trunk, and what 802.1Q tagging does
 - Access vs trunk ports
 - How to spot the problem from `show running-config` or `show interfaces trunk`
+
+---
+
+# Checkpoint 2: Redundant Networks (STP and EtherChannel)
+
+## PT: Complete the EtherChannel on SW1
+
+_(No photo yet.)_
+
+### The task (from the PT Activity window)
+
+> Interface GigabitEthernet0/1 on SW1 is connected to interface GigabitEthernet0/1 on SW2, and Interface GigabitEthernet0/2 on SW1 is connected to interface GigabitEthernet0/2 on SW2. EtherChannel is correctly configured on SW2 interfaces GigabitEthernet0/1 and GigabitEthernet0/2. Open the Terminal application on PC1 to access switch SW1 and examine the configuration of SW1.
+>
+> Which set of configuration commands issued on SW1 will successfully complete the EtherChannel link between SW1 and SW2?
+
+### Topology
+
+| SW1 | Connects to | SW2 |
+|---|---|---|
+| GigabitEthernet0/1 | cable | GigabitEthernet0/1 |
+| GigabitEthernet0/2 | cable | GigabitEthernet0/2 |
+
+SW2 is already done (PAgP, trunk). PC1 is the console into SW1.
+
+### Steps
+
+1. Click **PC1**, open **Desktop > Terminal**, click **OK**, and press Enter.
+2. Type:
+   ```
+   enable
+   show running-config          (look at GigabitEthernet0/1 and GigabitEthernet0/2)
+   show etherchannel summary
+   ```
+3. Pick the choice that puts both ports in the same channel group with a mode that forms a channel with SW2, and makes them trunks.
+
+### Answer
+
+```
+interface range GigabitEthernet0/1 - 2
+channel-group 1 mode desirable
+switchport mode trunk
+```
+
+### To break down in review
+
+- PAgP modes: desirable starts, auto only answers, so auto + auto never forms
+- Why active (LACP) can't pair with a PAgP side
+- Member ports must match the other side's trunk/access mode
