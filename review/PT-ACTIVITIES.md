@@ -110,6 +110,12 @@ interface GigabitEthernet0/1
 channel-group 1 mode desirable
 ```
 
+### Verified in the lab
+
+![show etherchannel summary: Po1(SU) PAgP Gig0/2(P) Gig0/1(P)](img/cp2-pt-etherchannel-verified.png)
+
+`Po1(SU)  PAgP  Gig0/2(P) Gig0/1(P)`: both ports bundled. The brief "Gig0/1 suspended: PAGP currently not enabled on the remote port" message is normal while it negotiates. Typos hit on the way: `GigabitEthedernet`, `dsirable` (use Tab completion).
+
 ### To break down in review
 
 - PAgP modes: desirable starts, auto only answers, so auto + auto never forms
