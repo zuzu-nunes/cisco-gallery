@@ -1003,7 +1003,21 @@ const CP2_CARDS=[
  q:[{t:"Which port role is assigned to the switch port that has the lowest cost to reach the root bridge? Choices: disabled port, designated port, non-designated port, root port."},
     {t:"S2 has two paths to the root bridge: one costs 4, the other costs 19. What role does the cost-4 port get?"}],
  h:["Think \"road to the boss\": the cheapest way to reach the root bridge.", "The role is named after the switch it leads to."],
- alts:['non-designated port', 'designated port']}
+ alts:['non-designated port', 'designated port']},
+{id:"cp2-34",a:"root",topic:"Port roles",ok:["root", "root port", "the root port", "rp"],
+ does:"A root port forwards: it's the switch's best path to the root bridge.",
+ why:"Only root and designated ports forward traffic. Alternate ports are spares that stay discarding until a link fails. Blocked ports don't forward by definition, and disabled ports are shut off.",
+ q:[{t:"When the show spanning-tree vlan 33 command is issued on a switch, three ports are shown in the forwarding state. In which two port roles could these interfaces function while in the forwarding state? (Choose two.) Choices: blocked, root, disabled, alternate, designated. (Name the one that leads toward the root bridge.)"},
+    {t:"Which forwarding port role is a switch's best path to the root bridge?"}],
+ h:["It's the road to the boss.", "Named after the bridge it leads to."],
+ alts:["alternate", "blocked"]},
+{id:"cp2-35",a:"designated",topic:"Port roles",ok:["designated", "designated port", "the designated port", "dp"],
+ does:"A designated port forwards for its link. Every link has one, and every port on the root bridge is one.",
+ why:"Only root and designated ports forward traffic. Alternate ports are spares that stay discarding until a link fails. Blocked ports don't forward by definition, and disabled ports are shut off.",
+ q:[{t:"When the show spanning-tree vlan 33 command is issued on a switch, three ports are shown in the forwarding state. In which two port roles could these interfaces function while in the forwarding state? (Choose two.) Choices: blocked, root, disabled, alternate, designated. (Name the one that forwards for each link.)"},
+    {t:"Which forwarding port role does every port on the root bridge get?"}],
+ h:["Every link (segment) has exactly one of these.", "It starts with D, and it's not disabled."],
+ alts:["alternate", "disabled"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
