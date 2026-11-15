@@ -1022,7 +1022,7 @@ const CP2_CARDS=[
  does:"In a broadcast storm, the switch is so overloaded that new traffic is discarded because it can't be processed.",
  why:"Broadcasts multiply around the loop until links and switch CPUs are overloaded, so new frames get dropped. CSMA/CD is a hub/half-duplex collision method that makes hosts back off. Routers don't take over forwarding for switches. ARP broadcasts aren't returned to the sender; they're copied out every port endlessly.",
  q:[{t:"What is the outcome of a Layer 2 broadcast storm? Fill in: new traffic is ____ by the switch because it is unable to be processed. Choices: CSMA/CD will cause each host to continue transmitting frames. New traffic is discarded by the switch because it is unable to be processed. Routers will take over the forwarding of frames as switches become congested. ARP broadcast requests are returned to the transmitting host."},
-    {t:"A loop has the switch CPU at 100%% from endless broadcasts. A user sends a new frame. What happens to it? One word."}],
+    {t:"A loop has the switch CPU at 100% from endless broadcasts. A user sends a new frame. What happens to it? One word."}],
  h:["The switch is completely overloaded. What happens to anything new it can't handle?", "One word meaning thrown away, starting with D."],
  alts:['returned to the sender', 'forwarded by a router']}
 ];
