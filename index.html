@@ -905,7 +905,28 @@ const CP2_CARDS=[
  q:[{t:"If no bridge priority is configured in PVST, which criteria is considered when electing the root bridge? Choices: highest MAC address, lowest MAC address, lowest IP address, highest IP address."},
     {t:"Nobody touched the spanning-tree priority on any switch. What decides which one becomes root?"}],
  h:["Every switch has the same default priority, so STP moves to the tiebreaker part of the Bridge ID.", "STP is layer 2, and in STP lowest always wins."],
- alts:["highest MAC address","lowest IP address"]}
+ alts:["highest MAC address","lowest IP address"]},
+{id:"cp2-20",a:"bridge priority",topic:"Root bridge",ok:["bridge priority", "priority", "the bridge priority", "switch priority"],
+ does:"Bridge priority is the first part of the Bridge ID: default 32768, changeable in steps of 4096.",
+ why:"The Bridge ID is bridge priority + extended system ID + MAC address. Cost measures the path to the root, not the switch. IP address is layer 3 and STP never uses it. Port ID identifies a port and only breaks ties between ports.",
+ q:[{t:"Which three components are combined to form a bridge ID? Choices: MAC address, Extended system ID, Cost, Bridge priority, IP address, Port ID. (Name one: the default-32768 part.)"},
+    {t:"Which part of the Bridge ID do you change with spanning-tree vlan 1 priority 4096?"}],
+ h:["It's the part with a default of 32768.", "Two words: bridge ____."],
+ alts:["cost", "port ID"]},
+{id:"cp2-21",a:"extended system ID",topic:"Root bridge",ok:["extended system id", "extended system-id", "sys-id-ext", "system id extension", "extended system identifier", "sys id ext", "the extended system id"],
+ does:"The extended system ID is the VLAN number, added to the bridge priority. That's why VLAN 1 shows priority 32769.",
+ why:"The Bridge ID is bridge priority + extended system ID + MAC address. Cost measures the path to the root, not the switch. IP address is layer 3 and STP never uses it. Port ID identifies a port and only breaks ties between ports.",
+ q:[{t:"Which three components are combined to form a bridge ID? Choices: MAC address, Extended system ID, Cost, Bridge priority, IP address, Port ID. (Name one: the VLAN part.)"},
+    {t:"show spanning-tree on VLAN 10 shows a priority of 32778 instead of 32768. Which Bridge ID part added the 10?"}],
+ h:["It's the VLAN number, tucked into the Bridge ID.", "Three words: extended, then something about the system and an ID."],
+ alts:["IP address", "port ID"]},
+{id:"cp2-22",a:"MAC address",topic:"Root bridge",ok:["mac address", "mac", "the mac address", "base mac address", "bridge mac address", "mac addr"],
+ does:"The MAC address is the last part of the Bridge ID and breaks the tie when priorities match. Lowest wins.",
+ why:"The Bridge ID is bridge priority + extended system ID + MAC address. Cost measures the path to the root, not the switch. IP address is layer 3 and STP never uses it. Port ID identifies a port and only breaks ties between ports.",
+ q:[{t:"Which three components are combined to form a bridge ID? Choices: MAC address, Extended system ID, Cost, Bridge priority, IP address, Port ID. (Name one: the tiebreaker part.)"},
+    {t:"Two switches have the same priority on the same VLAN. Which part of the Bridge ID breaks the tie?"}],
+ h:["It's the layer 2 hardware address burned into the switch.", "Three letters, then address."],
+ alts:["IP address", "cost"]}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
