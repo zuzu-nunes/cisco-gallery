@@ -1052,7 +1052,14 @@ const CP2_CARDS=[
  q:[{t:"Refer to the exhibit. A network administrator issued the show etherchannel summary command on the switch S1. What conclusion can be drawn? (Output: 1  Po1(SD)  PAgP  Fa0/1(I) Fa0/2(I) Fa0/3(I).) Choices: FastEthernet ports Fa0/1, Fa0/2, and Fa0/3 do not join the EtherChannel. The EtherChannel is suspended. The EtherChannel is not functional. The port aggregation protocol PAgP is misconfigured."},
     {t:"show etherchannel summary shows Po1(SD) with every port flagged (I). What state is the EtherChannel in? Two words."}],
  h:["Decode the flags: S = Layer 2, D = ?, I = stand-alone.", "D means down. Two words for \"doesn't work\"."],
- alts:['suspended', 'PAgP is misconfigured']}
+ alts:['suspended', 'PAgP is misconfigured']},
+{id:"cp2-41",a:"LACP",topic:"EtherChannel",ok:["lacp", "link aggregation control protocol", "802.3ad", "ieee 802.3ad"],
+ does:"LACP (Link Aggregation Control Protocol, IEEE 802.3ad) is the open-standard protocol that negotiates EtherChannel bundles.",
+ why:"PAgP does the same job but is Cisco proprietary. First pick on the exam was PAgP. DTP negotiates trunking, not bundling, and is also Cisco-only. Multilink PPP bundles WAN serial links on routers. Trick: PAgP = Proprietary, LACP = Let anyone use it.",
+ q:[{t:"Which technology is an open protocol standard that allows switches to automatically bundle physical ports into a single logical link? Choices: Multilink PPP, PAgP, DTP, LACP."},
+    {t:"You need an EtherChannel between a Cisco switch and another vendor's switch. Which negotiation protocol do you use?"}],
+ h:["Both PAgP and LACP bundle ports. Only one isn't Cisco-only.", "It's the IEEE 802.3ad one."],
+ alts:['PAgP', 'DTP']}
 ];
 
 /* The class worksheets, in order. Each question belongs to the card with the same number. */
