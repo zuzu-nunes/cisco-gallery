@@ -1367,6 +1367,20 @@ const M79_CARDS=[
     {t:"A /26 DHCP pool, with 18 addresses kept for static devices. How many can still be handed out?"}],
  h:["Start with how many addresses a /26 has in total: 2 to the power of 6.","64 total, minus 2 for network and broadcast. Then take away the reserved ones."],
  alts:["46","62"]},
+{id:"m7-13",a:"116",topic:"Pool math",ok:["116"],
+ does:"The answer for a /25 pool with 10 reserved: 126 usable hosts minus 10.",
+ why:"A /25 has 2 to the power of 7 = 128 addresses. Minus 2 for network and broadcast leaves 126 usable. Minus the 10 reserved leaves 116. The wrong choices sit right next to it, so do each step.",
+ q:[{t:"Pool 172.18.93.0/25 with 10 addresses reserved. How many addresses are left for clients?"},
+    {t:"A /25 DHCP pool keeps 10 addresses for static devices. How many can still be leased?"}],
+ h:["A /25 leaves 7 host bits. Start from 2 to the power of 7.","128 total, minus 2 for network and broadcast. Then take away the reserved ones."],
+ alts:["118","126"]},
+{id:"m7-14",a:"248",topic:"Pool math",ok:["248"],
+ does:"The answer for a /24 pool with 6 reserved: 254 usable hosts minus 6.",
+ why:"A /24 has 256 addresses, 254 usable after removing network and broadcast. 254 minus 6 is 248. The exam's wrong choices are 246, 249 and 252: each one is a step done wrong, like subtracting 2 twice or forgetting it.",
+ q:[{t:"A /24 DHCP pool has 6 addresses reserved. How many are left for clients? (Choices: 246, 248, 249, 252.)"},
+    {t:"192.168.10.0/24 is a DHCP pool, with 6 addresses excluded for servers and printers. How many addresses can be handed out?"}],
+ h:["Start from usable hosts on a /24, not total addresses.","254 usable. Now subtract exactly the reserved count."],
+ alts:["246","252"]},
 {id:"m8-01",a:"ipv6 unicast-routing",topic:"IPv6",ok:["ipv6 unicast-routing","ipv6 unicast routing"],
  does:"Turns on IPv6 routing, which is what makes a Cisco router send Router Advertisements.",
  why:"If clients get no IPv6 prefix even though the router's interface has an IPv6 address and is up, this is missing.",
@@ -1430,6 +1444,13 @@ const M79_CARDS=[
     {t:"What's the IPv6 version of ip helper-address? (Leave off the server address.)",pt:"R1(config-if)#"}],
  h:["It starts with ipv6 dhcp, then the word for passing something along, like in a race.","The last word is where the messages are headed."],
  alts:["ip helper-address","ipv6 address dhcp"]},
+{id:"m8-10",a:"RDNSS",topic:"SLAAC",ok:["rdnss","recursive dns server","recursive dns server option","rdnss option"],
+ does:"The Router Advertisement option that tells SLAAC hosts which DNS server to use, with no DHCPv6 server at all.",
+ why:"With M = 0 and O = 0 (SLAAC only), the host gets its prefix and gateway from the RA. DNS can still come from the RA through the RDNSS option: Recursive DNS Server. If the RA doesn't carry it, the host gets no DNS that way.",
+ q:[{t:"With SLAAC only (M = 0, O = 0), which Router Advertisement option can still give hosts a DNS server address?"},
+    {t:"What's the name of the RA option that carries DNS server addresses to IPv6 hosts?"}],
+ h:["It's an acronym: Recursive DNS Server.","Five letters: R, then DNS, then S."],
+ alts:["RDNS","DHCPv6"]},
 {id:"m9-01",a:"virtual IP",topic:"FHRP",ok:["virtual ip","virtual ip address","virtual address","the virtual ip","vip"],
  does:"The shared gateway address of an FHRP group. Hosts use it as their default gateway.",
  why:"A host can have only one gateway. If that's a real router's address and the router dies, the host is stuck. The virtual address keeps working whichever router is forwarding.",
@@ -1474,7 +1495,7 @@ const M79_LESSONS=[
  {h:"The ports",p:["DHCP runs over UDP, and the server and client each have their own port. The exam asks about them, and the wrong choices are other famous ports: 53 is DNS, 80 is HTTP and 23 is Telnet."],pre:"Server  UDP 67\nClient  UDP 68",term:{a:"67",d:"The UDP port DHCPv4 servers listen on."}},
  {check:{q:"Why does the client broadcast its REQUEST instead of sending it only to the server it picked?",opts:["Several servers may have made offers, and all of them need to hear which one won","Broadcasts are faster than unicast","The server's address changes every time"],a:0,why:"The broadcast tells every server which offer was accepted, so the others can take theirs back."}}
 ]},
-{id:"l79-2",t:"When DHCP fails, and pool math",cards:["m7-05","m7-12"],steps:[
+{id:"l79-2",t:"When DHCP fails, and pool math",cards:["m7-05","m7-12","m7-13","m7-14"],steps:[
  {h:"No server, no address",p:["If a Windows PC asks for an address and nobody answers, it doesn't give up. It makes one up for itself from a special range. That address only lets it talk to other stranded PCs nearby, so the user can't reach anything useful.","On the help desk, seeing that range in ipconfig is the classic sign the PC never reached a DHCP server."],pre:"IPv4 Address . . . : 169.254.37.112   <- DHCP failed",term:{a:"169.254",d:"The start of APIPA addresses, 169.254.0.0/16. Windows gives itself one when DHCP fails."}},
  {h:"How big is a pool?",p:["The exam loves pool math. The prefix tells you how many addresses a network has: 2 to the power of (32 minus the prefix). Subtract 2, because the first address names the network and the last one is broadcast. Then subtract whatever's reserved."],pre:"/24  256 total  254 usable\n/25  128 total  126 usable\n/26   64 total   62 usable\n/27   32 total   30 usable\n/28   16 total   14 usable"},
  {h:"Try one",p:["Pool 192.168.184.0/26, with 18 addresses reserved for access points. A /26 has 64 addresses. Minus 2 is 62 usable. Minus 18 reserved leaves the answer below.","Always start from the usable number, then subtract exactly what's reserved. The wrong choices are only a few numbers away."],term:{a:"44",d:"Addresses left in a /26 pool with 18 reserved."}},
@@ -1499,7 +1520,7 @@ const M79_LESSONS=[
  {h:"Who's the gateway?",p:["Every IPv6 interface has an address starting with FE80 that only works on its own segment. RAs are sent from that address, so with SLAAC, that's what hosts record as their default gateway, not the router's global address."],term:{a:"link-local",d:"The type of router address hosts use as their gateway with SLAAC."}},
  {check:{q:"PCs on R1's LAN get no IPv6 prefix. R1's interface has an IPv6 address and is up. What's the most likely problem?",opts:["IPv6 routing isn't turned on, so R1 sends no RAs","The PCs need ip helper-address","The DHCPv4 pool is full"],a:0,why:"Without ipv6 unicast-routing, the router never announces the prefix."}}
 ]},
-{id:"l79-6",t:"The M and O flags",cards:["m8-04","m8-05","m8-06","m8-07"],steps:[
+{id:"l79-6",t:"The M and O flags",cards:["m8-04","m8-05","m8-06","m8-07","m8-10"],steps:[
  {h:"Two switches in every RA",p:["Each RA carries two flags, M and O, that tell hosts which method to use.","M stands for Managed: a server manages the address. O stands for Other: other info, like DNS, comes from a server."],pre:"M=0 O=0  SLAAC only        address from RA, no server\nM=0 O=1  Stateless DHCPv6  address from RA, DNS from server\nM=1      Stateful DHCPv6   address and DNS from server"},
  {h:"Stateless: the server remembers nobody",p:["With M=0 and O=1, hosts build their own address but ask a DHCPv6 server for extra info. The server never hands out addresses, so it keeps no record of clients. If show ipv6 dhcp pool says 0 active clients, that's normal here."],term:{a:"stateless DHCPv6",d:"M=0, O=1. Address by SLAAC, DNS from DHCPv6."},term2:{a:"ipv6 nd other-config-flag",d:"The interface command that sets O=1."}},
  {h:"Stateful: the server hands out addresses",p:["With M=1, the DHCPv6 server gives out the whole address and keeps track of who has which, like DHCPv4 does. On a Cisco router acting as the client, the interface command is ipv6 address dhcp."],term:{a:"ipv6 nd managed-config-flag",d:"The interface command that sets M=1."}},
@@ -1530,7 +1551,7 @@ const MODULES=[
 {id:"m2",short:"Module 2",name:"Module 2: Switching Concepts",cards:M2_CARDS,ws:M2_WS,lessons:M2_LESSONS,note:"Ports 1-20 worksheet"},
 {id:"cp1",short:"Checkpoint 1",name:"Checkpoint Review: Switching Concepts, VLANs and Inter-VLAN Routing",cards:CP1_CARDS,ws:[],lessons:[],note:"Exam practice questions"},
 {id:"cp2",short:"Checkpoint 2",name:"Checkpoint Review: Redundant Networks (STP and EtherChannel)",cards:CP2_CARDS,ws:[],lessons:[],note:"Exam practice questions"},
-{id:"m79",short:"Modules 7-9",name:"Modules 7-9: DHCP, IPv6 and FHRPs",cards:M79_CARDS,ws:[],lessons:M79_LESSONS,note:"Ports 1-12 DHCPv4 · 13-21 IPv6 · 22-26 FHRPs",exam:"Checkpoint exam: 33 questions, 70% to pass."}
+{id:"m79",short:"Modules 7-9",name:"Modules 7-9: DHCP, IPv6 and FHRPs",cards:M79_CARDS,ws:[],lessons:M79_LESSONS,note:"Ports 1-14 DHCPv4 · 15-24 IPv6 · 25-29 FHRPs",exam:"Checkpoint exam: 33 questions, 70% to pass."}
 ];
 const CARDS=MODULES.flatMap(m=>m.cards.map((c,i)=>{c.n=i+1;c.mod=m;return c}));
 const BYID=Object.fromEntries(CARDS.map(c=>[c.id,c]));
