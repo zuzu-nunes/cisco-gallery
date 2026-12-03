@@ -1614,7 +1614,7 @@ function renderHub(){
   view="hub";app.textContent="";window.scrollTo(0,0);
   const head=el("div");head.style.display="grid";head.style.gap="8px";
   head.append(el("div","eyebrow","CCNA · Switching, Routing, and Wireless Essentials"),el("h1",null,"Cisco Gallery"),
-    el("p","muted","Type the answers from memory to light up the switch. Hints get stronger as you ask, and nothing shows you the answer until you've produced it."));
+    el("p","muted","Pick the right answer to light up the switch, like on the exam. Expert mode makes you type it from memory instead."));
   app.append(head);
 
   const tabs=el("div","tabs");
@@ -1673,16 +1673,17 @@ function renderHub(){
   const w=weak(list);
   const weakBtn=()=>modeBtn("Weak ports",w.length?w.length+" card"+(w.length===1?"":"s")+" you've missed or needed help on.":"Nothing here yet. Cards you miss will land here.",()=>startRound(shuffle(w)),"",!w.length);
   const quickBtn=()=>modeBtn("Quick round","8 cards, weakest and newest first. Good for a 5-minute session.",()=>startRound(quickPick(list)));
+  const expertBtn=()=>modeBtn("Expert","Every card"+(mod?" in this module":" from every module")+", short answer. No choices: you type it from memory, with hints if you need them.",()=>startRound(shuffle(mod&&hasWs(mod)?mod.cards.slice(0,20):list),true),mod&&!hasWs(mod)?"":"wide");
   if(mod&&!hasWs(mod))modes.append(
     mod.lessons.length?modeBtn("Checkpoint run","All "+mod.cards.length+" concepts the checkpoint exam tests, reworded and mixed. "+(mod.exam||""),()=>startRound(shuffle(mod.cards)),"featured"):modeBtn("All questions","Every checkpoint question, shuffled. Good for the night before the exam.",()=>startRound(shuffle(mod.cards)),"featured"),
-    quickBtn(),weakBtn());
+    quickBtn(),weakBtn(),expertBtn());
   else if(mod)modes.append(
     modeBtn("Worksheet run","All 20 concepts from this worksheet, reworded so you learn the idea and not one sentence.",()=>startRound(shuffle(mod.cards.slice(0,20))),lessonsDone?"featured":""),
     quickBtn(),weakBtn(),
-    modeBtn("Check my worksheet","Enter your answers after you've done it on paper. It says which are right and never tells you what the others should be.",renderWorksheet));
+    modeBtn("Check my worksheet","Enter your answers after you've done it on paper. It says which are right and never tells you what the others should be.",renderWorksheet),expertBtn());
   else modes.append(
     modeBtn("Full review","All "+CARDS.length+" cards from every module, mixed together. Good for test prep.",()=>startRound(shuffle(CARDS)),"featured wide"),
-    quickBtn(),weakBtn());
+    quickBtn(),weakBtn(),expertBtn());
   app.append(modes);
   app.append(el("footer",null,"Unofficial study game. Not made by or affiliated with Cisco. Questions are original, except the Check my worksheet page, which uses your class worksheet."));
 }
@@ -1783,12 +1784,71 @@ function finishLesson(){
 
 /* ---------- round ---------- */
 let R=null;
-function startRound(list){R={queue:list.map(c=>({c,retry:false})),total:list.length,done:0,first:0,helped:0,leveled:[],parked:new Set(),missed:new Set()};nextCard()}
+function startRound(list,expert){R={queue:list.map(c=>({c,retry:false})),total:list.length,done:0,first:0,helped:0,leveled:[],parked:new Set(),missed:new Set(),expert:!!expert};nextCard()}
+
+/* ---------- multiple choice (the default) ---------- */
+/* Questions copied from the exam list their real choices after "Choices:". Those become the buttons. Other cards get the answer, its two alts, and one more look-alike. */
+const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function parseChoices(t){
+  const i=t.indexOf("Choices:");if(i<0)return null;
+  let head=t.slice(0,i).trimEnd().replace(/\s*Fill in:.*$/,""),rest=t.slice(i+8).trim(),tail="";
+  if(head.endsWith("(")){head=head.slice(0,-1).trimEnd();rest=rest.replace(/\)\s*$/,"")}
+  const p=rest.indexOf(" (");if(p>=0){tail=rest.slice(p+1);rest=rest.slice(0,p)}
+  rest=rest.trim().replace(/\.$/,"");
+  let parts;
+  if(rest.includes(";"))parts=rest.split(/;\s*/);
+  else if(/\.\s+[A-Z]/.test(rest))parts=rest.split(/(?<=\.)\s+(?=[A-Z])/).map(x=>x.replace(/\.$/,""));
+  else parts=rest.split(/,\s*/);
+  parts=parts.map(x=>x.trim()).filter(Boolean);
+  return {text:(head+(tail?" "+tail:"")).trim(),list:rest,parts};
+}
+function matchIdx(parts,c){
+  const n=parts.map(norm);
+  let hits=n.map((x,i)=>c.ok.includes(x)?i:-1).filter(i=>i>=0);
+  if(hits.length!==1){const re=new RegExp("(^|[^a-z0-9])"+esc(norm(c.a))+"($|[^a-z0-9])");hits=n.map((x,i)=>re.test(x)?i:-1).filter(i=>i>=0)}
+  return hits.length===1?hits[0]:-1;
+}
+function examChoices(c,q){
+  const own=parseChoices(q.t),src=own||c.q.map(x=>parseChoices(x.t)).find(Boolean);
+  if(!src)return null;
+  const k=matchIdx(src.parts,c);if(k<0)return null;
+  /* Choose-two questions are split into one card per answer. The other right answer isn't a wrong choice, so it's left out. */
+  const sib=CARDS.filter(o=>o!==c&&o.q.some(x=>{const pc=parseChoices(x.t);return pc&&pc.list===src.list}));
+  const drop=new Set(sib.map(o=>matchIdx(src.parts,o)).filter(i=>i>=0&&i!==k));
+  const opts=src.parts.filter((x,i)=>!drop.has(i));
+  if(opts.length<3)return null;
+  return {text:own?own.text:q.t,opts,correct:src.parts[k]};
+}
+const isInt=x=>/^\d+$/.test(x);
+function genChoices(c){
+  const seen=new Set([norm(c.a)]),opts=[c.a];
+  const add=x=>{const k=norm(x);if(opts.length<4&&!seen.has(k)&&!c.ok.includes(k)){seen.add(k);opts.push(x)}};
+  c.alts.forEach(add);
+  if(opts.length<4&&isInt(c.a)){
+    const a=+c.a,near=a>=100&&a%50===0?[a*2,a/2,a+100]:[a+1,a-1,a+2,a-2,a+4];
+    CARDS.filter(o=>o.mod===c.mod&&o.topic===c.topic&&isInt(o.a)).forEach(o=>add(o.a));
+    near.filter(x=>x>0).forEach(x=>add(String(x)));
+  }
+  if(opts.length<4){
+    const score=o=>(o.topic===c.topic?2:0)+(isInt(o.a)===isInt(c.a)?3:0)+(Math.abs(o.a.split(" ").length-c.a.split(" ").length)<=1?1:0)+(o.mod===c.mod?1:0)+Math.random();
+    CARDS.filter(o=>o!==c).sort((x,y)=>score(y)-score(x)).forEach(o=>add(o.a));
+  }
+  return {opts,correct:c.a};
+}
+/* Typing instructions don't make sense when you're picking from a list. */
+const mcText=t=>t.replace(/\s*\((?:Leave off|You can leave|You can include|The short version)[^)]*\)/g,"").replace(/\s+(?:One|Two|Three) words?\.\s*$/,"");
+function buildChoices(c,q){
+  const ex=examChoices(c,q);
+  if(ex)return {text:mcText(ex.text),opts:shuffle(ex.opts),correct:ex.correct};
+  const g=genChoices(c);
+  return {text:mcText(q.t),opts:shuffle(g.opts),correct:g.correct};
+}
 function nextCard(){
   if(!R.queue.length)return renderResults();
   const item=R.queue.shift(),c=item.c,s=ensure(c);
   const v=(s.lastV+1)%c.q.length;s.lastV=v;
   R.cur={c,q:c.q[v],retry:item.retry,wrong:0,hints:0,msgs:[],optsLeft:null,solved:false};
+  if(!R.expert){const b=buildChoices(c,c.q[v]);Object.assign(R.cur,{mc:true,text:b.text,optsLeft:b.opts,correct:b.correct,crossed:[]})}
   renderCard();
 }
 function renderCard(){
@@ -1801,6 +1861,20 @@ function renderCard(){
   const track=el("div","track"),bar=el("i");bar.style.width=(R.done/R.total*100)+"%";track.append(bar);app.append(track);
 
   const box=el("section","console");
+  if(C.mc){
+    box.append(el("p","ask",C.text));
+    if(C.q.pt){const line=el("div","term-line");line.append(el("span",null,C.q.pt+" ____"+(C.q.post?" "+C.q.post:"")));box.append(line)}
+    const msgs=el("div");msgs.style.display="grid";msgs.style.gap="10px";msgs.id="msgs";
+    const choices=el("div","choices");choices.id="choices";
+    const row=el("div","row");
+    const hint=el("button","btn");hint.type="button";hint.id="hintBtn";hint.onclick=()=>useHint();
+    const park=el("button","btn ghost","Come back to it");park.type="button";park.onclick=parkCard;
+    row.append(hint,park);
+    box.append(choices,msgs,row);app.append(box);
+    paintHelp();
+    const first=choices.querySelector("button");if(first)first.focus();
+    return;
+  }
   box.append(el("p","ask",C.q.t));
   const form=el("form");form.style.display="grid";form.style.gap="14px";
   const line=el("label","term-line");
@@ -1824,9 +1898,16 @@ function renderCard(){
 function paintHelp(){
   const C=R.cur,box=document.getElementById("msgs"),btn=document.getElementById("hintBtn"),ch=document.getElementById("choices");
   box.textContent="";C.msgs.forEach(m=>{const d=el("div","msg "+m.k);d.textContent=m.t;box.append(d)});
+  ch.textContent="";
+  if(C.mc){
+    const canCross=C.optsLeft.filter(o=>o!==C.correct&&!C.crossed.includes(o)).length>1;
+    btn.textContent=C.hints<2?"Hint "+(C.hints+1)+" of 2":canCross?"Cross out a wrong choice":"No more hints";
+    btn.disabled=C.hints>=2&&!canCross;
+    C.optsLeft.forEach(o=>{const b=el("button","choice plain",o);b.type="button";if(C.crossed.includes(o)){b.disabled=true;b.style.textDecoration="line-through"}else b.onclick=()=>pick(o);ch.append(b)});
+    return;
+  }
   btn.textContent=C.hints<3?"Hint "+(C.hints+1)+" of 4":C.hints===3?"Show 3 choices":"No more hints";
   btn.disabled=C.hints>3;
-  ch.textContent="";
   if(C.optsLeft)C.optsLeft.forEach(o=>{const b=el("button","choice",o);b.type="button";b.onclick=()=>pick(o);ch.append(b)});
 }
 function noteFirstMiss(){
@@ -1836,6 +1917,11 @@ function noteFirstMiss(){
 function useHint(){
   const C=R.cur,c=C.c;
   noteFirstMiss();
+  if(C.mc){
+    if(C.hints<2){C.msgs.push({k:"hint",t:"Hint: "+c.h[C.hints]});C.hints++}
+    else{const w=shuffle(C.optsLeft.filter(o=>o!==C.correct&&!C.crossed.includes(o)));if(w.length>1){C.crossed.push(w[0]);C.hints++}}
+    return paintHelp();
+  }
   if(C.hints<2)C.msgs.push({k:"hint",t:"Hint: "+c.h[C.hints]});
   else if(C.hints===2)C.msgs.push({k:"hint",t:"Shape: "+shape(c.a)});
   else if(C.hints===3)C.optsLeft=shuffle([c.a,...c.alts]);
@@ -1856,8 +1942,15 @@ function submit(raw){
 }
 function pick(o){
   const C=R.cur,c=C.c;
-  if(o===c.a)return solve(norm(o));
+  if(o===(C.mc?C.correct:c.a))return solve(norm(o));
   noteFirstMiss();C.wrong++;
+  if(C.mc){
+    C.crossed.push(o);
+    const other=CARDS.find(x=>x!==c&&(x.a===o||x.ok.includes(norm(o))));
+    C.msgs=C.msgs.filter(m=>m.k!=="bad");
+    C.msgs.push({k:"bad",t:"Not \""+o+"\"."+(other?" "+other.does:" Read the question again and cross off what doesn't fit.")});
+    return paintHelp();
+  }
   C.optsLeft=C.optsLeft.filter(x=>x!==o);
   const other=CARDS.find(x=>x.a===o);
   C.msgs=C.msgs.filter(m=>m.k!=="bad");
@@ -1886,7 +1979,7 @@ function solve(typed){
   app.append(el("span","eyebrow","Card "+R.done+" of "+R.total+" · "+cardLabel(c)));
   const track=el("div","track"),bar=el("i");bar.style.width=(R.done/R.total*100)+"%";track.append(bar);app.append(track);
   const box=el("section","console reveal");
-  box.append(el("p","ask",C.q.t),el("div","answer",c.a));
+  box.append(el("p","ask",C.mc?C.text:C.q.t),el("div","answer",C.mc?C.correct:c.a));
   let chip;
   if(up)chip=el("span","chip up","First try. Now "+RAR[s.m]+".");
   else if(clean&&taughtToday(c))chip=el("span","chip","Right. You learned this today, so it starts counting tomorrow.");
@@ -1909,7 +2002,7 @@ function renderResults(){
   rows.append(el("p",null,R.helped+" solved with help"),el("p",null,left.length+" not finished"+(left.length?" (port"+(left.length===1?" ":"s ")+left.map(id=>BYID[id]).sort((a,b)=>CARDS.indexOf(a)-CARDS.indexOf(b)).map(c=>(curMod()?"":c.mod.short+" ")+c.n).join(", ")+")":"")),el("p",null,R.leveled.length+" card"+(R.leveled.length===1?"":"s")+" leveled up"));
   app.append(rows);
   const acts=el("div","row");
-  if(redo.length){const b=el("button","btn primary","Go again on the "+redo.length+" you missed");b.type="button";b.onclick=()=>startRound(shuffle(redo));acts.append(b)}
+  if(redo.length){const b=el("button","btn primary","Go again on the "+redo.length+" you missed");b.type="button";b.onclick=()=>startRound(shuffle(redo),R.expert);acts.append(b)}
   const ws=el("button","btn","Check my worksheet");ws.type="button";ws.onclick=renderWorksheet;
   const hub=el("button","btn","Back to the switch");hub.type="button";hub.onclick=renderHub;
   if(curMod()&&hasWs(curMod()))acts.append(ws);
