@@ -769,7 +769,14 @@ const CP1_CARDS=[
  q:[{t:"What type of VLAN is designed to reserve bandwidth to ensure IP phone quality?"},
     {t:"Calls on the office IP phones keep breaking up when the network is busy. Which type of VLAN fixes that by giving phone traffic priority? One word."}],
  h:["Think about what an IP phone carries.","It's what you talk with, as in the ____ of a singer."],
- alts:["management","trunk"]}
+ alts:["management","trunk"]},
+{id:"cp1-43",a:"3",topic:"Subnetting",ok:["3","three","3 octets","three octets","the first 3","the first three","first 3 octets","first three octets"],
+ does:"An IPv4 address is 32 bits in 4 octets of 8 bits. /24 means the first 24 bits are the network part, and 24 / 8 = 3, so the first 3 octets are locked. Every device on 192.168.10.0 /24 starts with 192.168.10 and only the last octet changes.",
+ why:"Like a phone number: the area code is the same for everyone in the city, and only the personal number changes. Shortcut: divide the prefix by 8. /8 locks 1 octet, /16 locks 2, /24 locks 3 (mask 255.255.255.0). A 0 in the network address doesn't mean that octet is locked. Always go by the slash number.",
+ q:[{t:"Why does /24 tell you the first 3 numbers won't change? How many octets does a /24 prefix lock? Choices: 1, 2, 3, 4."},
+    {t:"On the network 192.168.10.0 /24, how many of the 4 octets are the same on every device?"}],
+ h:["Each octet holds 8 bits.","Divide 24 by 8."],
+ alts:["2","4"]}
 ];
 
 const CP2_CARDS=[
