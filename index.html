@@ -776,7 +776,14 @@ const CP1_CARDS=[
  q:[{t:"Why does /24 tell you the first 3 numbers won't change? How many octets does a /24 prefix lock? Choices: 1, 2, 3, 4."},
     {t:"On the network 192.168.10.0 /24, how many of the 4 octets are the same on every device?"}],
  h:["Each octet holds 8 bits.","Divide 24 by 8."],
- alts:["2","4"]}
+ alts:["2","4"]},
+{id:"cp1-44",a:"192.168.101.254",topic:"Subnetting",ok:["192.168.101.254",".101.254","101.254"],
+ does:"23 / 8 = 2 with 7 left: the first 2 octets are locked, 7 bits of the 3rd octet are locked, and 1 bit of the 3rd octet plus all of the 4th are free. 100 = 01100100. Turn every free bit into a 1: 3rd octet 0110010|1 = 101, 4th octet 11111111 = 255. That gives the broadcast 192.168.101.255, so the last client address is one below it: 192.168.101.254.",
+ why:"The highest address (all free bits = 1) is the broadcast, which clients can't use, so back up by one. A /23 is two /24s glued together (100 and 101): network 192.168.100.0, first client 192.168.100.1, broadcast 192.168.101.255. 192.168.100.254 is only the end of the first half, and 192.168.101.255 is the broadcast.",
+ q:[{t:"The example network is 192.168.100.0/23. What's the last address clients can use? Choices: 192.168.100.254, 192.168.100.255, 192.168.101.254, 192.168.101.255."},
+    {t:"A network is 192.168.100.0 with mask 255.255.254.0. What is the highest usable host address?"}],
+ h:["23 / 8 = 2 with 7 left over, so 1 bit of the 3rd octet is free. 100 in binary is 01100100.","Make every free bit a 1 to get the broadcast, then subtract 1."],
+ alts:["192.168.100.254","192.168.101.255"]}
 ];
 
 const CP2_CARDS=[
