@@ -1742,7 +1742,14 @@ const CP3_CARDS=[
  q:[{t:"Match the descriptions to the corresponding DHCPv6 server type (Stateful DHCPv6 or Stateless DHCPv6): (1) Enabled in RA messages with the ipv6 nd other-config-flag command. (2) Clients send only DHCPv6 INFORMATION-REQUEST messages to the server. (3) Enabled on the client with the ipv6 address autoconfig command. (4) The M flag is set to 1 in RA messages. (5) Uses the address command to create a pool of addresses for clients. (6) Enabled on the client with the ipv6 address dhcp command."},
     {t:"Is ipv6 address autoconfig on a client used with stateful or stateless DHCPv6? And ipv6 address dhcp?"}],
  h:["Does the server hand out the address? Then it's stateful.", "O / INFORMATION-REQUEST / autoconfig = stateless; M / address pool / address dhcp = stateful."],
- alts:['stateful: O flag, autoconfig', 'stateless: M flag, address pool']}
+ alts:['stateful: O flag, autoconfig', 'stateless: M flag, address pool']},
+{id:"cp3-27",a:"active and standby routers",topic:"HSRP",ok:["active and standby routers","hsrp uses active and standby routers","active and standby","active standby","c"],
+ does:"HSRP (Hot Standby Router Protocol) uses one active router that forwards for the virtual gateway and one standby router that takes over if it fails.",
+ why:"HSRP is Cisco proprietary, not nonproprietary (VRRP is the open standard). Using ICMP to give hosts a gateway is IRDP. Load balancing across a group of routers is GLBP. Same idea as cp3-02.",
+ q:[{t:"A network administrator is analyzing the features that are supported by different first-hop router redundancy protocols. Which statement describes a feature that is associated with HSRP? Choices: HSRP is nonproprietary. It uses ICMP messages in order to assign the default gateway to hosts. HSRP uses active and standby routers. It allows load balancing between a group of redundant routers."},
+    {t:"Which FHRP is Cisco-only and uses active and standby routers?"}],
+ h:["Same as Q2: Hot Standby.", "Active + standby = HSRP; load balancing = GLBP."],
+ alts:['HSRP is nonproprietary', 'load balancing between routers']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
