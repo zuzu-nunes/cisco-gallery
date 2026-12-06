@@ -1756,7 +1756,14 @@ const CP3_CARDS=[
  q:[{t:"Refer to the exhibit (FastEthernet0/1 - Group 1, State is Active, Virtual IP address is 192.168.2.100, group members 192.168.2.1 local and 192.168.2.2, load balancing round-robin, 2 forwarders). A network engineer is troubleshooting host connectivity on a LAN that uses a first hop redundancy protocol. Which IPv4 gateway address should be configured on the host? Choices: 192.168.2.0, 192.168.2.1, 192.168.2.2, 192.168.2.100."},
     {t:"In an FHRP group, which address do hosts use as their default gateway: a router's real IP or the virtual IP?"}],
  h:["Look for the word Virtual in the output.", "Hosts point at the address that survives a router failure."],
- alts:['192.168.2.1', '192.168.2.2']}
+ alts:['192.168.2.1', '192.168.2.2']},
+{id:"cp3-29",a:"MAC address of the virtual router",topic:"FHRP",ok:["mac address of the virtual router","virtual router mac","virtual mac","the virtual mac address","virtual router","a"],
+ does:"Hosts send frames to the virtual router's MAC address (the one tied to the virtual IP). Whichever physical router is forwarding answers for that MAC, so a failover changes nothing on the host.",
+ why:"Using the forwarding router's own MAC would break when it fails and the standby takes over. The standby router doesn't forward while the active is up. A frame has one destination MAC, not two.",
+ q:[{t:"Refer to the exhibit (forwarding router and standby router joined as one virtual router; a workstation behind a switch). Which destination MAC address is used when frames are sent from the workstation to the default gateway? Choices: MAC address of the virtual router, MAC addresses of both the forwarding and standby routers, MAC address of the forwarding router, MAC address of the standby router."},
+    {t:"With an FHRP, which MAC address does a PC put in frames going to its default gateway?"}],
+ h:["Same idea as the virtual IP in Q27.", "Virtual IP goes with the virtual MAC."],
+ alts:['MAC address of the forwarding router', 'MAC address of the standby router']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
