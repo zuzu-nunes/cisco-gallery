@@ -1560,12 +1560,22 @@ const M79_LESSONS=[
  {check:{q:"A question says \"open standard, master and backups.\" Which FHRP is it?",opts:["VRRP","HSRP","GLBP"],a:0,why:"VRRP is the open standard, and master and backup are its role names."}}
 ]}
 ];
+const CP3_CARDS=[
+{id:"cp3-01",a:"neighbor solicitation",topic:"DAD",ok:["neighbor solicitation","icmpv6 neighbor solicitation","an icmpv6 neighbor solicitation","ns","neighbor solicitation message","an icmpv6 neighbor solicitation message","dad","duplicate address detection"],
+ does:"Duplicate Address Detection (DAD): the host sends an ICMPv6 Neighbor Solicitation asking for its own new address. If no Neighbor Advertisement comes back, nobody else owns it, so the address is unique.",
+ why:"Echo request is ping, not how IPv6 checks addresses. The neighbor cache only lists addresses the host has already talked to, so it proves nothing. ARP is IPv4 only; IPv6 has no ARP, and Neighbor Solicitation does that job instead.",
+ q:[{t:"After a host has generated an IPv6 address by using the DHCPv6 or SLAAC process, how does the host verify that the address is unique and therefore usable? Choices: The host sends an ICMPv6 echo request message to the DHCPv6 or SLAAC-learned address and if no reply is returned, the address is considered unique. The host sends an ICMPv6 neighbor solicitation message to the DHCP or SLAAC-learned address and if no neighbor advertisement is returned, the address is considered unique. The host checks the local neighbor cache for the learned address and if the address is not cached, it is considered unique. The host sends an ARP broadcast to the local link and if no hosts send a reply, the address is considered unique. (Name the ICMPv6 message the host sends.)"},
+    {t:"An IPv6 host just made a new address. Which ICMPv6 message does it send to its own address to check that no one else is using it?"}],
+ h:["IPv6 has no ARP. Which ICMPv6 message replaced it?", "Neighbor ________ (the question), answered by Neighbor Advertisement."],
+ alts:['ICMPv6 echo request', 'ARP broadcast']}
+];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
 {id:"m2",short:"Module 2",name:"Module 2: Switching Concepts",cards:M2_CARDS,ws:M2_WS,lessons:M2_LESSONS,note:"Ports 1-20 worksheet"},
 {id:"cp1",short:"Checkpoint 1",name:"Checkpoint Review: Switching Concepts, VLANs and Inter-VLAN Routing",cards:CP1_CARDS,ws:[],lessons:[],note:"Exam practice questions"},
 {id:"cp2",short:"Checkpoint 2",name:"Checkpoint Review: Redundant Networks (STP and EtherChannel)",cards:CP2_CARDS,ws:[],lessons:[],note:"Exam practice questions"},
-{id:"m79",short:"Modules 7-9",name:"Modules 7-9: DHCP, IPv6 and FHRPs",cards:M79_CARDS,ws:[],lessons:M79_LESSONS,note:"Ports 1-14 DHCPv4 · 15-24 IPv6 · 25-29 FHRPs",exam:"Checkpoint exam: 33 questions, 70% to pass."}
+{id:"m79",short:"Modules 7-9",name:"Modules 7-9: DHCP, IPv6 and FHRPs",cards:M79_CARDS,ws:[],lessons:M79_LESSONS,note:"Ports 1-14 DHCPv4 · 15-24 IPv6 · 25-29 FHRPs",exam:"Checkpoint exam: 33 questions, 70% to pass."},
+{id:"cp3",short:"Checkpoint 3",name:"Checkpoint Review: Available and Reliable Networks (DHCP, SLAAC and FHRP)",cards:CP3_CARDS,ws:[],lessons:[],note:"Exam practice questions"}
 ];
 const CARDS=MODULES.flatMap(m=>m.cards.map((c,i)=>{c.n=i+1;c.mod=m;return c}));
 const BYID=Object.fromEntries(CARDS.map(c=>[c.id,c]));
