@@ -1581,7 +1581,14 @@ const CP3_CARDS=[
  q:[{t:"Match the DHCP message types to the order of the DHCPv4 process (Step 1 to Step 4). Choices: DHCPDISCOVER, DHCPREQUEST, DHCPACK, DHCPOFFER. (Give all four in order.)"},
     {t:"A DHCPv4 client gets a lease. List the four messages in the order they are sent."}],
  h:["Who talks first: the client looking for a server.", "The server can only confirm (ACK) after the client asks for the offered address."],
- alts:['DISCOVER, REQUEST, OFFER, ACK', 'DISCOVER, OFFER, ACK, REQUEST']}
+ alts:['DISCOVER, REQUEST, OFFER, ACK', 'DISCOVER, OFFER, ACK, REQUEST']},
+{id:"cp3-04",a:"ipv6 nd other-config-flag",topic:"Stateless DHCPv6",ok:["ipv6 nd other-config-flag","ipv6 nd other-config flag","other-config-flag","o flag","the o flag","other config flag"],
+ does:"Stateless DHCPv6: the PC builds its own address with SLAAC and gets only the other information (DNS server) from the DHCPv6 server. The router has to set the O flag in its RA with ipv6 nd other-config-flag on the interface facing the PCs.",
+ why:"In the PT, CoreRTR had ipv6 unicast-routing, an ipv6 dhcp pool CISCO with a dns-server, and ipv6 dhcp server CISCO on G0/0, but no O flag, so PC0 never asked for DNS and couldn't resolve www.netacad.com. M flag would be wrong: the pool has no addresses to give out (that would be stateful). After the fix, PC0 had to go Static then Automatic to pick up the DNS server. Keyword on the site: DHCP.",
+ q:[{t:"PT Activity: PC0 should use stateless DHCPv6 to get its address, default gateway and DNS server, but cannot reach www.netacad.com. The router G0/0 has ipv6 address 2001:DB8:1234:ABCD::1/64 and ipv6 dhcp server CISCO. What interface command is missing? (Keyword on the site was DHCP.)"},
+    {t:"Which interface command makes the router set the O flag in its RAs so hosts use stateless DHCPv6?"}],
+ h:["O = Other: the PC gets the other information from the server.", "ipv6 nd ____-config-flag"],
+ alts:['ipv6 nd managed-config-flag', 'ipv6 address autoconfig']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},

@@ -154,8 +154,24 @@ Choices: networking, DHCP, Cisco, Router, IPv6, switch.
 
 ### Steps
 
-_In progress: worked through together on 2026-12-06._
+1. Router0 (hostname CoreRTR): `enable`, `show running-config`. Found:
+   - `ipv6 unicast-routing` is on (router sends RAs).
+   - `ipv6 dhcp pool CISCO` has only `dns-server 2001:DB8:1234:5678::10` (no addresses, so this is stateless).
+   - `interface GigabitEthernet0/0` has `ipv6 address 2001:DB8:1234:ABCD::1/64` and `ipv6 dhcp server CISCO`, but is **missing the O flag**.
+2. Fix the router:
+   ```
+   configure terminal
+   interface GigabitEthernet0/0
+   ipv6 nd other-config-flag
+   end
+   ```
+3. PC0 > Desktop > IP Configuration: IPv6 was already Automatic and had a SLAAC address (2001:DB8:1234:ABCD:...) and the router's link-local gateway, but **DNS Server was blank** because it got its settings before the O flag was on.
+4. Click Static, then Automatic again, so PC0 asks again and picks up the DNS server.
+5. Web Browser > www.netacad.com > the keyword is shown.
+
+Why O and not M: M = server hands out addresses (stateful). The pool has no addresses, only DNS, so the PC must make its own address (SLAAC) and get the **other** info from the server.
+They first picked M; the "two light switches" table plus pointing at the empty pool fixed it.
 
 ### Answer
 
-_Pending._
+**DHCP**
