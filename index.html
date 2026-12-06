@@ -1763,7 +1763,14 @@ const CP3_CARDS=[
  q:[{t:"Refer to the exhibit (forwarding router and standby router joined as one virtual router; a workstation behind a switch). Which destination MAC address is used when frames are sent from the workstation to the default gateway? Choices: MAC address of the virtual router, MAC addresses of both the forwarding and standby routers, MAC address of the forwarding router, MAC address of the standby router."},
     {t:"With an FHRP, which MAC address does a PC put in frames going to its default gateway?"}],
  h:["Same idea as the virtual IP in Q27.", "Virtual IP goes with the virtual MAC."],
- alts:['MAC address of the forwarding router', 'MAC address of the standby router']}
+ alts:['MAC address of the forwarding router', 'MAC address of the standby router']},
+{id:"cp3-30",a:"HSRP active/standby, VRRP master/backups open standard, GLBP load sharing",topic:"FHRP",ok:["hsrp active standby, vrrp master backup, glbp load sharing","hsrp b vrrp a glbp c","hsrp = cisco active standby; vrrp = open standard master backups; glbp = cisco load sharing"],
+ does:"HSRP = Cisco proprietary, an active device and a standby device. VRRP = open standard, a virtual router master and one or more backups. GLBP = Cisco proprietary, load sharing in addition to redundancy.",
+ why:"Match the role words: active/standby = HSRP (Hot Standby), master/backup = VRRP, load sharing = GLBP (Gateway Load Balancing). Only VRRP is open standard.",
+ q:[{t:"Match the FHRP protocols to the appropriate description: HSRP, VRRP, GLBP. Choices: An open standard FHRP that provides redundancy through use of a virtual routers master and one or more backups. A Cisco proprietary FHRP that provides redundancy through use of an active device and standby device. A Cisco proprietary FHRP that provides load sharing in addition to redundancy."},
+    {t:"Which FHRP is the open standard, and what are its router roles called?"}],
+ h:["The name holds the clue: Hot Standby, Load Balancing.", "Master/backup = the open standard one."],
+ alts:['HSRP open standard', 'VRRP load sharing']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
