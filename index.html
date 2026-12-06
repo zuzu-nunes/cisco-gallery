@@ -1616,7 +1616,14 @@ const CP3_CARDS=[
  q:[{t:"Which command will allow a network administrator to check the IP address that is assigned to a particular MAC address? Choices: Router# show ip dhcp server statistics, Router# show running-config | section dhcp, Router# show ip dhcp pool, Router# show ip dhcp binding. (Type the command.)"},
     {t:"You need the IP next to each client's MAC address on a Cisco DHCP server. Which show command?"}],
  h:["Same command as card cp3-06.", "A binding ties an IP to a MAC."],
- alts:['show ip dhcp server statistics', 'show ip dhcp pool']}
+ alts:['show ip dhcp server statistics', 'show ip dhcp pool']},
+{id:"cp3-09",a:"easy IP address management",topic:"DHCPv4",ok:["easy ip address management","easy address management","ip address management","easier ip management","easy management","management","a"],
+ does:"An ISP serves thousands of home and small-office (SOHO) routers. Handing them addresses with DHCP means nobody has to type in and track each customer's address by hand: easy IP address management.",
+ why:"DHCP doesn't make the link faster or more reliable, so better connectivity and better network performance are wrong. It has nothing to do with setting up the ISP's firewall.",
+ q:[{t:"What is the reason that an ISP commonly assigns a DHCP address to a wireless router in a SOHO environment? Choices: easy IP address management, better connectivity, easy configuration on ISP firewall, better network performance."},
+    {t:"Why do ISPs give home routers their WAN address through DHCP instead of static addresses?"}],
+ h:["DHCP is about handing out addresses automatically.", "Think about an ISP with thousands of customers to keep track of."],
+ alts:['better connectivity', 'better network performance']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
