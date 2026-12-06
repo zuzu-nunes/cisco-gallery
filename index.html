@@ -1714,7 +1714,14 @@ const CP3_CARDS=[
  q:[{t:"A company uses the SLAAC method to configure IPv6 addresses for the employee workstations. Which address will a client use as its default gateway? Choices: the global unicast address of the router interface that is attached to the network, the link-local address of the router interface that is attached to the network, the all-routers multicast address, the unique local address of the router interface that is attached to the network."},
     {t:"An IPv6 PC shows Default Gateway FE80::1. What type of address is that, and where did the PC learn it?"}],
  h:["Look at the gateway in the Q4 Packet Tracer: it started with FE80.", "FE80 = link-____"],
- alts:['global unicast address', 'unique local address']}
+ alts:['global unicast address', 'unique local address']},
+{id:"cp3-23",a:"relay on Gig0/0",topic:"DHCPv6 relay",ok:["relay on gig0/0","the ipv6 dhcp relay command should be applied to interface gig0/0","ipv6 dhcp relay on gig0/0","move the relay to gig0/0","apply relay to g0/0","b"],
+ does:"A DHCPv6 relay goes on the interface facing the clients, because that's where their Solicit messages arrive. Here PC-A is on Gig0/0, but ipv6 dhcp relay destination 2001:DB8:1234:ABCD::10 was on Gig0/1 (the server's side).",
+ why:"managed-config-flag is correctly on Gig0/0 (PC-A's side) because RAs tell the hosts on that link what to do. The relay destination address is the server's correct global address. other-config-flag would make it stateless, but the question says stateful, which needs the M flag.",
+ q:[{t:"Refer to the exhibit. RTR1 Gig0/0 (2001:DB8:1234:5678::1/64, ipv6 nd managed-config-flag) connects to SW1 and PC-A. Gig0/1 (2001:DB8:1234:ABCD::1/64, ipv6 dhcp relay destination 2001:DB8:1234:ABCD::10 GigabitEthernet0/1) connects to SW2 and the DHCPv6 server 2001:DB8:1234:ABCD::10. PC-A is unable to receive an IPv6 address from the stateful DHCPv6 server. What is the problem? Choices: The ipv6 nd managed-config-flag should be applied to interface Gig0/1. The ipv6 dhcp relay command should be applied to interface Gig0/0. The ipv6 dhcp relay command should use the link-local address of the DHCP server. The ipv6 nd managed-config-flag command should be ipv6 nd other-config-flag."},
+    {t:"On which interface does a DHCPv6 relay command go: the one facing the clients, or the one facing the server?"}],
+ h:["Which side is PC-A on?", "The relay listens where the clients are."],
+ alts:['managed-config-flag on Gig0/1', 'use the server link-local address']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
