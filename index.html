@@ -1777,7 +1777,14 @@ const CP3_CARDS=[
  q:[{t:"Match the step number to the sequence of stages that occur during the HSRP failover process (Step 1 to Step 4). Choices: The standby router stops seeing hello messages from the forwarding router. The forwarding router fails. The new forwarding router assumes both the IP and MAC addresses of the virtual router. The standby router assumes the role of the forwarding router."},
     {t:"In HSRP failover, what tells the standby router that the active router is gone?"}],
  h:["Something has to break first.", "Fail, silence, take over, take the virtual addresses."],
- alts:['standby takes role, then router fails', 'assumes IP/MAC before taking role']}
+ alts:['standby takes role, then router fails', 'assumes IP/MAC before taking role']},
+{id:"cp3-32",a:"GLBP",topic:"FHRP",ok:["glbp","gateway load balancing protocol","d"],
+ does:"GLBP (Gateway Load Balancing Protocol) lets R1 and R2 both forward traffic from the LAN at the same time, load balancing across the two gateways while still giving redundancy.",
+ why:"PVST+, PVST and STP are spanning tree protocols: they stop Layer 2 loops on switches and have nothing to do with gateway routers.",
+ q:[{t:"Refer to the exhibit (internal LAN, two switches, gateway routers R1 and R2 both connected to the Internet). What protocol can be configured on gateway routers R1 and R2 that will allow traffic from the internal LAN to be load balanced across the two gateways to the Internet? Choices: PVST+, PVST, STP, GLBP."},
+    {t:"Which FHRP load balances across multiple gateway routers?"}],
+ h:["The answer's name has Load Balancing in it.", "Spanning tree = switches, not gateways."],
+ alts:['PVST+', 'STP']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
