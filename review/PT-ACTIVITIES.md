@@ -121,3 +121,41 @@ channel-group 1 mode desirable
 - PAgP modes: desirable starts, auto only answers, so auto + auto never forms
 - Why active (LACP) can't pair with a PAgP side
 - Member ports must match the other side's trunk/access mode
+
+---
+
+# Checkpoint 3: Available and Reliable Networks Exam (33 questions)
+
+## Question 4: Stateless DHCPv6, fix PC0 so it can reach www.netacad.com
+
+![Question 4 exam screen](img/cp3-q04-pt-question.png)
+![Question 4 Packet Tracer activity](img/cp3-q04-pt-stateless-dhcpv6.png)
+
+### The task (from the PT Activity window)
+
+> - PC0 is unable to access the website www.netacad.com from the web browser.
+> - The network is running IPv6 and PC0 should be using stateless DHCPv6 to configure its interface address as well as the default gateway and DNS server address.
+> - Troubleshoot the router and PC to fix the problem. Access the website at www.netacad.com to discover the keyword.
+>
+> Note: The host may need to be changed to a static address and back to Autoconfig for any address changes to take effect. It may also take a few seconds for the website to respond the first time it is accessed.
+>
+> What is the keyword on the website at www.netacad.com?
+
+Choices: networking, DHCP, Cisco, Router, IPv6, switch.
+
+### Topology
+
+| Device | Connects to |
+|---|---|
+| PC0 | Switch0 |
+| Switch0 | Router0 G0/0 |
+| Router0 G0/1 | Switch1 |
+| Web Server (www.netacad.com), DNS Server | Switch1 |
+
+### Steps
+
+_In progress: worked through together on 2026-12-06._
+
+### Answer
+
+_Pending._
