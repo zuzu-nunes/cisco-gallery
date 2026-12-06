@@ -1784,7 +1784,14 @@ const CP3_CARDS=[
  q:[{t:"Refer to the exhibit (internal LAN, two switches, gateway routers R1 and R2 both connected to the Internet). What protocol can be configured on gateway routers R1 and R2 that will allow traffic from the internal LAN to be load balanced across the two gateways to the Internet? Choices: PVST+, PVST, STP, GLBP."},
     {t:"Which FHRP load balances across multiple gateway routers?"}],
  h:["The answer's name has Load Balancing in it.", "Spanning tree = switches, not gateways."],
- alts:['PVST+', 'STP']}
+ alts:['PVST+', 'STP']},
+{id:"cp3-33",a:"IRDP",topic:"FHRP",ok:["irdp","icmp router discovery protocol","b"],
+ does:"IRDP (ICMP Router Discovery Protocol) is the legacy, nonproprietary FHRP that uses ICMP messages so IPv4 hosts can find a gateway router.",
+ why:"VRRPv2 and VRRPv3 are open standard but don't use ICMP. HSRP for IPv6 is Cisco proprietary. The ICMP in the question points straight at IRDP (the I and the C are in the name).",
+ q:[{t:"Which FHRP implementation is a nonproprietary protocol which relies on ICMP to provide IPv4 redundancy? Choices: VRRPv3, IRDP, VRRPv2, HSRP for IPv6."},
+    {t:"Which legacy FHRP uses ICMP for router discovery?"}],
+ h:["Look for ICMP hiding in the name.", "I-R-D-P: ICMP Router Discovery Protocol."],
+ alts:['VRRPv2', 'HSRP for IPv6']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
