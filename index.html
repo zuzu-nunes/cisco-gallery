@@ -1693,7 +1693,14 @@ const CP3_CARDS=[
  q:[{t:"A company uses DHCP servers to dynamically assign IPv4 addresses to employee workstations. The address lease duration is set as 5 days. An employee returns to the office after an absence of one week. When the employee boots the workstation, it sends a message to obtain an IP address. Which Layer 2 and Layer 3 destination addresses will the message contain? Choices: both MAC and IPv4 addresses of the DHCP server, FF-FF-FF-FF-FF-FF and IPv4 address of the DHCP server, FF-FF-FF-FF-FF-FF and 255.255.255.255, MAC address of the DHCP server and 255.255.255.255."},
     {t:"A DHCP lease has expired. What Layer 2 and Layer 3 destination does the client's next DHCPDISCOVER use?"}],
  h:["7 days > 5 days: the lease is gone, start at Step 1.", "Broadcast at both layers: all F's and all 255's."],
- alts:['FF-FF-FF-FF-FF-FF and IPv4 address of the DHCP server', 'both MAC and IPv4 addresses of the DHCP server']}
+ alts:['FF-FF-FF-FF-FF-FF and IPv4 address of the DHCP server', 'both MAC and IPv4 addresses of the DHCP server']},
+{id:"cp3-20",a:"broadcast DHCPREQUEST",topic:"DHCPv4",ok:["broadcast dhcprequest","broadcast request","dhcprequest broadcast","b"],
+ does:"To accept an offer, the client sends a DHCPREQUEST as a broadcast, so every server that made an offer hears which one was chosen; the others take their offers back.",
+ why:"DHCPACK is sent by the server, not the client, so both ACK choices are out. Unicast REQUEST is wrong for the initial lease because the other offering servers would never hear the decision (unicast REQUEST is used later, for lease renewal).",
+ q:[{t:"Which DHCPv4 message will a client send to accept an IPv4 address that is offered by a DHCP server? Choices: unicast DHCPREQUEST, broadcast DHCPREQUEST, unicast DHCPACK, broadcast DHCPACK."},
+    {t:"A client got offers from two DHCP servers. How does it send its DHCPREQUEST, and why?"}],
+ h:["The client sends the R in DORA; ACK is the server's.", "Every offering server needs to hear the decision."],
+ alts:['unicast DHCPREQUEST', 'broadcast DHCPACK']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
