@@ -1588,7 +1588,14 @@ const CP3_CARDS=[
  q:[{t:"PT Activity: PC0 should use stateless DHCPv6 to get its address, default gateway and DNS server, but cannot reach www.netacad.com. The router G0/0 has ipv6 address 2001:DB8:1234:ABCD::1/64 and ipv6 dhcp server CISCO. What interface command is missing? (Keyword on the site was DHCP.)"},
     {t:"Which interface command makes the router set the O flag in its RAs so hosts use stateless DHCPv6?"}],
  h:["O = Other: the PC gets the other information from the server.", "ipv6 nd ____-config-flag"],
- alts:['ipv6 nd managed-config-flag', 'ipv6 address autoconfig']}
+ alts:['ipv6 nd managed-config-flag', 'ipv6 address autoconfig']},
+{id:"cp3-05",a:"DHCPDISCOVER to FF-FF-FF-FF-FF-FF",topic:"DHCPv4",ok:["dhcpdiscover to ff-ff-ff-ff-ff-ff","send a dhcpdiscover message to physical address ff-ff-ff-ff-ff-ff","dhcpdiscover","discover","dhcp discover","broadcast a dhcpdiscover","dhcpdiscover broadcast","c"],
+ does:"A client with no IP address starts DHCP by broadcasting a DHCPDISCOVER. It doesn't know where the server is, so it sends to the broadcast MAC FF-FF-FF-FF-FF-FF (and IP 255.255.255.255) so every device on the segment hears it.",
+ why:"Statically configured is the opposite of DHCP (a person types it in). DHCPREQUEST is Step 3; you can't request before anything is offered. DHCPACK is Step 4 and is sent by the server, not the client.",
+ q:[{t:"A client device on an Ethernet segment needs an IP address in order to communicate on the network. A DHCP server with IP address 192.168.1.1 has been configured and enabled on the network. How will a client device obtain a usable IP address for this network? Choices: Use a statically configured IP address from the pool of IP addresses that is offered by the DHCP server. Send a DHCPREQUEST packet to IP address 255.255.255.255. Send a DHCPDISCOVER message to physical address FF-FF-FF-FF-FF-FF. Send a DHCPACK packet to the default gateway address. (Name the first message and where it goes.)"},
+    {t:"A new client has no IP address and doesn't know where the DHCP server is. What message does it send first, and to which MAC address?"}],
+ h:["Step 1 of DORA.", "All F's = everyone on the segment (broadcast)."],
+ alts:['DHCPREQUEST to 255.255.255.255', 'static address from the pool']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
