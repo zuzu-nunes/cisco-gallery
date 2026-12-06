@@ -1721,7 +1721,14 @@ const CP3_CARDS=[
  q:[{t:"Refer to the exhibit. RTR1 Gig0/0 (2001:DB8:1234:5678::1/64, ipv6 nd managed-config-flag) connects to SW1 and PC-A. Gig0/1 (2001:DB8:1234:ABCD::1/64, ipv6 dhcp relay destination 2001:DB8:1234:ABCD::10 GigabitEthernet0/1) connects to SW2 and the DHCPv6 server 2001:DB8:1234:ABCD::10. PC-A is unable to receive an IPv6 address from the stateful DHCPv6 server. What is the problem? Choices: The ipv6 nd managed-config-flag should be applied to interface Gig0/1. The ipv6 dhcp relay command should be applied to interface Gig0/0. The ipv6 dhcp relay command should use the link-local address of the DHCP server. The ipv6 nd managed-config-flag command should be ipv6 nd other-config-flag."},
     {t:"On which interface does a DHCPv6 relay command go: the one facing the clients, or the one facing the server?"}],
  h:["Which side is PC-A on?", "The relay listens where the clients are."],
- alts:['managed-config-flag on Gig0/1', 'use the server link-local address']}
+ alts:['managed-config-flag on Gig0/1', 'use the server link-local address']},
+{id:"cp3-24",a:"stateless DHCPv6",topic:"Stateless DHCPv6",ok:["stateless dhcpv6","stateless","stateless dhcp","b"],
+ does:"ipv6 nd other-config-flag (O flag) + a DHCPv6 pool with only dns-server and domain-name = stateless DHCPv6: hosts make their own address with SLAAC and get only the other info from the server.",
+ why:"Stateful would need ipv6 nd managed-config-flag (M flag) and a pool with an address prefix to hand out. SLAAC only would have no DHCPv6 server. Static link-local would need ipv6 address FE80::x link-local on the interface.",
+ q:[{t:"Refer to the exhibit. R1: ipv6 dhcp pool IPV6 / dns-server 2001:DB8:1234:5678::100 / domain-name netacad.com; interface FastEthernet0/0 / ipv6 nd other-config-flag / ipv6 dhcp server IPV6. Based on the output that is shown, what kind of IPv6 addressing is being configured? Choices: SLAAC, stateless DHCPv6, stateful DHCPv6, static link-local."},
+    {t:"An interface has ipv6 nd other-config-flag and ipv6 dhcp server POOL, and the pool has only a dns-server. Which IPv6 addressing method is that?"}],
+ h:["other-config-flag = O flag.", "O = Other info only = state____"],
+ alts:['stateful DHCPv6', 'SLAAC']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
