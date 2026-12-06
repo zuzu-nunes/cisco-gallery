@@ -1630,7 +1630,14 @@ const CP3_CARDS=[
  q:[{t:"What is a result when the DHCP servers are not operational in a network? Choices: Workstations are assigned with the IP address 127.0.0.1. Workstations are assigned with IP addresses in the 169.254.0.0/16 network. Workstations are assigned with IP addresses in the 10.0.0.0/8 network. Workstations are assigned with the IP address 0.0.0.0. (Give the network.)"},
     {t:"A Windows PC can't reach any DHCP server. Which address range does it give itself?"}],
  h:["The PC assigns itself an address; the range is called APIPA.", "169.___.0.0/16"],
- alts:['127.0.0.1', '0.0.0.0']}
+ alts:['127.0.0.1', '0.0.0.0']},
+{id:"cp3-11",a:"255.255.255.255",topic:"DHCPv4",ok:["255.255.255.255","limited broadcast","the limited broadcast","broadcast 255.255.255.255","c"],
+ does:"A client whose lease has expired starts over with a DHCPDISCOVER. It has no IP config, so it sends to the limited broadcast 255.255.255.255 (and MAC FF-FF-FF-FF-FF-FF), which needs no knowledge of the network.",
+ why:"192.168.1.255 is the directed broadcast for 192.168.1.0/24; PC1 would need to know its network to use it. 192.168.1.1 (router) and 192.168.1.8 (DHCP server) are single devices that PC1 can't know about yet. Exhibit: server 192.168.1.8/24, R1 Fa0/1 192.168.1.1/24, PC1 192.168.1.130/24, all on one switch.",
+ q:[{t:"Refer to the exhibit (DHCP server 192.168.1.8/24, R1 Fa0/1 192.168.1.1/24, PC1 192.168.1.130/24 on one switch). PC1 is configured to obtain a dynamic IP address from the DHCP server. PC1 has been shut down for two weeks. When PC1 boots and tries to request an available IP address, which destination IP address will PC1 place in the IP header? Choices: 192.168.1.1, 192.168.1.255, 255.255.255.255, 192.168.1.8."},
+    {t:"A DHCP client with an expired lease boots up. What destination IP does its DHCPDISCOVER use?"}],
+ h:["Two weeks = lease expired, so it starts over at Step 1 with no address.", "The IP version of FF-FF-FF-FF-FF-FF."],
+ alts:['192.168.1.255', '192.168.1.8']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
