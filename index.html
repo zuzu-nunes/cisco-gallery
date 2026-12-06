@@ -1672,7 +1672,14 @@ const CP3_CARDS=[
  q:[{t:"Which command, when issued in the interface configuration mode of a router, enables the interface to acquire an IPv4 address automatically from an ISP, when that link to the ISP is enabled? Choices: service dhcp, ip dhcp pool, ip address dhcp, ip helper-address."},
     {t:"Your router's Gigabit Ethernet link to the ISP should get its IPv4 address by DHCP. What do you type on that interface?"}],
  h:["The command is named after what it sets: the interface's ip address.", "ip address ____"],
- alts:['ip helper-address', 'ip dhcp pool']}
+ alts:['ip helper-address', 'ip dhcp pool']},
+{id:"cp3-17",a:"169.254 address",topic:"DHCPv4",ok:["169.254","169.254 address","an ip address that starts with 169.254","the computer receives an ip address that starts with 169.254","apipa","apipa address","169.254.x.x","d"],
+ does:"If a Windows PC gets no DHCP reply, it quietly gives itself an APIPA (Automatic Private IP Addressing) address starting with 169.254. Seeing 169.254.x.x in ipconfig is the sign DHCP failed.",
+ why:"APIPA hosts CAN ping other 169.254 hosts on the same local link; they just can't reach other networks. Windows shows no DHCP timeout message. 127.0.0.1 (loopback) always works whether DHCP worked or not.",
+ q:[{t:"What is one indication that a Windows computer did not receive an IPv4 address from a DHCP server? Choices: The computer cannot ping other devices on the same network with IP addresses in the 169.254.0.0/16 range. Windows displays a DHCP timeout message. The computer cannot ping 127.0.0.1. The computer receives an IP address that starts with 169.254."},
+    {t:"You run ipconfig on a Windows PC and want to know if DHCP failed. What address would tell you?"}],
+ h:["Same idea as cp3-10: APIPA.", "169.___"],
+ alts:['DHCP timeout message', 'cannot ping 127.0.0.1']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
