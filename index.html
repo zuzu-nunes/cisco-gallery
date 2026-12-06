@@ -1707,7 +1707,14 @@ const CP3_CARDS=[
  q:[{t:"A network administrator configures a router to send RA messages with M flag as 0 and O flag as 1. Which statement describes the effect of this configuration when a PC tries to configure its IPv6 address? Choices: It should use the information that is contained in the RA message and contact a DHCPv6 server for additional information. It should contact a DHCPv6 server for the prefix, the prefix-length information, and an interface ID that is both random and unique. It should contact a DHCPv6 server for all the information that it needs. It should use the information that is contained in the RA message exclusively."},
     {t:"RA flags M=0, O=1. Which method is that, and where does the PC get its address and its DNS server?"}],
  h:["Same setup you fixed in the Q4 Packet Tracer.", "O = Other: the address from the RA, the other stuff from the server."],
- alts:['contact a DHCPv6 server for all information', 'use the RA exclusively']}
+ alts:['contact a DHCPv6 server for all information', 'use the RA exclusively']},
+{id:"cp3-22",a:"link-local address",topic:"SLAAC",ok:["link-local address","link-local","link local","the link-local address of the router interface","the link-local address of the router interface that is attached to the network","fe80","lla","b"],
+ does:"With SLAAC, the client's default gateway is the link-local address (FE80::) of the router interface that sent the RA, since the RA's source address is the router's link-local.",
+ why:"Global unicast and unique local addresses can exist on the router interface, but the RA is sourced from the link-local, so that's what hosts use. The all-routers multicast (FF02::2) is where hosts send Router Solicitations, not a gateway. In the Q4 PT, PC0's gateway was FE80::200:CFF:FECE:7701.",
+ q:[{t:"A company uses the SLAAC method to configure IPv6 addresses for the employee workstations. Which address will a client use as its default gateway? Choices: the global unicast address of the router interface that is attached to the network, the link-local address of the router interface that is attached to the network, the all-routers multicast address, the unique local address of the router interface that is attached to the network."},
+    {t:"An IPv6 PC shows Default Gateway FE80::1. What type of address is that, and where did the PC learn it?"}],
+ h:["Look at the gateway in the Q4 Packet Tracer: it started with FE80.", "FE80 = link-____"],
+ alts:['global unicast address', 'unique local address']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
