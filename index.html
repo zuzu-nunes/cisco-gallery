@@ -1567,7 +1567,14 @@ const CP3_CARDS=[
  q:[{t:"After a host has generated an IPv6 address by using the DHCPv6 or SLAAC process, how does the host verify that the address is unique and therefore usable? Choices: The host sends an ICMPv6 echo request message to the DHCPv6 or SLAAC-learned address and if no reply is returned, the address is considered unique. The host sends an ICMPv6 neighbor solicitation message to the DHCP or SLAAC-learned address and if no neighbor advertisement is returned, the address is considered unique. The host checks the local neighbor cache for the learned address and if the address is not cached, it is considered unique. The host sends an ARP broadcast to the local link and if no hosts send a reply, the address is considered unique. (Name the ICMPv6 message the host sends.)"},
     {t:"An IPv6 host just made a new address. Which ICMPv6 message does it send to its own address to check that no one else is using it?"}],
  h:["IPv6 has no ARP. Which ICMPv6 message replaced it?", "Neighbor ________ (the question), answered by Neighbor Advertisement."],
- alts:['ICMPv6 echo request', 'ARP broadcast']}
+ alts:['ICMPv6 echo request', 'ARP broadcast']},
+{id:"cp3-02",a:"active and standby",topic:"HSRP",ok:["active and standby","active standby","an active device and a standby device","active device and standby device","active and standby routers","active router and standby router","c"],
+ does:"HSRP (Hot Standby Router Protocol) is Cisco's FHRP: a group of routers elects one active router to forward for the virtual gateway and one standby router that takes over if the active fails.",
+ why:"Master and backups are VRRP's role names, not HSRP's. HSRP is Cisco proprietary; VRRP is the open standard. Using ICMP so hosts can find routers is IRDP (ICMP Router Discovery Protocol).",
+ q:[{t:"Which statement describes HSRP? Choices: If the virtual router master fails, one router is elected as the virtual router master with the other routers acting as backups. It is an open standard protocol. It is used within a group of routers for selecting an active device and a standby device to provide gateway services to a LAN. It uses ICMP to allow IPv4 hosts to locate routers that provide IPv4 connectivity to remote IP networks. (Name the two router roles.)"},
+    {t:"HSRP picks two roles in a group of routers to provide the default gateway. What are they called?"}],
+ h:["The name of the protocol is the clue: Hot ________ Router Protocol.", "One router forwards, one waits to take over."],
+ alts:['master and backups', 'open standard']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
