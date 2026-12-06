@@ -1574,7 +1574,14 @@ const CP3_CARDS=[
  q:[{t:"Which statement describes HSRP? Choices: If the virtual router master fails, one router is elected as the virtual router master with the other routers acting as backups. It is an open standard protocol. It is used within a group of routers for selecting an active device and a standby device to provide gateway services to a LAN. It uses ICMP to allow IPv4 hosts to locate routers that provide IPv4 connectivity to remote IP networks. (Name the two router roles.)"},
     {t:"HSRP picks two roles in a group of routers to provide the default gateway. What are they called?"}],
  h:["The name of the protocol is the clue: Hot ________ Router Protocol.", "One router forwards, one waits to take over."],
- alts:['master and backups', 'open standard']}
+ alts:['master and backups', 'open standard']},
+{id:"cp3-03",a:"DISCOVER, OFFER, REQUEST, ACK",topic:"DHCPv4",ok:["discover, offer, request, ack","discover offer request ack","dhcpdiscover, dhcpoffer, dhcprequest, dhcpack","dhcpdiscover dhcpoffer dhcprequest dhcpack","dora","discover offer request acknowledge","discover, offer, request, acknowledgment"],
+ does:"DHCPv4 lease order (DORA): 1 client broadcasts DHCPDISCOVER to find a server, 2 server replies DHCPOFFER with an address, 3 client says it wants it with DHCPREQUEST, 4 server confirms with DHCPACK.",
+ why:"The client can't REQUEST before anything has been offered, so OFFER is Step 2. ACK means acknowledgment, the server's final confirmation, so it can only come after the client's REQUEST: REQUEST is 3, ACK is 4.",
+ q:[{t:"Match the DHCP message types to the order of the DHCPv4 process (Step 1 to Step 4). Choices: DHCPDISCOVER, DHCPREQUEST, DHCPACK, DHCPOFFER. (Give all four in order.)"},
+    {t:"A DHCPv4 client gets a lease. List the four messages in the order they are sent."}],
+ h:["Who talks first: the client looking for a server.", "The server can only confirm (ACK) after the client asks for the offered address."],
+ alts:['DISCOVER, REQUEST, OFFER, ACK', 'DISCOVER, OFFER, ACK, REQUEST']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
