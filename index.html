@@ -1749,7 +1749,14 @@ const CP3_CARDS=[
  q:[{t:"A network administrator is analyzing the features that are supported by different first-hop router redundancy protocols. Which statement describes a feature that is associated with HSRP? Choices: HSRP is nonproprietary. It uses ICMP messages in order to assign the default gateway to hosts. HSRP uses active and standby routers. It allows load balancing between a group of redundant routers."},
     {t:"Which FHRP is Cisco-only and uses active and standby routers?"}],
  h:["Same as Q2: Hot Standby.", "Active + standby = HSRP; load balancing = GLBP."],
- alts:['HSRP is nonproprietary', 'load balancing between routers']}
+ alts:['HSRP is nonproprietary', 'load balancing between routers']},
+{id:"cp3-28",a:"192.168.2.100",topic:"FHRP",ok:["192.168.2.100",".100","the virtual ip","virtual ip address","the virtual ip address","d"],
+ does:"With any FHRP, hosts use the virtual IP address as their default gateway. The exhibit (show glbp: Group 1, Virtual IP address is 192.168.2.100, members 192.168.2.1 local and 192.168.2.2) gives 192.168.2.100.",
+ why:"192.168.2.1 and 192.168.2.2 are the real addresses of the two routers; pointing hosts at one of them loses the redundancy. 192.168.2.0 is the network address, not usable by a device.",
+ q:[{t:"Refer to the exhibit (FastEthernet0/1 - Group 1, State is Active, Virtual IP address is 192.168.2.100, group members 192.168.2.1 local and 192.168.2.2, load balancing round-robin, 2 forwarders). A network engineer is troubleshooting host connectivity on a LAN that uses a first hop redundancy protocol. Which IPv4 gateway address should be configured on the host? Choices: 192.168.2.0, 192.168.2.1, 192.168.2.2, 192.168.2.100."},
+    {t:"In an FHRP group, which address do hosts use as their default gateway: a router's real IP or the virtual IP?"}],
+ h:["Look for the word Virtual in the output.", "Hosts point at the address that survives a router failure."],
+ alts:['192.168.2.1', '192.168.2.2']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
