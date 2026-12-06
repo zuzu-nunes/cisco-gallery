@@ -1700,7 +1700,14 @@ const CP3_CARDS=[
  q:[{t:"Which DHCPv4 message will a client send to accept an IPv4 address that is offered by a DHCP server? Choices: unicast DHCPREQUEST, broadcast DHCPREQUEST, unicast DHCPACK, broadcast DHCPACK."},
     {t:"A client got offers from two DHCP servers. How does it send its DHCPREQUEST, and why?"}],
  h:["The client sends the R in DORA; ACK is the server's.", "Every offering server needs to hear the decision."],
- alts:['unicast DHCPREQUEST', 'broadcast DHCPACK']}
+ alts:['unicast DHCPREQUEST', 'broadcast DHCPACK']},
+{id:"cp3-21",a:"RA info plus DHCPv6 for additional info",topic:"Stateless DHCPv6",ok:["ra info plus dhcpv6 for additional info","it should use the information that is contained in the ra message and contact a dhcpv6 server for additional information","use the ra and contact a dhcpv6 server for additional information","stateless dhcpv6","ra plus dhcpv6","a"],
+ does:"M=0, O=1 is stateless DHCPv6: the PC builds its address from the RA (SLAAC: prefix, prefix length, gateway) and contacts a stateless DHCPv6 server only for additional (other) info like DNS.",
+ why:"Contact a DHCPv6 server for all the information = stateful (M=1). Use the RA exclusively = SLAAC only (M=0, O=0). The prefix/prefix-length/random interface ID from a DHCPv6 server mixes things up: the prefix comes from the RA, and a stateless server hands out no addresses.",
+ q:[{t:"A network administrator configures a router to send RA messages with M flag as 0 and O flag as 1. Which statement describes the effect of this configuration when a PC tries to configure its IPv6 address? Choices: It should use the information that is contained in the RA message and contact a DHCPv6 server for additional information. It should contact a DHCPv6 server for the prefix, the prefix-length information, and an interface ID that is both random and unique. It should contact a DHCPv6 server for all the information that it needs. It should use the information that is contained in the RA message exclusively."},
+    {t:"RA flags M=0, O=1. Which method is that, and where does the PC get its address and its DNS server?"}],
+ h:["Same setup you fixed in the Q4 Packet Tracer.", "O = Other: the address from the RA, the other stuff from the server."],
+ alts:['contact a DHCPv6 server for all information', 'use the RA exclusively']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
