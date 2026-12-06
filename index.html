@@ -1679,7 +1679,14 @@ const CP3_CARDS=[
  q:[{t:"What is one indication that a Windows computer did not receive an IPv4 address from a DHCP server? Choices: The computer cannot ping other devices on the same network with IP addresses in the 169.254.0.0/16 range. Windows displays a DHCP timeout message. The computer cannot ping 127.0.0.1. The computer receives an IP address that starts with 169.254."},
     {t:"You run ipconfig on a Windows PC and want to know if DHCP failed. What address would tell you?"}],
  h:["Same idea as cp3-10: APIPA.", "169.___"],
- alts:['DHCP timeout message', 'cannot ping 127.0.0.1']}
+ alts:['DHCP timeout message', 'cannot ping 127.0.0.1']},
+{id:"cp3-18",a:"broadcasts a DHCPDISCOVER",topic:"DHCPv4",ok:["broadcasts a dhcpdiscover","the client broadcasts a dhcpdiscover message","when a device that is configured to use dhcp boots, the client broadcasts a dhcpdiscover message to identify any available dhcp servers on the network","dhcpdiscover broadcast","broadcast discover","c"],
+ does:"When a DHCP client boots, it broadcasts a DHCPDISCOVER to find any available DHCP servers on the network.",
+ why:"With several OFFERs, the client BROADCASTS its DHCPREQUEST (not unicast) so every server learns which offer was picked and the others can take theirs back. A client doesn't wait for expiration; it renews at 50% of the lease (T1). The DHCPDISCOVER carries no addressing info; the address, mask, DNS and gateway come in the OFFER/ACK.",
+ q:[{t:"Which statement is true about DHCP operation? Choices: If the client receives several DHCPOFFER messages from different servers, it sends a unicast DHCPREQUEST message to the server from which it chooses to obtain the IP information. A client must wait for lease expiration before it sends another DHCPREQUEST message. When a device that is configured to use DHCP boots, the client broadcasts a DHCPDISCOVER message to identify any available DHCP servers on the network. The DHCPDISCOVER message contains the IP address and subnet mask to be assigned, the IP address of the DNS server, and the IP address of the default gateway."},
+    {t:"When several servers send OFFERs, is the client's DHCPREQUEST unicast or broadcast, and why?"}],
+ h:["Step 1 of DORA, sent to everyone.", "The Discover asks; it doesn't carry the answers."],
+ alts:['unicast DHCPREQUEST to the chosen server', 'wait for lease expiration']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
