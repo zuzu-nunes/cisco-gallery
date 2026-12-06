@@ -1665,7 +1665,14 @@ const CP3_CARDS=[
  q:[{t:"A company uses DHCP to manage IP address deployment for employee workstations. The IT department deploys multiple DHCP servers in the data center and uses DHCP relay agents to facilitate the DHCP requests from workstations. Which two UDP ports are used to forward DHCP traffic? (Choose two.) Choices: 80, 67, 68, 53, 23. (Name the client port.)"},
     {t:"Which UDP port does a DHCPv4 client listen on?"}],
  h:["Client = the higher of the pair.", "One more than the server port."],
- alts:['23', '546']}
+ alts:['23', '546']},
+{id:"cp3-16",a:"ip address dhcp",topic:"DHCP client",ok:["ip address dhcp","ip add dhcp","c"],
+ does:"ip address dhcp, entered on an interface, makes the router a DHCP client on that interface: it gets its own IPv4 address from the ISP's DHCP server when the link comes up.",
+ why:"ip helper-address makes the router a relay for other devices' broadcasts. ip dhcp pool makes the router a DHCP server that hands addresses out. service dhcp turns the DHCP server/relay service on or off for the whole router, it's not an interface command.",
+ q:[{t:"Which command, when issued in the interface configuration mode of a router, enables the interface to acquire an IPv4 address automatically from an ISP, when that link to the ISP is enabled? Choices: service dhcp, ip dhcp pool, ip address dhcp, ip helper-address."},
+    {t:"Your router's Gigabit Ethernet link to the ISP should get its IPv4 address by DHCP. What do you type on that interface?"}],
+ h:["The command is named after what it sets: the interface's ip address.", "ip address ____"],
+ alts:['ip helper-address', 'ip dhcp pool']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
