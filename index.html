@@ -1602,7 +1602,21 @@ const CP3_CARDS=[
  q:[{t:"What information can be verified through the show ip dhcp binding command? Choices: the IPv4 addresses that are assigned to hosts by the DHCP server, that DHCPv4 discover messages are still being received by the DHCP server, the number of IP addresses remaining in the DHCP pool, the IPv4 addresses that have been excluded from the DHCPv4 pool. (Say what the binding table lists.)"},
     {t:"Which addresses does show ip dhcp binding list: excluded, remaining, or assigned to hosts?"}],
  h:["A binding ties two things together: an IP and a client.", "Addresses already handed out."],
- alts:['addresses remaining in the pool', 'excluded addresses']}
+ alts:['addresses remaining in the pool', 'excluded addresses']},
+{id:"cp3-07",a:"DISCOVER, OFFER, REQUEST, ACK",topic:"DHCPv4",ok:["discover, offer, request, ack","discover offer request ack","a discover b offer c request d ack","dhcpdiscover, dhcpoffer, dhcprequest, dhcpack","dora"],
+ does:"Locate any available DHCP server = DHCPDISCOVER. Suggest a lease to a client = DHCPOFFER. Identify the explicit server and lease offer to accept = DHCPREQUEST. Acknowledge that the lease is successful = DHCPACK.",
+ why:"Read the key verb: locate = discover, suggest = offer, accept = the client requesting the offer it picked, acknowledge = ACK. They first swapped DISCOVER and REQUEST: a client can't request before it has found a server.",
+ q:[{t:"Match the purpose with its DHCP message type: (A) locate any available DHCP server on a network, (B) suggest a lease to a client, (C) identify the explicit server and lease offer to accept, (D) acknowledge that the lease is successful. Choices: DHCPOFFER, DHCPREQUEST, DHCPDISCOVER, DHCPACK. (Give A, B, C, D in order.)"},
+    {t:"Which DHCP message does a client send to say which server's offer it is accepting?"}],
+ h:["Locate = find = discover.", "Accepting an offer = the client asks for it: REQUEST."],
+ alts:['REQUEST, OFFER, DISCOVER, ACK', 'DISCOVER, REQUEST, OFFER, ACK']},
+{id:"cp3-08",a:"show ip dhcp binding",topic:"DHCPv4 verify",ok:["show ip dhcp binding","sh ip dhcp binding","show ip dhcp bindings","d"],
+ does:"show ip dhcp binding lists each leased IPv4 address next to the client's MAC address (hardware address) and the lease expiration, so you can see which IP a particular MAC got.",
+ why:"show ip dhcp server statistics only counts DHCP messages. show running-config | section dhcp shows how the pool is configured, not who got what. show ip dhcp pool shows pool totals and how many addresses are leased, not per-MAC entries.",
+ q:[{t:"Which command will allow a network administrator to check the IP address that is assigned to a particular MAC address? Choices: Router# show ip dhcp server statistics, Router# show running-config | section dhcp, Router# show ip dhcp pool, Router# show ip dhcp binding. (Type the command.)"},
+    {t:"You need the IP next to each client's MAC address on a Cisco DHCP server. Which show command?"}],
+ h:["Same command as card cp3-06.", "A binding ties an IP to a MAC."],
+ alts:['show ip dhcp server statistics', 'show ip dhcp pool']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
