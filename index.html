@@ -1728,7 +1728,14 @@ const CP3_CARDS=[
  q:[{t:"Refer to the exhibit. R1: ipv6 dhcp pool IPV6 / dns-server 2001:DB8:1234:5678::100 / domain-name netacad.com; interface FastEthernet0/0 / ipv6 nd other-config-flag / ipv6 dhcp server IPV6. Based on the output that is shown, what kind of IPv6 addressing is being configured? Choices: SLAAC, stateless DHCPv6, stateful DHCPv6, static link-local."},
     {t:"An interface has ipv6 nd other-config-flag and ipv6 dhcp server POOL, and the pool has only a dns-server. Which IPv6 addressing method is that?"}],
  h:["other-config-flag = O flag.", "O = Other info only = state____"],
- alts:['stateful DHCPv6', 'SLAAC']}
+ alts:['stateful DHCPv6', 'SLAAC']},
+{id:"cp3-25",a:"configured for SLAAC",topic:"Stateless DHCPv6",ok:["configured for slaac","the router is configured for slaac operation","slaac","slaac operation","missing other-config-flag","missing ipv6 nd other-config-flag","no o flag","d"],
+ does:"R1 has ipv6 dhcp pool ACAD_NET (dns-server, domain-name) and ipv6 dhcp server ACAD_NET on G0/0, but no ipv6 nd other-config-flag. With M=0 and O=0 the RAs say SLAAC only, so clients build addresses but never ask the DHCPv6 server for DNS/domain. Fix: ipv6 nd other-config-flag on G0/0.",
+ why:"Active clients: 0 is normal for stateless DHCPv6 (it keeps no client state), so it proves nothing. The interface is up, since clients are getting addresses from its RAs. The DNS server doesn't need to be on the clients' network. Same bug as the Q4 Packet Tracer.",
+ q:[{t:"Refer to the exhibit. R1: ipv6 unicast-routing; ipv6 dhcp pool ACAD_NET with dns-server 2001:db8:acad:a1::10 and domain-name netacad.net; interface gigabitEthernet 0/0 with ipv6 address 2001:db8:acad:1::1/64 and ipv6 dhcp server ACAD_NET. show ipv6 dhcp pool shows Active clients: 0. A network administrator is implementing the stateless DHCPv6 operation for the company. Clients are configuring IPv6 addresses as expected. However, the clients are not getting the DNS server address and the domain name information configured in the DHCP pool. What could be the cause of the problem? Choices: The GigabitEthernet interface is not activated. The DNS server address is not on the same network as the clients are on. The clients cannot communicate with the DHCPv6 server, evidenced by the number of active clients being 0. The router is configured for SLAAC operation."},
+    {t:"A stateless DHCPv6 pool has a dns-server, the interface has ipv6 dhcp server POOL, but clients get no DNS. What line is missing, and what mode are the RAs in without it?"}],
+ h:["Same bug as the Q4 Packet Tracer.", "No O flag = RAs say SLAAC only."],
+ alts:['active clients is 0', 'interface not activated']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
