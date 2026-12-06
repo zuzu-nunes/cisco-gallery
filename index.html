@@ -1623,7 +1623,14 @@ const CP3_CARDS=[
  q:[{t:"What is the reason that an ISP commonly assigns a DHCP address to a wireless router in a SOHO environment? Choices: easy IP address management, better connectivity, easy configuration on ISP firewall, better network performance."},
     {t:"Why do ISPs give home routers their WAN address through DHCP instead of static addresses?"}],
  h:["DHCP is about handing out addresses automatically.", "Think about an ISP with thousands of customers to keep track of."],
- alts:['better connectivity', 'better network performance']}
+ alts:['better connectivity', 'better network performance']},
+{id:"cp3-10",a:"169.254.0.0/16",topic:"DHCPv4",ok:["169.254.0.0/16","169.254.0.0","169.254","169.254.x.x","apipa","automatic private ip addressing","link-local","b"],
+ does:"When no DHCP server answers, a Windows host gives itself an APIPA (Automatic Private IP Addressing) address from 169.254.0.0/16. It can only talk to other hosts on the same local link, not the internet.",
+ why:"127.0.0.1 is loopback, which every host always has. 10.0.0.0/8 is a private range that an admin or DHCP server hands out, not self-assigned. 0.0.0.0 means no address; the client uses it only as the source of its DHCPDISCOVER.",
+ q:[{t:"What is a result when the DHCP servers are not operational in a network? Choices: Workstations are assigned with the IP address 127.0.0.1. Workstations are assigned with IP addresses in the 169.254.0.0/16 network. Workstations are assigned with IP addresses in the 10.0.0.0/8 network. Workstations are assigned with the IP address 0.0.0.0. (Give the network.)"},
+    {t:"A Windows PC can't reach any DHCP server. Which address range does it give itself?"}],
+ h:["The PC assigns itself an address; the range is called APIPA.", "169.___.0.0/16"],
+ alts:['127.0.0.1', '0.0.0.0']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
