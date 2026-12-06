@@ -1644,7 +1644,14 @@ const CP3_CARDS=[
  q:[{t:"What is an advantage of configuring a Cisco router as a relay agent? Choices: It reduces the response time from a DHCP server. It can provide relay services for multiple UDP services. It will allow DHCPDISCOVER messages to pass without alteration. It can forward both broadcast and multicast messages on behalf of clients."},
     {t:"Besides DHCP, what else can ip helper-address relay?"}],
  h:["ip helper-address isn't only for DHCP.", "DHCP, DNS and TFTP all ride on the same transport protocol."],
- alts:['reduces DHCP response time', 'forwards broadcast and multicast']}
+ alts:['reduces DHCP response time', 'forwards broadcast and multicast']},
+{id:"cp3-13",a:"DHCPREQUEST",topic:"DHCPv4",ok:["dhcprequest","request","dhcp request","c"],
+ does:"After the server's DHCPOFFER (Step 2), the client replies with a DHCPREQUEST (Step 3): yes, I want that offered address. The server then confirms with DHCPACK (Step 4).",
+ why:"DHCPACK is sent by the server, not the host. DHCPOFFER is what the host just received. DHCPDISCOVER is Step 1, already done before any offer arrives.",
+ q:[{t:"Which message does an IPv4 host use to reply when it receives a DHCPOFFER message from a DHCP server? Choices: DHCPACK, DHCPOFFER, DHCPREQUEST, DHCPDISCOVER."},
+    {t:"In DORA, what does the client send right after it gets an OFFER?"}],
+ h:["D-O-R-A: what comes after O?", "The client asks for the address it was offered."],
+ alts:['DHCPACK', 'DHCPDISCOVER']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
