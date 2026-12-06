@@ -1651,7 +1651,21 @@ const CP3_CARDS=[
  q:[{t:"Which message does an IPv4 host use to reply when it receives a DHCPOFFER message from a DHCP server? Choices: DHCPACK, DHCPOFFER, DHCPREQUEST, DHCPDISCOVER."},
     {t:"In DORA, what does the client send right after it gets an OFFER?"}],
  h:["D-O-R-A: what comes after O?", "The client asks for the address it was offered."],
- alts:['DHCPACK', 'DHCPDISCOVER']}
+ alts:['DHCPACK', 'DHCPDISCOVER']},
+{id:"cp3-14",a:"67",topic:"DHCP ports",ok:["67","udp 67","port 67","udp port 67"],
+ does:"DHCPv4 uses UDP 67 for the server side: clients and relay agents send to port 67 on the DHCP server.",
+ why:"80 is HTTP (web), 53 is DNS, 23 is Telnet. DHCPv4 is the pair 67 (server) and 68 (client).",
+ q:[{t:"A company uses DHCP to manage IP address deployment for employee workstations. The IT department deploys multiple DHCP servers in the data center and uses DHCP relay agents to facilitate the DHCP requests from workstations. Which two UDP ports are used to forward DHCP traffic? (Choose two.) Choices: 80, 67, 68, 53, 23. (Name the server port.)"},
+    {t:"Which UDP port does a DHCPv4 server listen on?"}],
+ h:["Server = the lower of the pair.", "6_ and 6_+1."],
+ alts:['53', '80']},
+{id:"cp3-15",a:"68",topic:"DHCP ports",ok:["68","udp 68","port 68","udp port 68"],
+ does:"DHCPv4 uses UDP 68 for the client side: the server's OFFER and ACK go to port 68 on the client.",
+ why:"80 is HTTP (web), 53 is DNS, 23 is Telnet. DHCPv4 is the pair 67 (server) and 68 (client). Don't mix up DHCPv6: 546 client, 547 server.",
+ q:[{t:"A company uses DHCP to manage IP address deployment for employee workstations. The IT department deploys multiple DHCP servers in the data center and uses DHCP relay agents to facilitate the DHCP requests from workstations. Which two UDP ports are used to forward DHCP traffic? (Choose two.) Choices: 80, 67, 68, 53, 23. (Name the client port.)"},
+    {t:"Which UDP port does a DHCPv4 client listen on?"}],
+ h:["Client = the higher of the pair.", "One more than the server port."],
+ alts:['23', '546']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
