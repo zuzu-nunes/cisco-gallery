@@ -1770,7 +1770,14 @@ const CP3_CARDS=[
  q:[{t:"Match the FHRP protocols to the appropriate description: HSRP, VRRP, GLBP. Choices: An open standard FHRP that provides redundancy through use of a virtual routers master and one or more backups. A Cisco proprietary FHRP that provides redundancy through use of an active device and standby device. A Cisco proprietary FHRP that provides load sharing in addition to redundancy."},
     {t:"Which FHRP is the open standard, and what are its router roles called?"}],
  h:["The name holds the clue: Hot Standby, Load Balancing.", "Master/backup = the open standard one."],
- alts:['HSRP open standard', 'VRRP load sharing']}
+ alts:['HSRP open standard', 'VRRP load sharing']},
+{id:"cp3-31",a:"fails, no hellos, standby takes role, assumes virtual IP and MAC",topic:"HSRP",ok:["fails, no hellos, standby takes role, assumes virtual ip and mac","forwarding router fails, standby stops seeing hellos, standby assumes role, new forwarding router assumes ip and mac"],
+ does:"HSRP failover order: 1 the forwarding router fails, 2 the standby router stops seeing hello messages from it, 3 the standby router assumes the role of the forwarding router, 4 the new forwarding router assumes both the IP and MAC addresses of the virtual router.",
+ why:"Cause before effect: the failure has to happen before hellos stop, the standby only takes over after the hold timer runs out on missing hellos, and it can only take the virtual IP/MAC once it's the forwarding router.",
+ q:[{t:"Match the step number to the sequence of stages that occur during the HSRP failover process (Step 1 to Step 4). Choices: The standby router stops seeing hello messages from the forwarding router. The forwarding router fails. The new forwarding router assumes both the IP and MAC addresses of the virtual router. The standby router assumes the role of the forwarding router."},
+    {t:"In HSRP failover, what tells the standby router that the active router is gone?"}],
+ h:["Something has to break first.", "Fail, silence, take over, take the virtual addresses."],
+ alts:['standby takes role, then router fails', 'assumes IP/MAC before taking role']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
