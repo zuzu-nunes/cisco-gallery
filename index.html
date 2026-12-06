@@ -1686,7 +1686,14 @@ const CP3_CARDS=[
  q:[{t:"Which statement is true about DHCP operation? Choices: If the client receives several DHCPOFFER messages from different servers, it sends a unicast DHCPREQUEST message to the server from which it chooses to obtain the IP information. A client must wait for lease expiration before it sends another DHCPREQUEST message. When a device that is configured to use DHCP boots, the client broadcasts a DHCPDISCOVER message to identify any available DHCP servers on the network. The DHCPDISCOVER message contains the IP address and subnet mask to be assigned, the IP address of the DNS server, and the IP address of the default gateway."},
     {t:"When several servers send OFFERs, is the client's DHCPREQUEST unicast or broadcast, and why?"}],
  h:["Step 1 of DORA, sent to everyone.", "The Discover asks; it doesn't carry the answers."],
- alts:['unicast DHCPREQUEST to the chosen server', 'wait for lease expiration']}
+ alts:['unicast DHCPREQUEST to the chosen server', 'wait for lease expiration']},
+{id:"cp3-19",a:"FF-FF-FF-FF-FF-FF and 255.255.255.255",topic:"DHCPv4",ok:["ff-ff-ff-ff-ff-ff and 255.255.255.255","ffff.ffff.ffff and 255.255.255.255","broadcast mac and 255.255.255.255","broadcast and broadcast","both broadcast","c"],
+ does:"Lease 5 days, gone 7 days: the lease expired, so the PC starts over with a DHCPDISCOVER. It knows nothing, so both destinations are broadcast: Layer 2 FF-FF-FF-FF-FF-FF, Layer 3 255.255.255.255.",
+ why:"Any choice with the DHCP server's MAC or IPv4 address is wrong: the PC has no lease and hasn't heard from any server yet, so it can't know them. Same idea as cp3-11.",
+ q:[{t:"A company uses DHCP servers to dynamically assign IPv4 addresses to employee workstations. The address lease duration is set as 5 days. An employee returns to the office after an absence of one week. When the employee boots the workstation, it sends a message to obtain an IP address. Which Layer 2 and Layer 3 destination addresses will the message contain? Choices: both MAC and IPv4 addresses of the DHCP server, FF-FF-FF-FF-FF-FF and IPv4 address of the DHCP server, FF-FF-FF-FF-FF-FF and 255.255.255.255, MAC address of the DHCP server and 255.255.255.255."},
+    {t:"A DHCP lease has expired. What Layer 2 and Layer 3 destination does the client's next DHCPDISCOVER use?"}],
+ h:["7 days > 5 days: the lease is gone, start at Step 1.", "Broadcast at both layers: all F's and all 255's."],
+ alts:['FF-FF-FF-FF-FF-FF and IPv4 address of the DHCP server', 'both MAC and IPv4 addresses of the DHCP server']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
