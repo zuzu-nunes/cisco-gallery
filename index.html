@@ -1828,7 +1828,14 @@ const CP4_CARDS=[
  q:[{t:"Refer to the exhibit (IP phone and PC daisy-chained on port FastEthernet0/2). Port Fa0/2 has already been configured appropriately. The IP phone and PC work properly. Which switch configuration would be most appropriate for port Fa0/2 if the network administrator has the following goals? No one is allowed to disconnect the IP phone or the PC and connect some other wired device. If a different device is connected, port Fa0/2 is shut down. The switch should automatically detect the MAC address of the IP phone and the PC and add those addresses to the running configuration. Choices: port-security + maximum 2 + mac-address sticky, port-security + maximum 2 + mac-address sticky + violation restrict, mac-address sticky + maximum 2, port-security + mac-address sticky."},
     {t:"A phone and PC share one switch port. Which port-security commands allow both, learn them automatically, and shut the port on any other device?"}],
  h:["Default violation mode is already shutdown.", "Default maximum is 1 MAC; you have two devices."],
- alts:['port-security + maximum 2 + mac-address sticky + violation restrict', 'port-security + mac-address sticky']}
+ alts:['port-security + maximum 2 + mac-address sticky + violation restrict', 'port-security + mac-address sticky']},
+{id:"cp4-06",a:"Preventing rogue switches from being added to the network",topic:"STP security",ok:["preventing rogue switches","rogue switches","prevent rogue switches","d"],
+ does:"PortFast ports face end devices (PCs, printers), which never send BPDUs; only switches do. BPDU guard err-disables the port the moment a BPDU arrives, so a rogue switch plugged into a wall jack gets shut out.",
+ why:"Layer 2 loop protection is STP's general job, not the security benefit asked about. Buffer overflow has nothing to do with BPDUs. Enforcing root bridge placement is root guard: BPDU guard = no switches here at all, root guard = switches OK but none can become root.",
+ q:[{t:"What security benefit is gained from enabling BPDU guard on PortFast enabled interfaces? Choices: Protecting against Layer 2 loops, Preventing buffer overflow attacks, Enforcing the placement of root bridges, Preventing rogue switches from being added to the network."},
+    {t:"Why enable BPDU guard on PortFast access ports?"}],
+ h:["Only switches send BPDUs.", "Root bridge placement is a different guard."],
+ alts:['Enforcing the placement of root bridges', 'Protecting against Layer 2 loops']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
