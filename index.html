@@ -1856,7 +1856,14 @@ const CP4_CARDS=[
  q:[{t:"Which type of wireless network is suitable for providing wireless access to a city or district? Choices: Wireless metropolitan-area network, Wireless local-area network, Wireless personal-area network, Wireless wide-area network."},
     {t:"What wireless network type sits between a WLAN and a WWAN in size and covers a city?"}],
  h:["Metro = city.", "Bigger than a campus, smaller than a country."],
- alts:['Wireless wide-area network', 'Wireless local-area network']}
+ alts:['Wireless wide-area network', 'Wireless local-area network']},
+{id:"cp4-10",a:"Accounting",topic:"AAA",ok:["accounting","c"],
+ does:"Accounting is the AAA log book: it records which EXEC and configuration commands a user ran, when they logged in and out, and for how long.",
+ why:"Authentication = who are you (login check). Authorization = what can you do (allows/blocks commands, doesn't log them). 802.1X = port-based authentication: a device proves who it is before the switch port passes its traffic. Logs/records/tracks = Accounting.",
+ q:[{t:"Which access control component, implementation, or protocol logs EXEC and configuration commands configured by a user? Choices: Authentication, Authorization, Accounting, 802.1X."},
+    {t:"Which AAA component keeps a record of the commands an administrator typed?"}],
+ h:["The key word is logs.", "Who are you / what can you do / what did you do."],
+ alts:['802.1X', 'Authorization']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
