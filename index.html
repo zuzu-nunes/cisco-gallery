@@ -1821,7 +1821,14 @@ const CP4_CARDS=[
  q:[{t:"On a Cisco 3504 WLC Summary page (Advanced > Summary), which tab allows a network administrator to access and configure a WLAN for a specific security option such as WPA2? Choices: SECURITY, MANAGEMENT, WIRELESS, WLANs."},
     {t:"On a Cisco WLC, where do you set WPA2 for one particular SSID?"}],
  h:["Security is set per wireless network, not controller-wide.", "The question names the thing you're configuring."],
- alts:['SECURITY', 'WIRELESS']}
+ alts:['SECURITY', 'WIRELESS']},
+{id:"cp4-05",a:"switchport port-security, switchport port-security maximum 2, switchport port-security mac-address sticky",topic:"Port security",ok:["a","port-security maximum 2 mac-address sticky"],
+ does:"switchport port-security turns port security on, maximum 2 allows both the IP phone and the PC, and mac-address sticky learns their MAC addresses into the running configuration. No violation command is needed because shutdown is already the default violation mode.",
+ why:"Adding violation restrict only drops and logs bad traffic, the port stays up (the goal says shut down). Leaving out plain switchport port-security means it's never enabled. Leaving out maximum 2 keeps the default of 1 MAC, so phone + PC would trip it.",
+ q:[{t:"Refer to the exhibit (IP phone and PC daisy-chained on port FastEthernet0/2). Port Fa0/2 has already been configured appropriately. The IP phone and PC work properly. Which switch configuration would be most appropriate for port Fa0/2 if the network administrator has the following goals? No one is allowed to disconnect the IP phone or the PC and connect some other wired device. If a different device is connected, port Fa0/2 is shut down. The switch should automatically detect the MAC address of the IP phone and the PC and add those addresses to the running configuration. Choices: port-security + maximum 2 + mac-address sticky, port-security + maximum 2 + mac-address sticky + violation restrict, mac-address sticky + maximum 2, port-security + mac-address sticky."},
+    {t:"A phone and PC share one switch port. Which port-security commands allow both, learn them automatically, and shut the port on any other device?"}],
+ h:["Default violation mode is already shutdown.", "Default maximum is 1 MAC; you have two devices."],
+ alts:['port-security + maximum 2 + mac-address sticky + violation restrict', 'port-security + mac-address sticky']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
