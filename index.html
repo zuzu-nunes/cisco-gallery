@@ -1835,7 +1835,21 @@ const CP4_CARDS=[
  q:[{t:"What security benefit is gained from enabling BPDU guard on PortFast enabled interfaces? Choices: Protecting against Layer 2 loops, Preventing buffer overflow attacks, Enforcing the placement of root bridges, Preventing rogue switches from being added to the network."},
     {t:"Why enable BPDU guard on PortFast access ports?"}],
  h:["Only switches send BPDUs.", "Root bridge placement is a different guard."],
- alts:['Enforcing the placement of root bridges', 'Protecting against Layer 2 loops']}
+ alts:['Enforcing the placement of root bridges', 'Protecting against Layer 2 loops']},
+{id:"cp4-07",a:"Ensure that the wireless NIC is enabled",topic:"WLAN troubleshooting",ok:["wireless nic is enabled","nic enabled","enable the nic","a"],
+ does:"First wireless check: is the wireless NIC (Network Interface Card) turned on? Airplane mode, a Wi-Fi switch, or a disabled adapter means no connection at all.",
+ why:"Frequency is scanned automatically by the NIC, there's no 'network media' setting on a laptop, and laptop antennas are built in. The first steps are the basics: is Wi-Fi on, and is it on the right network.",
+ q:[{t:"A laptop cannot connect to a wireless access point. Which two troubleshooting steps should be taken first? (Choose two.) Answer 1 of 2. Choices: Ensure that the wireless NIC is enabled, Ensure that the NIC is configured for the proper frequency, Ensure that the correct network media is selected, Ensure that the wireless SSID is chosen, Ensure that the laptop antenna is attached."},
+    {t:"Laptop won't join Wi-Fi: what is the first hardware/software check on the laptop itself?"}],
+ h:["Is Wi-Fi even turned on?", "Airplane mode is the classic culprit."],
+ alts:['Ensure that the correct network media is selected', 'Ensure that the laptop antenna is attached']},
+{id:"cp4-08",a:"Ensure that the wireless SSID is chosen",topic:"WLAN troubleshooting",ok:["wireless ssid is chosen","ssid chosen","correct ssid","ssid","d"],
+ does:"Second first-step check: the laptop must be joined to the right network name (SSID, Service Set Identifier). Wrong SSID or none selected = it never reaches the AP.",
+ why:"Frequency is scanned automatically, there's no 'network media' setting, and laptop antennas are built in. Wi-Fi on + right network name are the quick checks to do first.",
+ q:[{t:"A laptop cannot connect to a wireless access point. Which two troubleshooting steps should be taken first? (Choose two.) Answer 2 of 2. Choices: Ensure that the wireless NIC is enabled, Ensure that the NIC is configured for the proper frequency, Ensure that the correct network media is selected, Ensure that the wireless SSID is chosen, Ensure that the laptop antenna is attached."},
+    {t:"Wi-Fi is on but the laptop still can't reach the AP: what network setting do you check first?"}],
+ h:["Am I on the right network?", "It's the network's name."],
+ alts:['Ensure that the NIC is configured for the proper frequency', 'Ensure that the correct network media is selected']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
