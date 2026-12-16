@@ -1863,7 +1863,14 @@ const CP4_CARDS=[
  q:[{t:"Which access control component, implementation, or protocol logs EXEC and configuration commands configured by a user? Choices: Authentication, Authorization, Accounting, 802.1X."},
     {t:"Which AAA component keeps a record of the commands an administrator typed?"}],
  h:["The key word is logs.", "Who are you / what can you do / what did you do."],
- alts:['802.1X', 'Authorization']}
+ alts:['802.1X', 'Authorization']},
+{id:"cp4-11",a:"Enterprise",topic:"Wireless security",ok:["enterprise","wpa2-enterprise","c"],
+ does:"WPA2/WPA3 Enterprise sends each user's login to a RADIUS server (802.1X). Everyone has their own username and password, and IT can cut off one person without changing everyone's key.",
+ why:"Personal = one PSK (pre-shared key, the Wi-Fi password) for everyone, no server, used at home. WEP = old broken encryption with one shared key. Shared key = same idea, no server. Personal = password at home, Enterprise = RADIUS server at a company.",
+ q:[{t:"What is a wireless security mode that requires a RADIUS server to authenticate wireless users? Choices: Personal, WEP, Enterprise, Shared key."},
+    {t:"Which WPA2 mode authenticates each user individually against a RADIUS server?"}],
+ h:["Home or company?", "A dedicated server = big organization."],
+ alts:['Personal', 'WEP']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
