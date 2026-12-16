@@ -1800,7 +1800,14 @@ const CP4_CARDS=[
  q:[{t:"Which component of AAA is used to determine which resources a user can access and which operations the user is allowed to perform? Choices: Authorization, Accounting, Auditing, Authentication."},
     {t:"Which AAA component controls what an already-logged-in user is permitted to do?"}],
  h:["Authentication = who are you; this one = what can you do.", "It's about permissions, not logs."],
- alts:['Authentication', 'Accounting']}
+ alts:['Authentication', 'Accounting']},
+{id:"cp4-02",a:"Authentication proves identity, Authorization sets permissions, Accounting records activity",topic:"AAA",ok:["a2 b3 c1","a-2 b-3 c-1","authentication proves identity, authorization sets permissions, accounting records activity"],
+ does:"Authentication = proves that users are who they say they are. Authorization = determines what resources users can access or the operations they are allowed to perform. Accounting = records what users do and what they access.",
+ why:"Same order as you log in: first prove who you are (authentication), then get your permissions (authorization), then everything you do is logged (accounting).",
+ q:[{t:"Match each functional component of AAA with its description (Authorization, Authentication, Accounting). Choices: Records what users do and what they access, Determines what resources users can access or the operations they are allowed to perform, Proves that users are who they say they are."},
+    {t:"Which AAA component proves identity, which grants permissions, and which keeps the log?"}],
+ h:["Who are you? What can you do? What did you do?", "Accounting = the log book."],
+ alts:['Authorization proves identity, Authentication sets permissions, Accounting records activity', 'Accounting proves identity, Authorization sets permissions, Authentication records activity']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
