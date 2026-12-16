@@ -1793,13 +1793,23 @@ const CP3_CARDS=[
  h:["Look for ICMP hiding in the name.", "I-R-D-P: ICMP Router Discovery Protocol."],
  alts:['VRRPv2', 'HSRP for IPv6']}
 ];
+const CP4_CARDS=[
+{id:"cp4-01",a:"Authorization",topic:"AAA",ok:["authorization","a"],
+ does:"Authorization is the AAA component that decides which resources a user can access and which operations (commands) they are allowed to perform once they're logged in.",
+ why:"Authentication proves who you are (username/password), Accounting records what you did (logs), and Auditing isn't one of the three A's at all. Order: who are you? then what can you do? then what did you do?",
+ q:[{t:"Which component of AAA is used to determine which resources a user can access and which operations the user is allowed to perform? Choices: Authorization, Accounting, Auditing, Authentication."},
+    {t:"Which AAA component controls what an already-logged-in user is permitted to do?"}],
+ h:["Authentication = who are you; this one = what can you do.", "It's about permissions, not logs."],
+ alts:['Authentication', 'Accounting']}
+];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
 {id:"m2",short:"Module 2",name:"Module 2: Switching Concepts",cards:M2_CARDS,ws:M2_WS,lessons:M2_LESSONS,note:"Ports 1-20 worksheet"},
 {id:"cp1",short:"Checkpoint 1",name:"Checkpoint Review: Switching Concepts, VLANs and Inter-VLAN Routing",cards:CP1_CARDS,ws:[],lessons:[],note:"Exam practice questions"},
 {id:"cp2",short:"Checkpoint 2",name:"Checkpoint Review: Redundant Networks (STP and EtherChannel)",cards:CP2_CARDS,ws:[],lessons:[],note:"Exam practice questions"},
 {id:"m79",short:"Modules 7-9",name:"Modules 7-9: DHCP, IPv6 and FHRPs",cards:M79_CARDS,ws:[],lessons:M79_LESSONS,note:"Ports 1-14 DHCPv4 · 15-24 IPv6 · 25-29 FHRPs",exam:"Checkpoint exam: 33 questions, 70% to pass."},
-{id:"cp3",short:"Checkpoint 3",name:"Checkpoint Review: Available and Reliable Networks (DHCP, SLAAC and FHRP)",cards:CP3_CARDS,ws:[],lessons:[],note:"Exam practice questions"}
+{id:"cp3",short:"Checkpoint 3",name:"Checkpoint Review: Available and Reliable Networks (DHCP, SLAAC and FHRP)",cards:CP3_CARDS,ws:[],lessons:[],note:"Exam practice questions"},
+{id:"cp4",short:"Checkpoint 4",name:"Checkpoint Review: L2 Security and WLANs",cards:CP4_CARDS,ws:[],lessons:[],note:"Exam practice questions"}
 ];
 const CARDS=MODULES.flatMap(m=>m.cards.map((c,i)=>{c.n=i+1;c.mod=m;return c}));
 const BYID=Object.fromEntries(CARDS.map(c=>[c.id,c]));
