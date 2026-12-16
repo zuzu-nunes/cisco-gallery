@@ -1807,7 +1807,14 @@ const CP4_CARDS=[
  q:[{t:"Match each functional component of AAA with its description (Authorization, Authentication, Accounting). Choices: Records what users do and what they access, Determines what resources users can access or the operations they are allowed to perform, Proves that users are who they say they are."},
     {t:"Which AAA component proves identity, which grants permissions, and which keeps the log?"}],
  h:["Who are you? What can you do? What did you do?", "Accounting = the log book."],
- alts:['Authorization proves identity, Authentication sets permissions, Accounting records activity', 'Accounting proves identity, Authorization sets permissions, Authentication records activity']}
+ alts:['Authorization proves identity, Authentication sets permissions, Accounting records activity', 'Accounting proves identity, Authorization sets permissions, Authentication records activity']},
+{id:"cp4-03",a:"Automatic trunking (DTP) enabled on all ports by default",topic:"VLAN attacks",ok:["automatic trunking","automatic trunking port feature","dtp","auto trunking","b"],
+ does:"By default switch ports run DTP (Dynamic Trunking Protocol) and can negotiate to become trunks. An attacker sends DTP messages, turns their port into a trunk, and a trunk carries every VLAN, so they can hop into VLANs they don't belong to.",
+ why:"Duplex (full/half) and mixed bandwidth (speed) have nothing to do with VLANs. Limited CAM table size is the MAC address flooding attack, a different one. Fix: switchport mode access + switchport nonegotiate on user-facing ports.",
+ q:[{t:"Which feature on a switch makes it vulnerable to VLAN hopping attacks? Choices: The mixed duplex mode enabled for all ports by default, The automatic trunking port feature enabled for all ports by default, Mixed port bandwidth support enabled for all ports by default, The limited size of content-addressable memory space."},
+    {t:"What default switch behavior lets an attacker turn their access port into a trunk and reach other VLANs?"}],
+ h:["To reach many VLANs you need a link that carries many VLANs.", "DTP negotiates this automatically."],
+ alts:['The limited size of content-addressable memory space', 'The mixed duplex mode enabled for all ports by default']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
