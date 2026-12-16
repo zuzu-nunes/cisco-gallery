@@ -1849,7 +1849,14 @@ const CP4_CARDS=[
  q:[{t:"A laptop cannot connect to a wireless access point. Which two troubleshooting steps should be taken first? (Choose two.) Answer 2 of 2. Choices: Ensure that the wireless NIC is enabled, Ensure that the NIC is configured for the proper frequency, Ensure that the correct network media is selected, Ensure that the wireless SSID is chosen, Ensure that the laptop antenna is attached."},
     {t:"Wi-Fi is on but the laptop still can't reach the AP: what network setting do you check first?"}],
  h:["Am I on the right network?", "It's the network's name."],
- alts:['Ensure that the NIC is configured for the proper frequency', 'Ensure that the correct network media is selected']}
+ alts:['Ensure that the NIC is configured for the proper frequency', 'Ensure that the correct network media is selected']},
+{id:"cp4-09",a:"Wireless metropolitan-area network",topic:"Wireless network types",ok:["wireless metropolitan-area network","wman","metropolitan","a"],
+ does:"A WMAN (Wireless Metropolitan-Area Network) covers a city or district. Metro-politan = city, like a metro train.",
+ why:"Size ladder: WPAN = a few meters (Bluetooth), WLAN = home/office/campus (Wi-Fi), WMAN = city, WWAN = countries/continents (cellular, satellite).",
+ q:[{t:"Which type of wireless network is suitable for providing wireless access to a city or district? Choices: Wireless metropolitan-area network, Wireless local-area network, Wireless personal-area network, Wireless wide-area network."},
+    {t:"What wireless network type sits between a WLAN and a WWAN in size and covers a city?"}],
+ h:["Metro = city.", "Bigger than a campus, smaller than a country."],
+ alts:['Wireless wide-area network', 'Wireless local-area network']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
