@@ -1814,7 +1814,14 @@ const CP4_CARDS=[
  q:[{t:"Which feature on a switch makes it vulnerable to VLAN hopping attacks? Choices: The mixed duplex mode enabled for all ports by default, The automatic trunking port feature enabled for all ports by default, Mixed port bandwidth support enabled for all ports by default, The limited size of content-addressable memory space."},
     {t:"What default switch behavior lets an attacker turn their access port into a trunk and reach other VLANs?"}],
  h:["To reach many VLANs you need a link that carries many VLANs.", "DTP negotiates this automatically."],
- alts:['The limited size of content-addressable memory space', 'The mixed duplex mode enabled for all ports by default']}
+ alts:['The limited size of content-addressable memory space', 'The mixed duplex mode enabled for all ports by default']},
+{id:"cp4-04",a:"WLANs",topic:"WLC configuration",ok:["wlans","wlan","d"],
+ does:"The WLANs tab on a Cisco 3504 WLC (Wireless LAN Controller) lists every wireless network (SSID). Click a WLAN ID, open its Security sub-tab, and choose WPA2 there: security is set inside each WLAN.",
+ why:"The SECURITY tab is controller-wide (RADIUS servers, ACLs), WIRELESS is the access points and radios, MANAGEMENT is how you manage the WLC itself (HTTP/HTTPS, SNMP, SSH). The question says configure a WLAN, so pick the tab with that name.",
+ q:[{t:"On a Cisco 3504 WLC Summary page (Advanced > Summary), which tab allows a network administrator to access and configure a WLAN for a specific security option such as WPA2? Choices: SECURITY, MANAGEMENT, WIRELESS, WLANs."},
+    {t:"On a Cisco WLC, where do you set WPA2 for one particular SSID?"}],
+ h:["Security is set per wireless network, not controller-wide.", "The question names the thing you're configuring."],
+ alts:['SECURITY', 'WIRELESS']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
