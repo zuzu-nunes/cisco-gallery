@@ -1877,7 +1877,14 @@ const CP4_CARDS=[
  q:[{t:"Which protocol can be used to monitor the network? Choices: DHCP, RADIUS, AAA, SNMP."},
     {t:"Which protocol lets a management station poll devices and receive traps?"}],
  h:["Look for Management in the name.", "Devices send traps to it."],
- alts:['RADIUS', 'AAA']}
+ alts:['RADIUS', 'AAA']},
+{id:"cp4-13",a:"Clients will have to manually identify the SSID to connect to the network",topic:"Wireless security",ok:["clients will have to manually identify the ssid","manually identify the ssid","manually enter the ssid","c"],
+ does:"SSID cloaking stops the AP from advertising its network name in beacons, so it doesn't show in the normal Wi-Fi list. A client has to type the SSID in by hand to connect, which keeps casual users from even seeing it.",
+ why:"Not 'very difficult to discover': the SSID still travels in clients' probe/association frames, so a sniffer finds it in seconds. Not the best way to secure Wi-Fi: that's WPA2/WPA3 encryption (Enterprise + RADIUS even better). Free public Wi-Fi wants its SSID seen, so it would never cloak.",
+ q:[{t:"What is an advantage of SSID cloaking? Choices: SSIDs are very difficult to discover because APs do not broadcast them, It is the best way to secure a wireless network, Clients will have to manually identify the SSID to connect to the network, It provides free Internet access in public locations where knowing the SSID is of no concern."},
+    {t:"What changes for a client when the AP stops broadcasting its SSID?"}],
+ h:["The network disappears from the Wi-Fi list.", "Hidden from casual users, not from sniffers."],
+ alts:['SSIDs are very difficult to discover because APs do not broadcast them', 'It is the best way to secure a wireless network']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
