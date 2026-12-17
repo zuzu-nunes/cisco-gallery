@@ -1934,7 +1934,14 @@ const CP4_CARDS=[
  why:"All three are out-of-the-box defaults: admin password, network name, Wi-Fi key. Beacon time and antenna frequency are performance/radio settings, not security. The client OS password is on the laptop, not the AP.",
  q:[{t:"Which three parameters would need to be changed if best practices are being implemented for a home wireless AP? (Choose three.) Answer 3 of 3. Choices: Wireless beacon time, Wireless client operating system password, AP password, Antenna frequency, SSID, Wireless network password."},{t:"Which key do users type to join the home Wi-Fi and should be changed from the default?"}],
  h:["What guests type to join.", "It's printed on the router sticker by default."],
- alts:["Wireless client operating system password", "Antenna frequency"]}
+ alts:["Wireless client operating system password", "Antenna frequency"]},
+{id:"cp4-22",a:"The port violation mode is the default for any port that has port security enabled",topic:"Port security",ok:["the port violation mode is the default", "violation mode is the default", "default violation mode", "b"],
+ does:"Violation Mode: Shutdown is the default violation mode for any port with port security enabled (same reason Q5 needed no violation command).",
+ why:"Port Status is Secure-up and Security Violation Count is 0, so the port has NOT been shut down (it would say Secure-shutdown); Shutdown is just the plan. Total MAC Addresses = 1, so one device, not two (Maximum = 2 is only the limit). Maximum 2 is what the admin set, not the most a port supports. Setting (Violation Mode, Maximum) vs what's happening now (Port Status, Total).",
+ q:[{t:"Refer to the exhibit (show port-security interface fastethernet 0/3 on ATC_S2: Port Security Enabled, Port Status Secure-up, Violation Mode Shutdown, Aging Time 0 mins, Maximum MAC Addresses 2, Total MAC Addresses 1, Configured MAC Addresses 0, Sticky MAC Addresses 1, Last Source Address 00D0.D3B6.C26B:10, Security Violation Count 0). What can be determined about port security from the information that is shown? Choices: The port has the maximum number of MAC addresses that is supported by a Layer 2 switch port which is configured for port security, The port violation mode is the default for any port that has port security enabled, The port has two attached devices, The port has been shut down."},
+    {t:"In show port-security output, which line tells you the port is actually working, and which one is only the violation plan?"}],
+ h:["Maximum = allowed, Total = actually there.", "Secure-up means it's working; Shutdown here is only the mode."],
+ alts:["The port has been shut down", "The port has two attached devices"]}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
