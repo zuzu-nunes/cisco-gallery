@@ -1948,7 +1948,14 @@ const CP4_CARDS=[
  q:[{t:"The company handbook states that employees cannot have microwave ovens in their offices. Instead, all employees must use the microwave ovens located in the employee cafeteria. What wireless security risk is the company trying to avoid? Choices: Accidental interference, Improperly configured devices, Rogue access points, Interception of data."},
     {t:"Which household appliances can cause accidental interference with 2.4 GHz Wi-Fi?"}],
  h:["Microwaves run at 2.4 GHz.", "Nobody is attacking on purpose."],
- alts:["Interception of data", "Rogue access points"]}
+ alts:["Interception of data", "Rogue access points"]},
+{id:"cp4-24",a:"RADIUS",topic:"AAA",ok:["radius", "remote authentication dial-in user service", "d"],
+ does:"RADIUS (Remote Authentication Dial-In User Service) is the server that carries out AAA: the WLC passes each wireless user's username and password to it to be checked. It's what WPA2/WPA3 Enterprise mode uses.",
+ why:"AAA is the framework (the idea), not a server you install; RADIUS is the server that does it. SNMP monitors devices. NAT translates private IPs to a public IP. Username + password checked by a server = RADIUS = Enterprise mode.",
+ q:[{t:"A network administrator of a college is configuring the WLAN user authentication process. Wireless users are required to enter username and password credentials that will be verified by a server. Which server would provide such service? Choices: SNMP, AAA, NAT, RADIUS."},
+    {t:"Which server checks wireless users' usernames and passwords in WPA2-Enterprise?"}],
+ h:["Q10: Enterprise mode requires a ___ server.", "AAA is the idea, not the server."],
+ alts:["AAA", "SNMP"]}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
