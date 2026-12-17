@@ -1997,7 +1997,14 @@ const CP4_CARDS=[
  q:[{t:"Which wireless network topology would be used by network engineers to provide a wireless network for an entire college building? Choices: Ad hoc, Hotspot, Infrastructure, Mixed mode."},
     {t:"Which wireless topology uses access points connected to the wired network?"}],
  h:["Lots of APs wired into the network.", "Ad hoc has no AP at all."],
- alts:["Ad hoc", "Mixed mode"]}
+ alts:["Ad hoc", "Mixed mode"]},
+{id:"cp4-31",a:"VLAN double-tagging",topic:"VLAN attacks",ok:["vlan double-tagging", "double-tagging", "double tagging", "b"],
+ does:"Double-tagging: the attacker sends a frame with two 802.1Q tags, outer = native VLAN, inner = victim VLAN. The first switch strips the outer tag and forwards it on the trunk; the next switch reads the inner tag and delivers it to the victim's VLAN. An unused native VLAN means no attacker port can use it as the outer tag.",
+ why:"DTP spoofing is fixed by disabling DTP / manual trunking, not the native VLAN. DHCP starvation and DHCP spoofing are DHCP attacks, fixed by DHCP snooping and port security.",
+ q:[{t:"Which type of VLAN-hopping attack may be prevented by designating an unused VLAN as the native VLAN? Choices: DTP spoofing, VLAN double-tagging, DHCP starvation, DHCP spoofing."},
+    {t:"Which VLAN attack abuses the native VLAN with two 802.1Q tags?"}],
+ h:["Two tags on one frame.", "The outer tag must be the native VLAN."],
+ alts:["DTP spoofing", "DHCP spoofing"]}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
