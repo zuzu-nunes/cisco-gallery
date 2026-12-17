@@ -1941,7 +1941,14 @@ const CP4_CARDS=[
  q:[{t:"Refer to the exhibit (show port-security interface fastethernet 0/3 on ATC_S2: Port Security Enabled, Port Status Secure-up, Violation Mode Shutdown, Aging Time 0 mins, Maximum MAC Addresses 2, Total MAC Addresses 1, Configured MAC Addresses 0, Sticky MAC Addresses 1, Last Source Address 00D0.D3B6.C26B:10, Security Violation Count 0). What can be determined about port security from the information that is shown? Choices: The port has the maximum number of MAC addresses that is supported by a Layer 2 switch port which is configured for port security, The port violation mode is the default for any port that has port security enabled, The port has two attached devices, The port has been shut down."},
     {t:"In show port-security output, which line tells you the port is actually working, and which one is only the violation plan?"}],
  h:["Maximum = allowed, Total = actually there.", "Secure-up means it's working; Shutdown here is only the mode."],
- alts:["The port has been shut down", "The port has two attached devices"]}
+ alts:["The port has been shut down", "The port has two attached devices"]},
+{id:"cp4-23",a:"Accidental interference",topic:"Wireless threats",ok:["accidental interference", "interference", "a"],
+ does:"Microwave ovens leak RF (radio frequency) noise at 2.4 GHz, the same band Wi-Fi uses, which can drop or slow nearby wireless connections. It's not an attack, so it's accidental. Keeping microwaves in the cafeteria keeps that noise away from the offices (cordless phones and baby monitors do the same).",
+ why:"Interception of data = an attacker sniffing traffic; a microwave can't read anything. Rogue access point = an unauthorized AP plugged into the network. Improperly configured devices = network gear set up wrong; a microwave has no network settings. Appliance in the question = interference.",
+ q:[{t:"The company handbook states that employees cannot have microwave ovens in their offices. Instead, all employees must use the microwave ovens located in the employee cafeteria. What wireless security risk is the company trying to avoid? Choices: Accidental interference, Improperly configured devices, Rogue access points, Interception of data."},
+    {t:"Which household appliances can cause accidental interference with 2.4 GHz Wi-Fi?"}],
+ h:["Microwaves run at 2.4 GHz.", "Nobody is attacking on purpose."],
+ alts:["Interception of data", "Rogue access points"]}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
