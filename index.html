@@ -2032,7 +2032,14 @@ const CP4_CARDS=[
  q:[{t:"A network administrator enters the following commands on the switch SW1. SW1(config)# interface range fa0/5 - 10, SW1(config-if)# ip dhcp snooping limit rate 6. What is the effect after these commands are entered? Choices: If any of the FastEthernet ports 5 through 10 receive more than 6 DHCP messages per second the port will be shut down, FastEthernet ports 5 through 10 can receive up to 6 DHCP discovery messages per second, FastEthernet ports 5 through 10 can receive up to 6 DHCP messages per second of any type, If any of the FastEthernet ports 5 through 10 receive more than 6 DHCP messages per second the port will continue to operate and an error message will be sent to the network administrator."},
     {t:"What does ip dhcp snooping limit rate 6 limit?"}],
  h:["The command is named after what it sets.", "It counts every DHCP message type, not just DISCOVER."],
- alts:["FastEthernet ports 5 through 10 can receive up to 6 DHCP discovery messages per second", "If any of the FastEthernet ports 5 through 10 receive more than 6 DHCP messages per second, the port will continue to operate and an error message will be sent"]}
+ alts:["FastEthernet ports 5 through 10 can receive up to 6 DHCP discovery messages per second", "If any of the FastEthernet ports 5 through 10 receive more than 6 DHCP messages per second, the port will continue to operate and an error message will be sent"]},
+{id:"cp4-36",a:"Disable both protocols on all interfaces where they are not required",topic:"Device security",ok:["disable both protocols on all interfaces where they are not required", "disable both protocols", "disable where not required", "c"],
+ does:"CDP and LLDP advertise the device's model, IOS version, IP address and hostname out of every port. Best practice: turn them off wherever they aren't needed (user-facing and Internet-facing ports): no cdp enable / no cdp run, no lldp transmit + no lldp receive / no lldp run.",
+ why:"LLDP leaks the same info, so 'use LLDP instead of CDP' doesn't help. Defaults (on everywhere) are never the best practice. Enabling CDP on edge devices is backwards: the edge faces outsiders, which is exactly where discovery should be off.",
+ q:[{t:"What represents a best practice concerning discovery protocols such as CDP and LLDP on network devices? Choices: Use the open standard LLDP rather than CDP, Use the default router settings for CDP and LLDP, Disable both protocols on all interfaces where they are not required, Enable CDP on edge devices and enable LLDP on interior devices."},
+    {t:"Why should CDP and LLDP be disabled on user-facing and Internet-facing ports?"}],
+ h:["They advertise model, IOS version and IP to anyone listening.", "Keeping defaults is never the best practice."],
+ alts:["Use the open standard LLDP rather than CDP", "Use the default router settings for CDP and LLDP"]}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
