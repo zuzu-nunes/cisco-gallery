@@ -1909,7 +1909,14 @@ const CP4_CARDS=[
  q:[{t:"Which component of AAA allows an administrator to track individuals who access network resources and any changes that are made to those resources? Choices: Authentication, Accessibility, Accounting, Authorization."},
     {t:"Which AAA component would show who changed a router's configuration last night?"}],
  h:["The key word is track.", "Accessibility isn't one of the three A's."],
- alts:['Accessibility', 'Authorization']}
+ alts:['Accessibility', 'Authorization']},
+{id:"cp4-18",a:"Advanced",topic:"WLC configuration",ok:["advanced","a"],
+ does:"The Cisco 3504 WLC opens on a simple Network Summary dashboard. Clicking Advanced (top right) opens the full menu with every tab: WLANs, WIRELESS, SECURITY, MANAGEMENT and so on (that's why Q4 said Advanced > Summary).",
+ why:"Network Summary is the simple dashboard itself, not the full menu. Rogues only shows unauthorized APs/clients nearby. Access Points only lists the APs joined to the controller.",
+ q:[{t:"On a Cisco 3504 WLC dashboard, which option provides access to the full menu of features? Choices: Advanced, Rogues, Access Points, Network Summary."},
+    {t:"How do you leave the simple WLC dashboard to reach every configuration tab?"}],
+ h:["The dashboard is the simple view.", "Q4 gave the path: ___ > Summary."],
+ alts:['Network Summary', 'Access Points']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
