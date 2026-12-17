@@ -1916,7 +1916,25 @@ const CP4_CARDS=[
  q:[{t:"On a Cisco 3504 WLC dashboard, which option provides access to the full menu of features? Choices: Advanced, Rogues, Access Points, Network Summary."},
     {t:"How do you leave the simple WLC dashboard to reach every configuration tab?"}],
  h:["The dashboard is the simple view.", "Q4 gave the path: ___ > Summary."],
- alts:['Network Summary', 'Access Points']}
+ alts:['Network Summary', 'Access Points']},
+{id:"cp4-19",a:"AP password",topic:"Wireless security",ok:["ap password", "admin password", "c"],
+ does:"The AP's admin login ships with a default (admin/admin) anyone can look up. Change it so nobody can get into the AP's settings.",
+ why:"All three are out-of-the-box defaults: admin password, network name, Wi-Fi key. Beacon time and antenna frequency are performance/radio settings, not security. The client OS password is on the laptop, not the AP.",
+ q:[{t:"Which three parameters would need to be changed if best practices are being implemented for a home wireless AP? (Choose three.) Answer 1 of 3. Choices: Wireless beacon time, Wireless client operating system password, AP password, Antenna frequency, SSID, Wireless network password."},{t:"Which AP login should be changed first so strangers can't reconfigure it?"}],
+ h:["It's the AP's own login, not the laptop's.", "Defaults like admin/admin are public."],
+ alts:["Wireless client operating system password", "Wireless beacon time"]},
+{id:"cp4-20",a:"SSID",topic:"Wireless security",ok:["ssid", "network name", "e"],
+ does:"The default SSID (Linksys, NETGEAR...) advertises the brand and model, which tells an attacker the default password to try. Change it.",
+ why:"All three are out-of-the-box defaults: admin password, network name, Wi-Fi key. Beacon time and antenna frequency are performance/radio settings, not security. The client OS password is on the laptop, not the AP.",
+ q:[{t:"Which three parameters would need to be changed if best practices are being implemented for a home wireless AP? (Choose three.) Answer 2 of 3. Choices: Wireless beacon time, Wireless client operating system password, AP password, Antenna frequency, SSID, Wireless network password."},{t:"Which default broadcast name should be changed on a home AP?"}],
+ h:["The network's name.", "It gives away the brand."],
+ alts:["Antenna frequency", "Wireless beacon time"]},
+{id:"cp4-21",a:"Wireless network password",topic:"Wireless security",ok:["wireless network password", "wi-fi password", "psk", "f"],
+ does:"The Wi-Fi key (PSK in Personal mode) should be changed from the default on the sticker to a strong one.",
+ why:"All three are out-of-the-box defaults: admin password, network name, Wi-Fi key. Beacon time and antenna frequency are performance/radio settings, not security. The client OS password is on the laptop, not the AP.",
+ q:[{t:"Which three parameters would need to be changed if best practices are being implemented for a home wireless AP? (Choose three.) Answer 3 of 3. Choices: Wireless beacon time, Wireless client operating system password, AP password, Antenna frequency, SSID, Wireless network password."},{t:"Which key do users type to join the home Wi-Fi and should be changed from the default?"}],
+ h:["What guests type to join.", "It's printed on the router sticker by default."],
+ alts:["Wireless client operating system password", "Antenna frequency"]}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
