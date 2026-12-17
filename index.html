@@ -1884,7 +1884,25 @@ const CP4_CARDS=[
  q:[{t:"What is an advantage of SSID cloaking? Choices: SSIDs are very difficult to discover because APs do not broadcast them, It is the best way to secure a wireless network, Clients will have to manually identify the SSID to connect to the network, It provides free Internet access in public locations where knowing the SSID is of no concern."},
     {t:"What changes for a client when the AP stops broadcasting its SSID?"}],
  h:["The network disappears from the Wi-Fi list.", "Hidden from casual users, not from sniffers."],
- alts:['SSIDs are very difficult to discover because APs do not broadcast them', 'It is the best way to secure a wireless network']}
+ alts:['SSIDs are very difficult to discover because APs do not broadcast them', 'It is the best way to secure a wireless network']},
+{id:"cp4-14",a:"Disable DTP",topic:"VLAN attacks",ok:["disable dtp","switchport nonegotiate","a"],
+ does:"Disabling DTP (Dynamic Trunking Protocol) with switchport nonegotiate stops an attacker from negotiating their port into a trunk (the Q3 VLAN hopping hole).",
+ why:"All three are the same idea: control trunking yourself, nothing automatic or default. BPDU guard protects STP (stops rogue switches), private VLANs isolate hosts inside one VLAN (not a VLAN-hopping fix), IP Source Guard stops IP/MAC spoofing.",
+ q:[{t:"What are three techniques for mitigating VLAN attacks? (Choose three.) Answer 1 of 3. Choices: Disable DTP, Enable BPDU guard, Set the native VLAN to an unused VLAN, Use private VLANs, Enable Source Guard, Enable trunking manually."},{t:"Which command stops a switch port from negotiating a trunk with DTP?"}],
+ h:["Q3: automatic trunking was the hole.", "Turn the negotiation off."],
+ alts:['Enable BPDU guard', 'Enable Source Guard']},
+{id:"cp4-15",a:"Set the native VLAN to an unused VLAN",topic:"VLAN attacks",ok:["set the native vlan to an unused vlan","native vlan unused","change the native vlan","c"],
+ does:"Double-tagging attacks abuse the native VLAN (untagged on trunks). Moving the native VLAN to an unused VLAN means the attacker's outer tag lands nowhere useful.",
+ why:"All three are the same idea: control trunking yourself, nothing automatic or default. BPDU guard protects STP (stops rogue switches), private VLANs isolate hosts inside one VLAN (not a VLAN-hopping fix), IP Source Guard stops IP/MAC spoofing.",
+ q:[{t:"What are three techniques for mitigating VLAN attacks? (Choose three.) Answer 2 of 3. Choices: Disable DTP, Enable BPDU guard, Set the native VLAN to an unused VLAN, Use private VLANs, Enable Source Guard, Enable trunking manually."},{t:"How do you defeat a double-tagging VLAN attack?"}],
+ h:["Double-tagging relies on the native VLAN.", "Make it a VLAN nobody uses."],
+ alts:['Use private VLANs', 'Enable BPDU guard']},
+{id:"cp4-16",a:"Enable trunking manually",topic:"VLAN attacks",ok:["enable trunking manually","manual trunking","switchport mode trunk","f"],
+ does:"Configuring trunks by hand (switchport mode trunk) on the ports that should be trunks, and access on the rest, means no port becomes a trunk by negotiation.",
+ why:"All three are the same idea: control trunking yourself, nothing automatic or default. BPDU guard protects STP (stops rogue switches), private VLANs isolate hosts inside one VLAN (not a VLAN-hopping fix), IP Source Guard stops IP/MAC spoofing.",
+ q:[{t:"What are three techniques for mitigating VLAN attacks? (Choose three.) Answer 3 of 3. Choices: Disable DTP, Enable BPDU guard, Set the native VLAN to an unused VLAN, Use private VLANs, Enable Source Guard, Enable trunking manually."},{t:"Instead of letting DTP decide, how should trunk links be set up?"}],
+ h:["You decide, not the protocol.", "switchport mode ___"],
+ alts:['Enable Source Guard', 'Use private VLANs']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
