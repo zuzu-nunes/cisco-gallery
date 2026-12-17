@@ -2018,7 +2018,21 @@ const CP4_CARDS=[
  q:[{t:"As part of the new security policy, all switches on the network are configured to automatically learn MAC addresses for each port. All running configurations are saved at the start and close of every business day. A severe thunderstorm causes an extended power outage several hours after the close of business. When the switches are brought back online, the dynamically learned MAC addresses are retained. Which port security configuration enabled this? Choices: Static secure MAC addresses, Auto secure MAC addresses, Dynamic secure MAC addresses, Sticky secure MAC addresses."},
     {t:"Which port security MAC type is learned automatically but survives a reboot once the config is saved?"}],
  h:["Same keyword as Q5's third command.", "Dynamic ones are lost on reboot."],
- alts:["Dynamic secure MAC addresses", "Auto secure MAC addresses"]}
+ alts:["Dynamic secure MAC addresses", "Auto secure MAC addresses"]},
+{id:"cp4-34",a:"Beacon",topic:"Wireless frames",ok:["beacon", "beacons", "a"],
+ does:"Beacon frames are management frames the AP broadcasts regularly (by default about every 102 ms) to advertise its SSID and settings to everyone, whether or not anyone asked. SSID cloaking (Q12) turns the SSID off in beacons.",
+ why:"A probe response is a reply sent only to the client that asked (with a probe request), not regular or broadcast. A probe request is sent by the client, not the AP. Authentication frames are exchanged one-to-one when a client joins.",
+ q:[{t:"Which type of management frame may regularly be broadcast by an AP? Choices: Beacon, Authentication, Probe response, Probe request."},
+    {t:"Which AP frame advertises the SSID to everyone on a regular schedule?"}],
+ h:["Regularly + broadcast = sent on its own, to everyone.", "SSID cloaking hides the name in these."],
+ alts:["Probe response", "Probe request"]},
+{id:"cp4-35",a:"FastEthernet ports 5 through 10 can receive up to 6 DHCP messages per second of any type",topic:"DHCP attacks",ok:["up to 6 dhcp messages per second of any type", "6 dhcp messages per second of any type", "any type", "c"],
+ does:"ip dhcp snooping limit rate 6 on interface range Fa0/5-10 caps each port at 6 DHCP messages per second, of any DHCP message type (DISCOVER, REQUEST, etc.). It's the DHCP snooping rate limit used to stop starvation floods.",
+ why:"It's not only discovery messages, it counts every DHCP type. The port does not just keep running with a warning. On real IOS exceeding the limit err-disables the port, but Cisco's key picks 'up to 6 of any type' because that's what the command sets.",
+ q:[{t:"A network administrator enters the following commands on the switch SW1. SW1(config)# interface range fa0/5 - 10, SW1(config-if)# ip dhcp snooping limit rate 6. What is the effect after these commands are entered? Choices: If any of the FastEthernet ports 5 through 10 receive more than 6 DHCP messages per second the port will be shut down, FastEthernet ports 5 through 10 can receive up to 6 DHCP discovery messages per second, FastEthernet ports 5 through 10 can receive up to 6 DHCP messages per second of any type, If any of the FastEthernet ports 5 through 10 receive more than 6 DHCP messages per second the port will continue to operate and an error message will be sent to the network administrator."},
+    {t:"What does ip dhcp snooping limit rate 6 limit?"}],
+ h:["The command is named after what it sets.", "It counts every DHCP message type, not just DISCOVER."],
+ alts:["FastEthernet ports 5 through 10 can receive up to 6 DHCP discovery messages per second", "If any of the FastEthernet ports 5 through 10 receive more than 6 DHCP messages per second, the port will continue to operate and an error message will be sent"]}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
