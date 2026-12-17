@@ -2004,7 +2004,21 @@ const CP4_CARDS=[
  q:[{t:"Which type of VLAN-hopping attack may be prevented by designating an unused VLAN as the native VLAN? Choices: DTP spoofing, VLAN double-tagging, DHCP starvation, DHCP spoofing."},
     {t:"Which VLAN attack abuses the native VLAN with two 802.1Q tags?"}],
  h:["Two tags on one frame.", "The outer tag must be the native VLAN."],
- alts:["DTP spoofing", "DHCP spoofing"]}
+ alts:["DTP spoofing", "DHCP spoofing"]},
+{id:"cp4-32",a:"It is used to encrypt the messages between the WLC and the RADIUS server",topic:"AAA",ok:["encrypt the messages between the wlc and the radius server", "between the wlc and the radius server", "d"],
+ does:"The RADIUS shared secret is configured on both the WLC and the RADIUS server; only those two devices know it. It secures (encrypts/authenticates) the RADIUS messages exchanged between them.",
+ why:"Users never see or type the shared secret. Encrypting user data on the WLAN is WPA2/WPA3's job between client and AP. Authenticating WLAN users is done with each user's own username/password checked by RADIUS, not with the shared secret.",
+ q:[{t:"A network administrator is configuring a RADIUS server connection on a Cisco 3500 series WLC. The configuration requires a shared secret password. What is the purpose for the shared secret password? Choices: It is used by the RADIUS server to authenticate WLAN users, It is used to authenticate and encrypt user data on the WLAN, It allows users to authenticate and access the WLAN, It is used to encrypt the messages between the WLC and the RADIUS server."},
+    {t:"Which two devices share the RADIUS shared secret, and what does it protect?"}],
+ h:["Who is it shared between?", "Users never type it."],
+ alts:["It is used to authenticate and encrypt user data on the WLAN", "It is used by the RADIUS server to authenticate WLAN users"]},
+{id:"cp4-33",a:"Sticky secure MAC addresses",topic:"Port security",ok:["sticky secure mac addresses", "sticky", "d"],
+ does:"switchport port-security mac-address sticky learns MACs automatically and writes them into the running configuration. Once the running config is saved, the learned MACs survive a reboot or power outage.",
+ why:"Dynamic secure MACs are learned automatically but kept only in the MAC table, lost on reboot. Static secure MACs are typed by hand. 'Auto secure' is not a real type. Sticky = learned automatically + sticks in the config.",
+ q:[{t:"As part of the new security policy, all switches on the network are configured to automatically learn MAC addresses for each port. All running configurations are saved at the start and close of every business day. A severe thunderstorm causes an extended power outage several hours after the close of business. When the switches are brought back online, the dynamically learned MAC addresses are retained. Which port security configuration enabled this? Choices: Static secure MAC addresses, Auto secure MAC addresses, Dynamic secure MAC addresses, Sticky secure MAC addresses."},
+    {t:"Which port security MAC type is learned automatically but survives a reboot once the config is saved?"}],
+ h:["Same keyword as Q5's third command.", "Dynamic ones are lost on reboot."],
+ alts:["Dynamic secure MAC addresses", "Auto secure MAC addresses"]}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
