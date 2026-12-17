@@ -1962,7 +1962,14 @@ const CP4_CARDS=[
  q:[{t:"What is the result of a DHCP starvation attack? Choices: The IP addresses assigned to legitimate clients are hijacked, Legitimate clients are unable to lease IP addresses, The attacker provides incorrect DNS and default gateway information to clients, Clients receive IP address assignments from a rogue DHCP server."},
     {t:"An attacker floods a DHCP server with DISCOVER messages from fake MACs. What happens to real clients?"}],
  h:["Starving = running out.", "Spoofing is the fake-server attack."],
- alts:["Clients receive IP address assignments from a rogue DHCP server", "The attacker provides incorrect DNS and default gateway information to clients"]}
+ alts:["Clients receive IP address assignments from a rogue DHCP server", "The attacker provides incorrect DNS and default gateway information to clients"]},
+{id:"cp4-26",a:"It checks the source MAC address in the Ethernet header against the sender MAC address in the ARP body",topic:"DAI",ok:["sender mac address in the arp body", "against the sender mac", "sender mac", "d"],
+ does:"ip arp inspection validate src-mac compares the source MAC in the Ethernet header with the sender MAC in the ARP body. On an honest frame both name the same sending device; a forged (spoofed) ARP body won't match and the frame is dropped.",
+ why:"The target MAC is the device being asked, so it is different on purpose and would never match. ARP ACLs are a separate DAI feature configured with arp access-list. DAI validates against the DHCP snooping binding table, not the MAC address table, and src-mac only compares fields inside the frame. src-mac = source = sender.",
+ q:[{t:"A network administrator is configuring DAI on a switch with the command ip arp inspection validate src-mac. What is the purpose of this configuration command? Choices: It checks the source MAC address in the Ethernet header against the user-configured ARP ACLs, It checks the source MAC address in the Ethernet header against the MAC address table, It checks the source MAC address in the Ethernet header against the target MAC address in the ARP body, It checks the source MAC address in the Ethernet header against the sender MAC address in the ARP body."},
+    {t:"Which two fields does ip arp inspection validate src-mac compare?"}],
+ h:["src = source = the device sending.", "Target is who the ARP is going to."],
+ alts:["It checks the source MAC address in the Ethernet header against the target MAC address in the ARP body", "It checks the source MAC address in the Ethernet header against the MAC address table"]}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
