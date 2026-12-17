@@ -1870,7 +1870,14 @@ const CP4_CARDS=[
  q:[{t:"What is a wireless security mode that requires a RADIUS server to authenticate wireless users? Choices: Personal, WEP, Enterprise, Shared key."},
     {t:"Which WPA2 mode authenticates each user individually against a RADIUS server?"}],
  h:["Home or company?", "A dedicated server = big organization."],
- alts:['Personal', 'WEP']}
+ alts:['Personal', 'WEP']},
+{id:"cp4-12",a:"SNMP",topic:"Network management",ok:["snmp","simple network management protocol","d"],
+ does:"SNMP (Simple Network Management Protocol) monitors and manages network devices: a management station polls routers and switches for CPU, interface status and traffic, and devices send traps (alerts) when something goes wrong.",
+ why:"DHCP hands out IP addresses. RADIUS is the AAA server that checks logins. AAA is the access control framework (authentication, authorization, accounting), not network monitoring. The M in SNMP = Management.",
+ q:[{t:"Which protocol can be used to monitor the network? Choices: DHCP, RADIUS, AAA, SNMP."},
+    {t:"Which protocol lets a management station poll devices and receive traps?"}],
+ h:["Look for Management in the name.", "Devices send traps to it."],
+ alts:['RADIUS', 'AAA']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
