@@ -1990,7 +1990,14 @@ const CP4_CARDS=[
  q:[{t:"Which two Cisco solutions help prevent DHCP starvation attacks? (Choose two.) Answer 2 of 2. Choices: Dynamic ARP Inspection, IP Source Guard, DHCP Snooping, Port Security, Web Security Appliance."},
     {t:"Which feature limits how many MAC addresses a port can learn, blocking fake-MAC floods?"}],
  h:["The fake MACs all come in one port.", "Same feature as Q5."],
- alts:["Web Security Appliance", "IP Source Guard"]}
+ alts:["Web Security Appliance", "IP Source Guard"]},
+{id:"cp4-30",a:"Infrastructure",topic:"Wireless topologies",ok:["infrastructure", "infrastructure mode", "c"],
+ does:"Infrastructure mode: clients connect through access points wired into the network. Covering a whole building means many APs (managed by a WLC), so it's infrastructure.",
+ why:"Ad hoc = devices talk directly with no AP (tiny, temporary). Hotspot = one device (a phone) shares its cellular connection for a few users. Mixed mode is an AP setting for supporting several 802.11 standards at once, not a topology.",
+ q:[{t:"Which wireless network topology would be used by network engineers to provide a wireless network for an entire college building? Choices: Ad hoc, Hotspot, Infrastructure, Mixed mode."},
+    {t:"Which wireless topology uses access points connected to the wired network?"}],
+ h:["Lots of APs wired into the network.", "Ad hoc has no AP at all."],
+ alts:["Ad hoc", "Mixed mode"]}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
