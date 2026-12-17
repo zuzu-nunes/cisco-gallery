@@ -1955,7 +1955,14 @@ const CP4_CARDS=[
  q:[{t:"A network administrator of a college is configuring the WLAN user authentication process. Wireless users are required to enter username and password credentials that will be verified by a server. Which server would provide such service? Choices: SNMP, AAA, NAT, RADIUS."},
     {t:"Which server checks wireless users' usernames and passwords in WPA2-Enterprise?"}],
  h:["Q10: Enterprise mode requires a ___ server.", "AAA is the idea, not the server."],
- alts:["AAA", "SNMP"]}
+ alts:["AAA", "SNMP"]},
+{id:"cp4-25",a:"Legitimate clients are unable to lease IP addresses",topic:"DHCP attacks",ok:["legitimate clients are unable to lease ip addresses", "clients cannot lease ip addresses", "unable to lease", "b"],
+ does:"In DHCP starvation the attacker floods DHCPDISCOVERs from fake MAC addresses until the server's pool is empty. Real clients then get no address: it's a DoS (denial of service).",
+ why:"Starvation doesn't hijack addresses already in use, it uses up the free ones. Wrong DNS/gateway and a rogue DHCP server describe DHCP spoofing, the follow-up attack. Starvation = empty the pool, spoofing = fake server handing out bad info.",
+ q:[{t:"What is the result of a DHCP starvation attack? Choices: The IP addresses assigned to legitimate clients are hijacked, Legitimate clients are unable to lease IP addresses, The attacker provides incorrect DNS and default gateway information to clients, Clients receive IP address assignments from a rogue DHCP server."},
+    {t:"An attacker floods a DHCP server with DISCOVER messages from fake MACs. What happens to real clients?"}],
+ h:["Starving = running out.", "Spoofing is the fake-server attack."],
+ alts:["Clients receive IP address assignments from a rogue DHCP server", "The attacker provides incorrect DNS and default gateway information to clients"]}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
