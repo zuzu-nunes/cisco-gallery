@@ -1902,7 +1902,14 @@ const CP4_CARDS=[
  why:"All three are the same idea: control trunking yourself, nothing automatic or default. BPDU guard protects STP (stops rogue switches), private VLANs isolate hosts inside one VLAN (not a VLAN-hopping fix), IP Source Guard stops IP/MAC spoofing.",
  q:[{t:"What are three techniques for mitigating VLAN attacks? (Choose three.) Answer 3 of 3. Choices: Disable DTP, Enable BPDU guard, Set the native VLAN to an unused VLAN, Use private VLANs, Enable Source Guard, Enable trunking manually."},{t:"Instead of letting DTP decide, how should trunk links be set up?"}],
  h:["You decide, not the protocol.", "switchport mode ___"],
- alts:['Enable Source Guard', 'Use private VLANs']}
+ alts:['Enable Source Guard', 'Use private VLANs']},
+{id:"cp4-17",a:"Accounting",topic:"AAA",ok:["accounting","c"],
+ does:"Accounting tracks individuals who access network resources and any changes they make: it's the AAA log book.",
+ why:"Authentication = who are you (login). Authorization = what can you do (permissions, no record kept). Accessibility is not part of AAA at all, a trick option like Auditing. Track/log/record = Accounting.",
+ q:[{t:"Which component of AAA allows an administrator to track individuals who access network resources and any changes that are made to those resources? Choices: Authentication, Accessibility, Accounting, Authorization."},
+    {t:"Which AAA component would show who changed a router's configuration last night?"}],
+ h:["The key word is track.", "Accessibility isn't one of the three A's."],
+ alts:['Accessibility', 'Authorization']}
 ];
 const MODULES=[
 {id:"m1",short:"Module 1",name:"Module 1: Basic Device Configuration",cards:M1_CARDS,ws:M1_WS,lessons:M1_LESSONS,note:"Ports 1-20 worksheet · 21-24 labs"},
